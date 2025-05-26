@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+class SignInController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return view('sign-in/sign-in');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function authentication(Request $request)
+    {
+        $user = $request->input('user');
+        $password = $request->input('password');
+
+        // Llamada al procedimiento almacenado para obtener los datos del usuario
+        $datos = DB::select('CALL sp_signin_usuario(?)', [$user]);
+
+        // Verificar si se encontró el usuario
+        if ($datos) {
+            // Verificar la contraseña usando Hash::check
+            if (Hash::check($password, $datos[0]->contrasena)) {
+                // Login exitoso
+                $sessionData = [
+                    'id_actor' => $datos[0]->id_usuario,
+                    'correo_electronico' => $datos[0]->usuario,
+                    'imagen' => $datos[0]->imagen,
+                    'rol' => $datos[0]->rol,
+                ];
+                $request->session()->put($sessionData);
+
+                // Redirigir según el rol del usuario
+                switch ($datos[0]->rol) {
+                    case 'Administrador':
+                        return redirect()->route('dashboard.index')->with('notification', 'success');
+                    case 'Vendedor':
+                        return redirect()->route('pos.index')->with('notification', 'success');
+                }
+            }
+        }
+
+        // Si no se encontró el usuario o la contraseña es incorrecta
+        return redirect()->route('signin.index')->with('notification', 'denied');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function logout(Request $request)
+    {
+        $request->session()->flush();
+        $request->session()->regenerateToken();
+        return redirect()->route('signin.index');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

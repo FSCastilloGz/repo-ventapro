@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+            'signin' => \App\Http\Middleware\SignInMiddleware::class,
+            'administrator' => \App\Http\Middleware\AdministratorMiddleware::class,
+            'seller' => \App\Http\Middleware\SellerMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

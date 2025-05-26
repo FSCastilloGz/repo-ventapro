@@ -1,7 +1,41 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SignInController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PosController;
+use App\Http\Controllers\ErrorController;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware(['signin'])->group(function () {
+    Route::get('/', [SignInController::class, 'index'])->name('signin.index');
+    Route::post('/authenticate', [SignInController::class, 'authentication'])->name('authentication.process');
+});
+
+Route::middleware(['administrator'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+    Route::get('/administrator/error-404', [ErrorController::class, 'administrator'])->name('administrator.error');
+
+
+});
+
+Route::middleware(['seller'])->group(function () {
+    Route::get('/pos', [PosController::class, 'index'])->name('pos.index');
+    Route::get('/seller/error-404', [ErrorController::class, 'seller'])->name('seller.error');
+});
+
+// Ruta de cerrar sesión
+Route::get('/process/logout', [SignInController::class, 'logout'])->name('logout.process');
+
+// Manejo de rutas mal escrito
+Route::fallback(function () {
+    if (Session::has('rol')) {
+        $rol = Session::get('rol');
+        if ($rol === 'Administrador') {
+            return redirect()->route('administrator.error');
+        } elseif ($rol === 'Vendedor') {
+            return redirect()->route('seller.error');
+        }
+    } else {
+        return redirect()->route('signin.index');
+    }
 });
