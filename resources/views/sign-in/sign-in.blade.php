@@ -147,7 +147,7 @@ License: For each use you must have a valid license purchased only from above li
                                         <!--end::Indicator label-->
                                         <!--begin::Indicator progress-->
                                         <span class="indicator-progress">
-                                            <span data-kt-translate="general-progress">Please wait...</span>
+                                            <span data-kt-translate="general-progress">Por favor, espera...</span>
                                             <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
                                         </span>
                                         <!--end::Indicator progress-->
