@@ -34,9 +34,11 @@ class SignInController extends Controller
                 // Login exitoso
                 $sessionData = [
                     'id_actor' => $datos[0]->id_usuario,
-                    'correo_electronico' => $datos[0]->usuario,
+                    'usuario' => $datos[0]->usuario,
                     'imagen' => $datos[0]->imagen,
                     'rol' => $datos[0]->rol,
+                    'nombre' => $datos[0]->nombre,
+                    'apellido' => $datos[0]->apellido_paterno,
                 ];
                 $request->session()->put($sessionData);
 
