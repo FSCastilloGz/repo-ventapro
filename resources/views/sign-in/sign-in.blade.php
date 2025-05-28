@@ -28,13 +28,15 @@ License: For each use you must have a valid license purchased only from above li
     <meta property="og:url" content="https://keenthemes.com/metronic" />
     <meta property="og:site_name" content="Metronic by Keenthemes" />
     <link rel="canonical" href="http://preview.keenthemes.comauthentication/layouts/fancy/sign-in.html" />
-    <link rel="shortcut icon" href="{{ asset('media/logos/favicon.ico') }}" />
+    <link rel="shortcut icon" href="{{ asset('media/logos/vector.ico') }}" />
     <!--begin::Fonts(mandatory for all pages)-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
     <!--end::Fonts-->
     <!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
     <link href="{{ asset('plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <!--end::Global Stylesheets Bundle-->
     <script>
         // Frame-busting to prevent site from being loaded within a frame without permission (click-jacking) if (window.top != window.self) { window.top.location.replace(window.self.location.href); }
@@ -71,8 +73,8 @@ License: For each use you must have a valid license purchased only from above li
         <div class="d-flex flex-column flex-lg-row flex-column-fluid">
             <!--begin::Logo-->
             <a href="index.html" class="d-block d-lg-none mx-auto py-20">
-                <img alt="Logo" src="{{ asset('media/logos/default.svg') }}" class="theme-light-show h-25px" />
-                <img alt="Logo" src="{{ asset('media/logos/default-dark.svg') }}" class="theme-dark-show h-25px" />
+                <img alt="Logo" src="{{ asset('media/logos/Vector_2.svg') }}" class="theme-light-show h-25px" />
+                <img alt="Logo" src="{{ asset('media/logos/Vector_2.svg') }}" class="theme-dark-show h-25px" />
             </a>
             <!--end::Logo-->
             <!--begin::Aside-->
@@ -119,20 +121,32 @@ License: For each use you must have a valid license purchased only from above li
                                     <!--end::Email-->
                                 </div>
                                 <!--end::Input group=-->
-                                <div class="fv-row mb-7">
+                                <div class="fv-row mb-7 position-relative">
                                     <!--begin::Password-->
                                     <input type="password" placeholder="Contraseña" name="password" autocomplete="off"
                                         data-kt-translate="sign-in-input-password"
-                                        class="form-control form-control-solid" />
+                                        class="form-control form-control-solid" id="password-input" />
+                                    <button type="button"
+                                        class="btn btn-sm btn-icon position-absolute top-50 end-0 translate-middle-y me-3"
+                                        style="z-index:2;" onclick="togglePasswordVisibility()" tabindex="-1">
+                                        <i id="toggle-password-icon" class="ki-duotone ki-eye">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>
+                                    </button>
+                                    <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+
                                     <!--end::Password-->
-                                </div>
-                                <!--end::Input group=-->
+                                </div> <!--end::Input group=-->
                                 <!--begin::Wrapper-->
                                 <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-10">
                                     <div></div>
                                     <!--begin::Link-->
-                                    <a data-bs-toggle="popover" data-bs-dismiss="true" data-bs-placement="bottom" data-bs-content="Comuníquese con el administrador para restablecer su contraseña." class="link-primary"
-                                        data-kt-translate="sign-in-forgot-password">¿Olvidaste tu contraseña?</a>
+                                    <a data-bs-toggle="popover" data-bs-dismiss="true" data-bs-placement="bottom"
+                                        data-bs-content="Comuníquese con el administrador para restablecer su contraseña."
+                                        class="link-primary" data-kt-translate="sign-in-forgot-password">¿Olvidaste tu
+                                        contraseña?</a>
                                     <!--end::Link-->
                                 </div>
                                 <!--end::Wrapper-->
@@ -327,8 +341,48 @@ License: For each use you must have a valid license purchased only from above li
             }
         });
     </script>
-    <!--end::Custom Javascript-->
+    <script>
+        function togglePasswordVisibility() {
+            var input = document.getElementById('password-input');
+            var icon = document.getElementById('toggle-password-icon');
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove('ki-eye-slash');
+                icon.classList.add('ki-eye');
+                // Ajustar los spans si es necesario
+                icon.innerHTML = `
+            <span class="path1"></span>
+            <span class="path2"></span>
+            <span class="path3"></span>
+        `;
+            } else {
+                input.type = "password";
+                icon.classList.remove('ki-eye');
+                icon.classList.add('ki-eye-slash');
+                icon.innerHTML = `
+            <span class="path1"></span>
+            <span class="path2"></span>
+            <span class="path3"></span>
+            <span class="path4"></span>
+        `;
+            }
+        }
+    </script> <!--end::Custom Javascript-->
     <!--end::Javascript-->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm"></script>
+    <script>
+        document.getElementById('kt_sign_in_form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            grecaptcha.ready(function() {
+                grecaptcha.execute('6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm', {
+                    action: 'login'
+                }).then(function(token) {
+                    document.getElementById('g-recaptcha-response').value = token;
+                    e.target.submit();
+                });
+            });
+        });
+    </script>
 </body>
 <!--end::Body-->
 
