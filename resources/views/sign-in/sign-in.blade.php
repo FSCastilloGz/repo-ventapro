@@ -326,21 +326,6 @@ License: For each use you must have a valid license purchased only from above li
                 },
             };
         })();
-        var KTErrorReject = (function() {
-            return {
-                init: function() {
-                    Swal.fire({
-                        text: "Tiene que iniciar sesión para acceder a esta página.",
-                        icon: "error",
-                        buttonsStyling: true,
-                        confirmButtonText: "¡Ok lo tengo!",
-                        customClass: {
-                            confirmButton: "btn btn-light-primary",
-                        },
-                    });
-                },
-            };
-        })()
         var KTNotRobot = (function() {
             return {
                 init: function() {
@@ -359,9 +344,6 @@ License: For each use you must have a valid license purchased only from above li
         document.addEventListener("DOMContentLoaded", function() {
             if (notification === "denied") {
                 KTErrorGeneral.init();
-            }
-            if (notification === "rejected") {
-                KTErrorReject.init();
             }
             if(notification === "not-robot") {
                 KTNotRobot.init();

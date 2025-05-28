@@ -24,7 +24,7 @@ class AdministratorMiddleware
         }
         if (!Session::has('rol')) {
             // Usuario no autenticado, redirigir a la página de login
-            return redirect()->route('signin.index')->with('notification', 'rejected');
+            return redirect()->route('signin.index');
         }
         $response = $next($request);
 
