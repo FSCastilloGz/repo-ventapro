@@ -129,7 +129,7 @@ License: For each use you must have a valid license purchased only from above li
                                     <button type="button"
                                         class="btn btn-sm btn-icon position-absolute top-50 end-0 translate-middle-y me-3"
                                         style="z-index:2;" onclick="togglePasswordVisibility()" tabindex="-1">
-                                        <i id="toggle-password-icon" class="ki-duotone ki-eye">
+                                        <i id="toggle-password-icon" class="ki-duotone ki-eye fs-1">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                             <span class="path3"></span>
@@ -156,8 +156,7 @@ License: For each use you must have a valid license purchased only from above li
                                     <button type="submit" id="kt_sign_in_submit"
                                         class="btn btn-light-primary me-2 flex-shrink-0">
                                         <!--begin::Indicator label-->
-                                        <span class="indicator-label">Inicia
-                                            sesión</span>
+                                        <span class="indicator-label">Conectar</span>
                                         <!--end::Indicator label-->
                                         <!--begin::Indicator progress-->
                                         <span class="indicator-progress">
@@ -268,7 +267,17 @@ License: For each use you must have a valid license purchased only from above li
                                             // Restaurar el estado del botón
                                             label.style.display = 'inline';
                                             progress.style.display = 'none';
-                                            t.submit();
+                                            grecaptcha.ready(function() {
+                                                grecaptcha.execute(
+                                                    '6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm', {
+                                                        action: 'login'
+                                                    }).then(function(token) {
+                                                    document.getElementById(
+                                                        'g-recaptcha-response'
+                                                        ).value = token;
+                                                    t.submit();
+                                                });
+                                            });
                                         },
                                         2000
                                     ); // Cambia 2000 a la cantidad de milisegundos que desees (2000 = 2 segundos)
@@ -331,6 +340,21 @@ License: For each use you must have a valid license purchased only from above li
                     });
                 },
             };
+        })()
+        var KTNotRobot = (function() {
+            return {
+                init: function() {
+                    Swal.fire({
+                        text: "No utilice bots, por favor verifique que no es un robot.",
+                        icon: "error",
+                        buttonsStyling: true,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        },
+                    });
+                },
+            };
         })();
         document.addEventListener("DOMContentLoaded", function() {
             if (notification === "denied") {
@@ -338,6 +362,9 @@ License: For each use you must have a valid license purchased only from above li
             }
             if (notification === "rejected") {
                 KTErrorReject.init();
+            }
+            if(notification === "not-robot") {
+                KTNotRobot.init();
             }
         });
     </script>
@@ -370,19 +397,6 @@ License: For each use you must have a valid license purchased only from above li
     </script> <!--end::Custom Javascript-->
     <!--end::Javascript-->
     <script src="https://www.google.com/recaptcha/api.js?render=6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm"></script>
-    <script>
-        document.getElementById('kt_sign_in_form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            grecaptcha.ready(function() {
-                grecaptcha.execute('6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm', {
-                    action: 'login'
-                }).then(function(token) {
-                    document.getElementById('g-recaptcha-response').value = token;
-                    e.target.submit();
-                });
-            });
-        });
-    </script>
 </body>
 <!--end::Body-->
 

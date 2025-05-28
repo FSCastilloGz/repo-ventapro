@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 
 class SignInController extends Controller
 {
@@ -21,17 +22,17 @@ class SignInController extends Controller
      */
     public function authentication(Request $request)
     {
-            $recaptcha = $request->input('g-recaptcha-response');
-    $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-        'secret' => '6LeRUEwrAAAAAJmCQdWv6iGKWECAhs0oO0zMha4b',
-        'response' => $recaptcha,
-        'remoteip' => $request->ip(),
-    ]);
-    $result = $response->json();
+        $recaptcha = $request->input('g-recaptcha-response');
+        $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => '6LeRUEwrAAAAAJmCQdWv6iGKWECAhs0oO0zMha4b',
+            'response' => $recaptcha,
+            'remoteip' => $request->ip(),
+        ]);
+        $result = $response->json();
 
-    if (!($result['success'] ?? false) || ($result['score'] ?? 0) < 0.5) {
-        return redirect()->route('signin.index')->with('notification', 'denied');
-    }
+        if (!($result['success'] ?? false) || ($result['score'] ?? 0) < 0.5) {
+            return redirect()->route('signin.index')->with('notification', 'not-robot');
+        }
 
         $user = $request->input('user');
         $password = $request->input('password');
