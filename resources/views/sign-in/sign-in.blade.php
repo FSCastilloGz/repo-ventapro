@@ -127,7 +127,8 @@ License: For each use you must have a valid license purchased only from above li
                                         data-kt-translate="sign-in-input-password"
                                         class="form-control form-control-solid" id="password-input" />
                                     <button type="button"
-                                        class="btn btn-sm btn-icon position-absolute top-50 end-0 translate-middle-y me-3"
+                                        class="btn btn-sm btn-icon position-absolute top-50 end-0 translate-middle-y me-3 d-none"
+                                        id="toggle-password-btn"
                                         style="z-index:2;" onclick="togglePasswordVisibility()" tabindex="-1">
                                         <i id="toggle-password-icon" class="ki-duotone ki-eye fs-1">
                                             <span class="path1"></span>
@@ -136,7 +137,6 @@ License: For each use you must have a valid license purchased only from above li
                                         </i>
                                     </button>
                                     <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
-
                                     <!--end::Password-->
                                 </div> <!--end::Input group=-->
                                 <!--begin::Wrapper-->
@@ -369,6 +369,16 @@ License: For each use you must have a valid license purchased only from above li
         });
     </script>
     <script>
+        // Mostrar/ocultar el botón del ojo según el contenido del input
+        document.getElementById('password-input').addEventListener('input', function() {
+            var btn = document.getElementById('toggle-password-btn');
+            if (this.value.length > 0) {
+                btn.classList.remove('d-none');
+            } else {
+                btn.classList.add('d-none');
+            }
+        });
+
         function togglePasswordVisibility() {
             var input = document.getElementById('password-input');
             var icon = document.getElementById('toggle-password-icon');
@@ -376,22 +386,21 @@ License: For each use you must have a valid license purchased only from above li
                 input.type = "text";
                 icon.classList.remove('ki-eye-slash');
                 icon.classList.add('ki-eye');
-                // Ajustar los spans si es necesario
                 icon.innerHTML = `
-            <span class="path1"></span>
-            <span class="path2"></span>
-            <span class="path3"></span>
-        `;
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                    <span class="path3"></span>
+                `;
             } else {
                 input.type = "password";
                 icon.classList.remove('ki-eye');
                 icon.classList.add('ki-eye-slash');
                 icon.innerHTML = `
-            <span class="path1"></span>
-            <span class="path2"></span>
-            <span class="path3"></span>
-            <span class="path4"></span>
-        `;
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                    <span class="path3"></span>
+                    <span class="path4"></span>
+                `;
             }
         }
     </script> <!--end::Custom Javascript-->

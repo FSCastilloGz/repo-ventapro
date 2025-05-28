@@ -13,13 +13,13 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            eCommerce Dashboard</h1>
+                            tablero de comercio electrónico</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="index.html" class="text-muted text-hover-primary">Home</a>
+                                <a href="index.html" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -28,7 +28,7 @@
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted">Dashboards</li>
+                            <li class="breadcrumb-item text-muted">Paneles</li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->
@@ -37,12 +37,10 @@
                     <!--begin::Actions-->
                     <div class="d-flex align-items-center gap-2 gap-lg-3">
                         <!--begin::Secondary button-->
-                        <a href="apps/ecommerce/sales/listing.html" class="btn btn-sm fw-bold btn-secondary">Manage
-                            Sales</a>
+                        <a href="apps/ecommerce/sales/listing.html" class="btn btn-sm fw-bold btn-secondary">Administrar Ventas</a>
                         <!--end::Secondary button-->
                         <!--begin::Primary button-->
-                        <a href="apps/ecommerce/catalog/add-product.html" class="btn btn-sm fw-bold btn-primary">Add
-                            Product</a>
+                        <a href="apps/ecommerce/catalog/add-product.html" class="btn btn-sm fw-bold btn-primary">Agregar Producto</a>
                         <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
@@ -82,7 +80,7 @@
                                         </div>
                                         <!--end::Info-->
                                         <!--begin::Subtitle-->
-                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Expected Earnings</span>
+                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Ganancias esperadas</span>
                                         <!--end::Subtitle-->
                                     </div>
                                     <!--end::Title-->
@@ -104,7 +102,7 @@
                                             <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
                                             <!--end::Bullet-->
                                             <!--begin::Label-->
-                                            <div class="text-gray-500 flex-grow-1 me-4">Shoes</div>
+                                            <div class="text-gray-500 flex-grow-1 me-4">Zapatos</div>
                                             <!--end::Label-->
                                             <!--begin::Stats-->
                                             <div class="fw-bolder text-gray-700 text-xxl-end">$7,660</div>
@@ -117,7 +115,7 @@
                                             <div class="bullet w-8px h-6px rounded-2 bg-primary me-3"></div>
                                             <!--end::Bullet-->
                                             <!--begin::Label-->
-                                            <div class="text-gray-500 flex-grow-1 me-4">Gaming</div>
+                                            <div class="text-gray-500 flex-grow-1 me-4">Juego de azar</div>
                                             <!--end::Label-->
                                             <!--begin::Stats-->
                                             <div class="fw-bolder text-gray-700 text-xxl-end">$2,820</div>
@@ -131,7 +129,7 @@
                                                 style="background-color: #E4E6EF"></div>
                                             <!--end::Bullet-->
                                             <!--begin::Label-->
-                                            <div class="text-gray-500 flex-grow-1 me-4">Others</div>
+                                            <div class="text-gray-500 flex-grow-1 me-4">Otros</div>
                                             <!--end::Label-->
                                             <!--begin::Stats-->
                                             <div class="fw-bolder text-gray-700 text-xxl-end">$45,257</div>
@@ -165,7 +163,7 @@
                                         </div>
                                         <!--end::Info-->
                                         <!--begin::Subtitle-->
-                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Orders This Month</span>
+                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Órdenes de este mes</span>
                                         <!--end::Subtitle-->
                                     </div>
                                     <!--end::Title-->
@@ -176,7 +174,7 @@
                                     <!--begin::Progress-->
                                     <div class="d-flex align-items-center flex-column mt-3 w-100">
                                         <div class="d-flex justify-content-between w-100 mt-auto mb-2">
-                                            <span class="fw-bolder fs-6 text-gray-900">1,048 to Goal</span>
+                                            <span class="fw-bolder fs-6 text-gray-900">1.048 a la portería</span>
                                             <span class="fw-bold fs-6 text-gray-500">62%</span>
                                         </div>
                                         <div class="h-8px mx-3 w-100 bg-light-success rounded">
@@ -217,7 +215,7 @@
                                         </div>
                                         <!--end::Info-->
                                         <!--begin::Subtitle-->
-                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Average Daily Sales</span>
+                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Ventas diarias promedio</span>
                                         <!--end::Subtitle-->
                                     </div>
                                     <!--end::Title-->
@@ -242,7 +240,7 @@
                                         <span class="fs-2hx fw-bold text-gray-900 me-2 lh-1 ls-n2">6.3k</span>
                                         <!--end::Amount-->
                                         <!--begin::Subtitle-->
-                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">New Customers This Month</span>
+                                        <span class="text-gray-500 pt-1 fw-semibold fs-6">Nuevos clientes este mes</span>
                                         <!--end::Subtitle-->
                                     </div>
                                     <!--end::Title-->
@@ -251,7 +249,7 @@
                                 <!--begin::Card body-->
                                 <div class="card-body d-flex flex-column justify-content-end pe-0">
                                     <!--begin::Title-->
-                                    <span class="fs-6 fw-bolder text-gray-800 d-block mb-2">Today’s Heroes</span>
+                                    <span class="fs-6 fw-bolder text-gray-800 d-block mb-2">Héroes de hoy</span>
                                     <!--end::Title-->
                                     <!--begin::Users group-->
                                     <div class="symbol-group symbol-hover flex-nowrap">
@@ -299,8 +297,8 @@
                                 <div class="card-header py-5">
                                     <!--begin::Title-->
                                     <h3 class="card-title align-items-start flex-column">
-                                        <span class="card-label fw-bold text-gray-900">Sales This Months</span>
-                                        <span class="text-gray-500 mt-1 fw-semibold fs-6">Users from all channels</span>
+                                        <span class="card-label fw-bold text-gray-900">Ventas de este mes</span>
+                                        <span class="text-gray-500 mt-1 fw-semibold fs-6">Usuarios de todos los canales</span>
                                     </h3>
                                     <!--end::Title-->
                                     <!--begin::Toolbar-->
@@ -322,8 +320,7 @@
                                             data-kt-menu="true">
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
-                                                <div class="menu-content fs-6 text-gray-900 fw-bold px-3 py-4">Quick
-                                                    Actions</div>
+                                                <div class="menu-content fs-6 text-gray-900 fw-bold px-3 py-4">Acciones rápidas</div>
                                             </div>
                                             <!--end::Menu item-->
                                             <!--begin::Menu separator-->
@@ -331,12 +328,12 @@
                                             <!--end::Menu separator-->
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3">New Ticket</a>
+                                                <a href="#" class="menu-link px-3">Nuevo ticket</a>
                                             </div>
                                             <!--end::Menu item-->
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3">New Customer</a>
+                                                <a href="#" class="menu-link px-3">Nuevo cliente</a>
                                             </div>
                                             <!--end::Menu item-->
                                             <!--begin::Menu item-->
@@ -344,7 +341,7 @@
                                                 data-kt-menu-placement="right-start">
                                                 <!--begin::Menu item-->
                                                 <a href="#" class="menu-link px-3">
-                                                    <span class="menu-title">New Group</span>
+                                                    <span class="menu-title">Nuevo grupo</span>
                                                     <span class="menu-arrow"></span>
                                                 </a>
                                                 <!--end::Menu item-->
@@ -352,17 +349,17 @@
                                                 <div class="menu-sub menu-sub-dropdown w-175px py-4">
                                                     <!--begin::Menu item-->
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3">Admin Group</a>
+                                                        <a href="#" class="menu-link px-3">Grupo de administración</a>
                                                     </div>
                                                     <!--end::Menu item-->
                                                     <!--begin::Menu item-->
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3">Staff Group</a>
+                                                        <a href="#" class="menu-link px-3">Grupo de personal</a>
                                                     </div>
                                                     <!--end::Menu item-->
                                                     <!--begin::Menu item-->
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3">Member Group</a>
+                                                        <a href="#" class="menu-link px-3">Grupo de miembros</a>
                                                     </div>
                                                     <!--end::Menu item-->
                                                 </div>
@@ -371,7 +368,7 @@
                                             <!--end::Menu item-->
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3">New Contact</a>
+                                                <a href="#" class="menu-link px-3">Nuevo contacto</a>
                                             </div>
                                             <!--end::Menu item-->
                                             <!--begin::Menu separator-->
@@ -380,8 +377,8 @@
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
                                                 <div class="menu-content px-3 py-3">
-                                                    <a class="btn btn-primary btn-sm px-4" href="#">Generate
-                                                        Reports</a>
+                                                    <a class="btn btn-primary btn-sm px-4" href="#">Generar
+                                                        informes</a>
                                                 </div>
                                             </div>
                                             <!--end::Menu item-->
@@ -403,7 +400,7 @@
                                         </div>
                                         <!--end::Statistics-->
                                         <!--begin::Description-->
-                                        <span class="fs-6 fw-semibold text-gray-500">Another $48,346 to Goal</span>
+                                        <span class="fs-6 fw-semibold text-gray-500">Otro $48,346 a la portería</span>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Statistics-->
@@ -428,7 +425,7 @@
                                 <!--begin::Header-->
                                 <div class="card-header align-items-center border-0">
                                     <!--begin::Title-->
-                                    <h3 class="fw-bold text-gray-900 m-0">Recent Orders</h3>
+                                    <h3 class="fw-bold text-gray-900 m-0">Órdenes recientes</h3>
                                     <!--end::Title-->
                                     <!--begin::Menu-->
                                     <button
@@ -447,7 +444,7 @@
                                         data-kt-menu="true">
                                         <!--begin::Menu item-->
                                         <div class="menu-item px-3">
-                                            <div class="menu-content fs-6 text-gray-900 fw-bold px-3 py-4">Quick Actions
+                                            <div class="menu-content fs-6 text-gray-900 fw-bold px-3 py-4">Acciones rápidas
                                             </div>
                                         </div>
                                         <!--end::Menu item-->
@@ -456,12 +453,12 @@
                                         <!--end::Menu separator-->
                                         <!--begin::Menu item-->
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3">New Ticket</a>
+                                            <a href="#" class="menu-link px-3">Nuevo ticket</a>
                                         </div>
                                         <!--end::Menu item-->
                                         <!--begin::Menu item-->
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3">New Customer</a>
+                                            <a href="#" class="menu-link px-3">Nuevo cliente</a>
                                         </div>
                                         <!--end::Menu item-->
                                         <!--begin::Menu item-->
