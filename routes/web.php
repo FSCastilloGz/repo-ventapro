@@ -5,6 +5,7 @@ use App\Http\Controllers\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ErrorController;
+use App\Http\Controllers\DasPosController;
 
 Route::middleware(['signin'])->group(function () {
     Route::get('/', [SignInController::class, 'index'])->name('signin.index');
@@ -12,14 +13,15 @@ Route::middleware(['signin'])->group(function () {
 });
 
 Route::middleware(['administrator'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+    Route::get('/administrator/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+    Route::get('/administrator/pos', [DasPosController::class, 'index'])->name('daspos.index');
     Route::get('/administrator/error-404', [ErrorController::class, 'administrator'])->name('administrator.error');
 
 
 });
 
 Route::middleware(['seller'])->group(function () {
-    Route::get('/pos', [PosController::class, 'index'])->name('pos.index');
+    Route::get('/seller/pos', [PosController::class, 'index'])->name('pos.index');
     Route::get('/seller/error-404', [ErrorController::class, 'seller'])->name('seller.error');
 });
 
