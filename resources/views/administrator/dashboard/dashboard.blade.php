@@ -1,4 +1,4 @@
-@extends('dashboard.app')
+@extends('administrator.dashboard.app')
 @section('title', 'Panel')
 
 @section('content')
@@ -259,7 +259,7 @@
                                         </div>
                                         <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
                                             title="Michael Eberon">
-                                            <img alt="Pic" src="assets/media/avatars/300-11.jpg" />
+                                            <img alt="Pic" src="{{asset('media/avatars/300-11.jpg')}}" />
                                         </div>
                                         <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
                                             title="Susan Redwood">
@@ -267,7 +267,7 @@
                                         </div>
                                         <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
                                             title="Melody Macy">
-                                            <img alt="Pic" src="assets/media/avatars/300-2.jpg" />
+                                            <img alt="Pic" src="{{asset('media/avatars/300-2.jpg')}}" />
                                         </div>
                                         <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
                                             title="Perry Matthew">
@@ -275,7 +275,7 @@
                                         </div>
                                         <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
                                             title="Barry Walter">
-                                            <img alt="Pic" src="assets/media/avatars/300-12.jpg" />
+                                            <img alt="Pic" src="{{asset('media/avatars/300-12.jpg')}}" />
                                         </div>
                                         <a href="#" class="symbol symbol-35px symbol-circle" data-bs-toggle="modal"
                                             data-bs-target="#kt_modal_view_users">
@@ -523,7 +523,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon">
                                                     <img alt=""
-                                                        src="assets/media/svg/products-categories/t-shirt.svg"
+                                                        src="{{asset('media/svg/products-categories/t-shirt.svg')}}"
                                                         class="" />
                                                 </div>
                                                 <!--end::Icon-->
@@ -546,7 +546,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon">
                                                     <img alt=""
-                                                        src="assets/media/svg/products-categories/gaming.svg"
+                                                        src="{{asset('media/svg/products-categories/gaming.svg')}}"
                                                         class="" />
                                                 </div>
                                                 <!--end::Icon-->
@@ -569,7 +569,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon">
                                                     <img alt=""
-                                                        src="assets/media/svg/products-categories/watch.svg"
+                                                        src="{{asset('media/svg/products-categories/watch.svg')}}"
                                                         class="" />
                                                 </div>
                                                 <!--end::Icon-->
@@ -592,7 +592,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon">
                                                     <img alt=""
-                                                        src="assets/media/svg/products-categories/gloves.svg"
+                                                        src="{{asset('media/svg/products-categories/gloves.svg')}}"
                                                         class="nav-icon" />
                                                 </div>
                                                 <!--end::Icon-->
@@ -615,7 +615,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon">
                                                     <img alt=""
-                                                        src="assets/media/svg/products-categories/shoes.svg"
+                                                        src="{{asset('media/svg/products-categories/shoes.svg')}}"
                                                         class="nav-icon" />
                                                 </div>
                                                 <!--end::Icon-->
@@ -655,7 +655,7 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/210.png"
+                                                                <img src="{{asset('media/stock/ecommerce/210.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -681,7 +681,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/215.png"
+                                                                <img src="{{asset('media/stock/ecommerce/215.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -707,7 +707,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/209.png"
+                                                                <img src="{{asset('media/stock/ecommerce/209.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -759,7 +759,7 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/197.png"
+                                                                <img src="{{asset('media/stock/ecommerce/197.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -785,7 +785,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/178.png"
+                                                                <img src="{{asset('media/stock/ecommerce/178.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -811,7 +811,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/22.png"
+                                                                <img src="{{asset('media/stock/ecommerce/22.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -863,7 +863,7 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/1.png"
+                                                                <img src="{{asset('media/stock/ecommerce/1.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -889,7 +889,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/24.png"
+                                                                <img src="{{asset('media/stock/ecommerce/24.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -915,7 +915,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/71.png"
+                                                                <img src="{{asset('media/stock/ecommerce/71.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -967,7 +967,7 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/41.png"
+                                                                <img src="{{asset('media/stock/ecommerce/41.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -993,7 +993,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/63.png"
+                                                                <img src="{{asset('media/stock/ecommerce/63.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -1019,7 +1019,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/59.png"
+                                                                <img src="{{asset('media/stock/ecommerce/59.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -1071,7 +1071,7 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/10.png"
+                                                                <img src="{{asset('media/stock/ecommerce/10.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -1096,7 +1096,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/96.png"
+                                                                <img src="{{asset('media/stock/ecommerce/96.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -1121,7 +1121,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
-                                                                <img src="assets/media/stock/ecommerce/13.png"
+                                                                <img src="{{asset('media/stock/ecommerce/13.png')}}"
                                                                     class="w-50px ms-n1" alt="" />
                                                             </td>
                                                             <td class="ps-0">
@@ -1318,9 +1318,9 @@
                                         <!--end::Title-->
                                         <!--begin::Illustration-->
                                         <div class="py-10 text-center">
-                                            <img src="assets/media/svg/illustrations/easy/2.svg"
+                                            <img src="{{asset('media/svg/illustrations/easy/2.svg')}}"
                                                 class="theme-light-show w-200px" alt="" />
-                                            <img src="assets/media/svg/illustrations/easy/2-dark.svg"
+                                            <img src="{{asset('media/svg/illustrations/easy/2-dark.svg')}}"
                                                 class="theme-dark-show w-200px" alt="" />
                                         </div>
                                         <!--end::Illustration-->
@@ -1706,7 +1706,7 @@
                                                 <!--begin::Wrapper-->
                                                 <div class="me-3">
                                                     <!--begin::Icon-->
-                                                    <img src="assets/media/stock/ecommerce/210.png"
+                                                    <img src="{{asset('media/stock/ecommerce/210.png')}}"
                                                         class="w-50px ms-n1 me-1" alt="" />
                                                     <!--end::Icon-->
                                                     <!--begin::Title-->
@@ -1829,7 +1829,7 @@
                                                 <!--begin::Wrapper-->
                                                 <div class="me-3">
                                                     <!--begin::Icon-->
-                                                    <img src="assets/media/stock/ecommerce/209.png"
+                                                    <img src="{{asset('media/stock/ecommerce/209.png')}}"
                                                         class="w-50px ms-n1 me-1" alt="" />
                                                     <!--end::Icon-->
                                                     <!--begin::Title-->
@@ -1952,7 +1952,7 @@
                                                 <!--begin::Wrapper-->
                                                 <div class="me-3">
                                                     <!--begin::Icon-->
-                                                    <img src="assets/media/stock/ecommerce/214.png"
+                                                    <img src="{{asset('media/stock/ecommerce/214.png')}}"
                                                         class="w-50px ms-n1 me-1" alt="" />
                                                     <!--end::Icon-->
                                                     <!--begin::Title-->
@@ -2075,7 +2075,7 @@
                                                 <!--begin::Wrapper-->
                                                 <div class="me-3">
                                                     <!--begin::Icon-->
-                                                    <img src="assets/media/stock/ecommerce/211.png"
+                                                    <img src="{{asset('media/stock/ecommerce/211.png')}}"
                                                         class="w-50px ms-n1 me-1" alt="" />
                                                     <!--end::Icon-->
                                                     <!--begin::Title-->
@@ -2199,7 +2199,7 @@
                                                 <!--begin::Wrapper-->
                                                 <div class="me-3">
                                                     <!--begin::Icon-->
-                                                    <img src="assets/media/stock/ecommerce/215.png"
+                                                    <img src="{{asset('media/stock/ecommerce/215.png')}}"
                                                         class="w-50px ms-n1 me-1" alt="" />
                                                     <!--end::Icon-->
                                                     <!--begin::Title-->
@@ -2323,7 +2323,7 @@
                                                 <!--begin::Wrapper-->
                                                 <div class="me-3">
                                                     <!--begin::Icon-->
-                                                    <img src="assets/media/stock/ecommerce/192.png"
+                                                    <img src="{{asset('media/stock/ecommerce/192.png')}}"
                                                         class="w-50px ms-n1 me-1" alt="" />
                                                     <!--end::Icon-->
                                                     <!--begin::Title-->
@@ -2747,7 +2747,21 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('layouts.administrator_footer')
+        @include('administrator.layouts.administrator_footer')
         <!--end::Footer-->
     </div>
+@endsection
+
+@section('scripts')
+		<!--begin::Vendors Javascript(used for this page only)-->
+		<script src="{{asset('plugins/custom/datatables/datatables.bundle.js')}}"></script>
+		<script src="{{asset('plugins/custom/vis-timeline/vis-timeline.bundle.js')}}"></script>
+		<!--end::Vendors Javascript-->
+		<!--begin::Custom Javascript(used for this page only)-->
+		<script src="{{asset('js/widgets.bundle.js')}}"></script>
+		<script src="{{asset('js/custom/widgets.js')}}"></script>
+		<script src="{{asset('js/custom/apps/chat/chat.js')}}"></script>
+		<script src="{{asset('js/custom/utilities/modals/upgrade-plan.js')}}"></script>
+		<script src="{{asset('js/custom/utilities/modals/users-search.js')}}"></script>
+		<!--end::Custom Javascript-->
 @endsection

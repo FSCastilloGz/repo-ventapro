@@ -11,7 +11,7 @@ class PosController extends Controller
      */
     public function index()
     {
-        return view('pos/pos');
+        return view('seller/pos/pos');
     }
 
     /**

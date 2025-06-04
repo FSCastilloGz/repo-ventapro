@@ -24,14 +24,13 @@ License: For each use you must have a valid license purchased only from above li
 		<meta property="og:title" content="Metronic - The World's #1 Selling Bootstrap Admin Template by KeenThemes" />
 		<meta property="og:url" content="https://keenthemes.com/metronic" />
 		<meta property="og:site_name" content="Metronic by Keenthemes" />
-		<link rel="canonical" href="http://preview.keenthemes.comdashboards/ecommerce.html" />
+		<link rel="canonical" href="http://preview.keenthemes.comdashboards/pos.html" />
 		<link rel="shortcut icon" href="{{asset('media/logos/vector.ico')}}" />
 		<!--begin::Fonts(mandatory for all pages)-->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
 		<!--end::Fonts-->
 		<!--begin::Vendor Stylesheets(used for this page only)-->
 		<link href="{{asset('plugins/custom/datatables/datatables.bundle.css')}}" rel="stylesheet" type="text/css" />
-		<link href="{{asset('plugins/custom/vis-timeline/vis-timeline.bundle.css')}}" rel="stylesheet" type="text/css" />
 		<!--end::Vendor Stylesheets-->
 		<!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
 		<link href="{{asset('plugins/global/plugins.bundle.css')}}" rel="stylesheet" type="text/css" />
@@ -41,7 +40,7 @@ License: For each use you must have a valid license purchased only from above li
 	</head>
 	<!--end::Head-->
 	<!--begin::Body-->
-	<body id="kt_app_body" data-kt-app-layout="dark-sidebar" data-kt-app-header-fixed="true" data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-hoverable="true" data-kt-app-sidebar-push-header="true" data-kt-app-sidebar-push-toolbar="true" data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default">
+	<body id="kt_app_body" data-kt-app-layout="dark-sidebar" data-kt-app-header-fixed="true" data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-minimize="on" data-kt-app-sidebar-hoverable="true" data-kt-app-sidebar-push-header="true" data-kt-app-sidebar-push-toolbar="true" data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default">
 		<!--begin::Theme mode setup on page load-->
 		<script>var defaultThemeMode = "light"; var themeMode; if ( document.documentElement ) { if ( document.documentElement.hasAttribute("data-bs-theme-mode")) { themeMode = document.documentElement.getAttribute("data-bs-theme-mode"); } else { if ( localStorage.getItem("data-bs-theme") !== null ) { themeMode = localStorage.getItem("data-bs-theme"); } else { themeMode = defaultThemeMode; } } if (themeMode === "system") { themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } document.documentElement.setAttribute("data-bs-theme", themeMode); }</script>
 		<!--end::Theme mode setup on page load-->
@@ -50,12 +49,12 @@ License: For each use you must have a valid license purchased only from above li
 			<!--begin::Page-->
 			<div class="app-page flex-column flex-column-fluid" id="kt_app_page">
 				<!--begin::Header-->
-                @include('layouts.administrator_header')
+                @include('seller.layouts.seller_header')
 				<!--end::Header-->
 				<!--begin::Wrapper-->
 				<div class="app-wrapper flex-column flex-row-fluid" id="kt_app_wrapper">
 					<!--begin::Sidebar-->
-                    @include('layouts.administrator_sidebar')
+                    @include('seller.layouts.seller_sidebar')
 					<!--end::Sidebar-->
 					<!--begin::Main-->
                     @yield('content')
@@ -1807,511 +1806,6 @@ License: For each use you must have a valid license purchased only from above li
 			<!--end::Modal dialog-->
 		</div>
 		<!--end::Modal - Upgrade plan-->
-		<!--begin::Modal - View Users-->
-		<div class="modal fade" id="kt_modal_view_users" tabindex="-1" aria-hidden="true">
-			<!--begin::Modal dialog-->
-			<div class="modal-dialog mw-650px">
-				<!--begin::Modal content-->
-				<div class="modal-content">
-					<!--begin::Modal header-->
-					<div class="modal-header pb-0 border-0 justify-content-end">
-						<!--begin::Close-->
-						<div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
-							<i class="ki-duotone ki-cross fs-1">
-								<span class="path1"></span>
-								<span class="path2"></span>
-							</i>
-						</div>
-						<!--end::Close-->
-					</div>
-					<!--begin::Modal header-->
-					<!--begin::Modal body-->
-					<div class="modal-body scroll-y mx-5 mx-xl-18 pt-0 pb-15">
-						<!--begin::Heading-->
-						<div class="text-center mb-13">
-							<!--begin::Title-->
-							<h1 class="mb-3">Browse Users</h1>
-							<!--end::Title-->
-							<!--begin::Description-->
-							<div class="text-muted fw-semibold fs-5">If you need more info, please check out our
-							<a href="#" class="link-primary fw-bold">Users Directory</a>.</div>
-							<!--end::Description-->
-						</div>
-						<!--end::Heading-->
-						<!--begin::Users-->
-						<div class="mb-15">
-							<!--begin::List-->
-							<div class="mh-375px scroll-y me-n7 pe-7">
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-6.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Emma Smith
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Art Director</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">smith@kpmg.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$23,000</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<span class="symbol-label bg-light-danger text-danger fw-semibold">M</span>
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Melody Macy
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Marketing Analytic</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">melody@altbox.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$50,500</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-1.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Max Smith
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Software Enginer</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">max@kt.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$75,900</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-5.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Sean Bean
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Web Developer</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">sean@dellito.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$10,500</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-25.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Brian Cox
-											<span class="badge badge-light fs-8 fw-semibold ms-2">UI/UX Designer</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">brian@exchange.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$20,000</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<span class="symbol-label bg-light-warning text-warning fw-semibold">C</span>
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Mikaela Collins
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Head Of Marketing</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">mik@pex.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$9,300</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-9.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Francis Mitcham
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Software Arcitect</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">f.mit@kpmg.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$15,000</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<span class="symbol-label bg-light-danger text-danger fw-semibold">O</span>
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Olivia Wild
-											<span class="badge badge-light fs-8 fw-semibold ms-2">System Admin</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">olivia@corpmail.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$23,000</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<span class="symbol-label bg-light-primary text-primary fw-semibold">N</span>
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Neil Owen
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Account Manager</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">owen.neil@gmail.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$45,800</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-23.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Dan Wilson
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Web Desinger</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">dam@consilting.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$90,500</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<span class="symbol-label bg-light-danger text-danger fw-semibold">E</span>
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Emma Bold
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Corporate Finance</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">emma@intenso.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$5,000</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5 border-bottom border-gray-300 border-bottom-dashed">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-12.jpg" />
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Ana Crown
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Customer Relationship</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">ana.cf@limtel.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$70,000</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-								<!--begin::User-->
-								<div class="d-flex flex-stack py-5">
-									<!--begin::Details-->
-									<div class="d-flex align-items-center">
-										<!--begin::Avatar-->
-										<div class="symbol symbol-35px symbol-circle">
-											<span class="symbol-label bg-light-info text-info fw-semibold">A</span>
-										</div>
-										<!--end::Avatar-->
-										<!--begin::Details-->
-										<div class="ms-6">
-											<!--begin::Name-->
-											<a href="#" class="d-flex align-items-center fs-5 fw-bold text-gray-900 text-hover-primary">Robert Doe
-											<span class="badge badge-light fs-8 fw-semibold ms-2">Marketing Executive</span></a>
-											<!--end::Name-->
-											<!--begin::Email-->
-											<div class="fw-semibold text-muted">robert@benko.com</div>
-											<!--end::Email-->
-										</div>
-										<!--end::Details-->
-									</div>
-									<!--end::Details-->
-									<!--begin::Stats-->
-									<div class="d-flex">
-										<!--begin::Sales-->
-										<div class="text-end">
-											<div class="fs-5 fw-bold text-gray-900">$45,500</div>
-											<div class="fs-7 text-muted">Sales</div>
-										</div>
-										<!--end::Sales-->
-									</div>
-									<!--end::Stats-->
-								</div>
-								<!--end::User-->
-							</div>
-							<!--end::List-->
-						</div>
-						<!--end::Users-->
-						<!--begin::Notice-->
-						<div class="d-flex justify-content-between">
-							<!--begin::Label-->
-							<div class="fw-semibold">
-								<label class="fs-6">Adding Users by Team Members</label>
-								<div class="fs-7 text-muted">If you need more info, please check budget planning</div>
-							</div>
-							<!--end::Label-->
-							<!--begin::Switch-->
-							<label class="form-check form-switch form-check-custom form-check-solid">
-								<input class="form-check-input" type="checkbox" value="" checked="checked" />
-								<span class="form-check-label fw-semibold text-muted">Allowed</span>
-							</label>
-							<!--end::Switch-->
-						</div>
-						<!--end::Notice-->
-					</div>
-					<!--end::Modal body-->
-				</div>
-				<!--end::Modal content-->
-			</div>
-			<!--end::Modal dialog-->
-		</div>
-		<!--end::Modal - View Users-->
 		<!--begin::Modal - Users Search-->
 		<div class="modal fade" id="kt_modal_users_search" tabindex="-1" aria-hidden="true">
 			<!--begin::Modal dialog-->
@@ -3048,13 +2542,13 @@ License: For each use you must have a valid license purchased only from above li
 												<!--end::Checkbox-->
 												<!--begin::Avatar-->
 												<div class="symbol symbol-35px symbol-circle">
-													<span class="symbol-label bg-light-info text-info fw-semibold">A</span>
+													<span class="symbol-label bg-light-success text-success fw-semibold">L</span>
 												</div>
 												<!--end::Avatar-->
 												<!--begin::Details-->
 												<div class="ms-5">
-													<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">Robert Doe</a>
-													<div class="fw-semibold text-muted">robert@benko.com</div>
+													<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">Lucy Kunic</a>
+													<div class="fw-semibold text-muted">lucy.m@fentech.com</div>
 												</div>
 												<!--end::Details-->
 											</div>
@@ -3611,13 +3105,13 @@ License: For each use you must have a valid license purchased only from above li
 									<div class="d-flex align-items-center">
 										<!--begin::Avatar-->
 										<div class="symbol symbol-35px symbol-circle">
-											<img alt="Pic" src="assets/media/avatars/300-5.jpg" />
+											<img alt="Pic" src="assets/media/avatars/300-25.jpg" />
 										</div>
 										<!--end::Avatar-->
 										<!--begin::Details-->
 										<div class="ms-5">
-											<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">Sean Bean</a>
-											<div class="fw-semibold text-muted">sean@dellito.com</div>
+											<a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary mb-2">Brian Cox</a>
+											<div class="fw-semibold text-muted">brian@exchange.com</div>
 										</div>
 										<!--end::Details-->
 									</div>
@@ -3668,17 +3162,7 @@ License: For each use you must have a valid license purchased only from above li
 		<script src="{{asset('plugins/global/plugins.bundle.js')}}"></script>
 		<script src="{{asset('js/scripts.bundle.js')}}"></script>
 		<!--end::Global Javascript Bundle-->
-		<!--begin::Vendors Javascript(used for this page only)-->
-		<script src="{{asset('plugins/custom/datatables/datatables.bundle.js')}}"></script>
-		<script src="{{asset('plugins/custom/vis-timeline/vis-timeline.bundle.js')}}"></script>
-		<!--end::Vendors Javascript-->
-		<!--begin::Custom Javascript(used for this page only)-->
-		<script src="{{asset('js/widgets.bundle.js')}}"></script>
-		<script src="{{asset('js/custom/widgets.js')}}"></script>
-		<script src="{{asset('js/custom/apps/chat/chat.js')}}"></script>
-		<script src="{{asset('js/custom/utilities/modals/upgrade-plan.js')}}"></script>
-		<script src="{{asset('js/custom/utilities/modals/users-search.js')}}"></script>
-		<!--end::Custom Javascript-->
+        @yield('scripts')
 		<!--end::Javascript-->
 	</body>
 	<!--end::Body-->

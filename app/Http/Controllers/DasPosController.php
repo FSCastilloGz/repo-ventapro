@@ -11,7 +11,7 @@ class DasPosController extends Controller
      */
     public function index()
     {
-        return view('dashboard/pos');
+        return view('administrator/dashboard/pos');
     }
 
     /**

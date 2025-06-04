@@ -1,4 +1,4 @@
-@extends('pos.app')
+@extends('seller.pos.app')
 @section('title', 'POS')
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -790,7 +790,22 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('layouts.seller_footer')
+        @include('seller.layouts.seller_footer')
         <!--end::Footer-->
     </div>
+@endsection
+
+@section('scripts')
+		<!--begin::Vendors Javascript(used for this page only)-->
+		<script src="{{asset('plugins/custom/datatables/datatables.bundle.js')}}"></script>
+		<!--end::Vendors Javascript-->
+		<!--begin::Custom Javascript(used for this page only)-->
+		<script src="{{asset('js/custom/pages/general/pos.js')}}"></script>
+		<script src="{{asset('js/widgets.bundle.js')}}"></script>
+		<script src="{{asset('js/custom/widgets.js')}}"></script>
+		<script src="{{asset('js/custom/apps/chat/chat.js')}}"></script>
+		<script src="{{asset('js/custom/utilities/modals/upgrade-plan.js')}}"></script>
+		<script src="{{asset('js/custom/utilities/modals/users-search.js')}}"></script>
+		<!--end::Custom Javascript-->
+
 @endsection

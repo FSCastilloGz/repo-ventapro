@@ -1,4 +1,4 @@
-@extends('dashboard.app')
+@extends('administrator.dashboard.app')
 @section('title', 'POS')
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -71,7 +71,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon mb-3">
                                                     <!--begin::Food icon-->
-                                                    <img src="assets/media/svg/food-icons/spaghetti.svg" class="w-50px"
+                                                    <img src="{{asset('media/svg/food-icons/spaghetti.svg')}}" class="w-50px"
                                                         alt="" />
                                                     <!--end::Food icon-->
                                                 </div>
@@ -95,7 +95,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon mb-3">
                                                     <!--begin::Food icon-->
-                                                    <img src="assets/media/svg/food-icons/salad.svg" class="w-50px"
+                                                    <img src="{{asset('media/svg/food-icons/salad.svg')}}" class="w-50px"
                                                         alt="" />
                                                     <!--end::Food icon-->
                                                 </div>
@@ -119,7 +119,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon mb-3">
                                                     <!--begin::Food icon-->
-                                                    <img src="assets/media/svg/food-icons/cheeseburger.svg" class="w-50px"
+                                                    <img src="{{asset('media/svg/food-icons/cheeseburger.svg')}}" class="w-50px"
                                                         alt="" />
                                                     <!--end::Food icon-->
                                                 </div>
@@ -143,7 +143,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon mb-3">
                                                     <!--begin::Food icon-->
-                                                    <img src="assets/media/svg/food-icons/coffee.svg" class="w-50px"
+                                                    <img src="{{asset('media/svg/food-icons/coffee.svg')}}" class="w-50px"
                                                         alt="" />
                                                     <!--end::Food icon-->
                                                 </div>
@@ -167,7 +167,7 @@
                                                 <!--begin::Icon-->
                                                 <div class="nav-icon mb-3">
                                                     <!--begin::Food icon-->
-                                                    <img src="assets/media/svg/food-icons/cheesecake.svg" class="w-50px"
+                                                    <img src="{{asset('media/svg/food-icons/cheesecake.svg')}}" class="w-50px"
                                                         alt="" />
                                                     <!--end::Food icon-->
                                                 </div>
@@ -195,7 +195,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-2.jpg"
+                                                        <img src="{{asset('media/stock/food/img-2.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -224,7 +224,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-7.jpg"
+                                                        <img src="{{asset('media/stock/food/img-7.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -261,7 +261,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-11.jpg"
+                                                        <img src="{{asset('media/stock/food/img-11.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -289,7 +289,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-5.jpg"
+                                                        <img src="{{asset('media/stock/food/img-5.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -325,7 +325,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-5.jpg"
+                                                        <img src="{{asset('media/stock/food/img-5.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -353,7 +353,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-11.jpg"
+                                                        <img src="{{asset('media/stock/food/img-11.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -389,7 +389,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-3.jpg"
+                                                        <img src="{{asset('media/stock/food/img-3.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -417,7 +417,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-5.jpg"
+                                                        <img src="{{asset('media/stock/food/img-5.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -454,7 +454,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-10.jpg"
+                                                        <img src="{{asset('media/stock/food/img-10.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -482,7 +482,7 @@
                                                     <!--begin::Body-->
                                                     <div class="card-body text-center">
                                                         <!--begin::Food img-->
-                                                        <img src="assets/media/stock/food/img-5.jpg"
+                                                        <img src="{{asset('media/stock/food/img-5.jpg')}}"
                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                             alt="" />
                                                         <!--end::Food img-->
@@ -551,7 +551,7 @@
                                                 <tr data-kt-pos-element="item" data-kt-pos-item-price="33">
                                                     <td class="pe-0">
                                                         <div class="d-flex align-items-center">
-                                                            <img src="assets/media/stock/food/img-2.jpg"
+                                                            <img src="{{asset('media/stock/food/img-2.jpg')}}"
                                                                 class="w-50px h-50px rounded-3 me-3" alt="" />
                                                             <span
                                                                 class="fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6 me-1">Bistec t-bone</span>
@@ -594,7 +594,7 @@
                                                 <tr data-kt-pos-element="item" data-kt-pos-item-price="7.5">
                                                     <td class="pe-0">
                                                         <div class="d-flex align-items-center">
-                                                            <img src="assets/media/stock/food/img-9.jpg"
+                                                            <img src="{{asset('media/stock/food/img-9.jpg')}}"
                                                                 class="w-50px h-50px rounded-3 me-3" alt="" />
                                                             <span
                                                                 class="fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6 me-1">Sopa
@@ -638,7 +638,7 @@
                                                 <tr data-kt-pos-element="item" data-kt-pos-item-price="13.5">
                                                     <td class="pe-0">
                                                         <div class="d-flex align-items-center">
-                                                            <img src="assets/media/stock/food/img-3.jpg"
+                                                            <img src="{{asset('media/stock/food/img-3.jpg')}}"
                                                                 class="w-50px h-50px rounded-3 me-3" alt="" />
                                                             <span
                                                                 class="fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6 me-1">Panquequeses</span>
@@ -790,7 +790,21 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('layouts.seller_footer')
+        @include('administrator.layouts.administrator_footer')
         <!--end::Footer-->
     </div>
+@endsection
+
+@section('scripts')
+		<!--begin::Vendors Javascript(used for this page only)-->
+		<script src="{{asset('plugins/custom/datatables/datatables.bundle.js')}}"></script>
+		<!--end::Vendors Javascript-->
+		<!--begin::Custom Javascript(used for this page only)-->
+		<script src="{{asset('js/custom/pages/general/pos.js')}}"></script>
+		<script src="{{asset('js/widgets.bundle.js')}}"></script>
+		<script src="{{asset('js/custom/widgets.js')}}"></script>
+		<script src="{{asset('js/custom/apps/chat/chat.js')}}"></script>
+		<script src="{{asset('js/custom/utilities/modals/upgrade-plan.js')}}"></script>
+		<script src="{{asset('js/custom/utilities/modals/users-search.js')}}"></script>
+		<!--end::Custom Javascript-->
 @endsection
