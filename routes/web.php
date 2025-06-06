@@ -19,6 +19,8 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/administrator/error-404', [ErrorController::class, 'administrator'])->name('administrator.error');
     Route::get('/administrator/categories', [CategoryController::class, 'index'])->name('category.index');
     Route::get('/administrator/show-category/{id}', [CategoryController::class, 'show'])->name('category.show');
+    Route::get('/administrator/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
+    Route::post('/administrator/update-category/{id}', [CategoryController::class, 'update'])->name('category.update');
 });
 
 Route::middleware(['seller'])->group(function () {

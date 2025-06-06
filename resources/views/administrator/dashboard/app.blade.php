@@ -79,8 +79,10 @@ License: For each use you must have a valid license purchased only from above li
 		<!--begin::Global Javascript Bundle(mandatory for all pages)-->
 		<script src="{{asset('plugins/global/plugins.bundle.js')}}"></script>
 		<script src="{{asset('js/scripts.bundle.js')}}"></script>
+        <script src="{{asset('plugins/custom/datatables/datatables.bundle.js')}}"></script>
+        <script src="{{ asset('plugins/custom/fslightbox/fslightbox.bundle.js') }}"></script>
 		<!--end::Global Javascript Bundle-->
-        @yield('scripts')
+        @stack('scripts')
 		<!--end::Javascript-->
 	</body>
 	<!--end::Body-->

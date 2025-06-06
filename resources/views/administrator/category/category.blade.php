@@ -42,8 +42,8 @@
                             <a href="#" class="btn btn-sm fw-bold btn-light-info" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
                                 </i>Importar</a>
                             <!--end::Menu toggle-->
                             <!--begin::Menu 1-->
@@ -79,7 +79,7 @@
                                             data-kt-menu-dismiss="true">Aplicar</button>
                                     </div>
                                     <!--end::Actions-->
-                                    
+
                                 </div>
                                 <!--end::Form-->
                             </div>
@@ -131,10 +131,10 @@
                         </div>
                         <!--end::Menu-->
                         <!--end::Export dropdown-->
-                        			<!--begin::Hide default export buttons-->
-			<div id="kt_datatable_example_buttons" class="d-none"></div>
-			<!--end::Hide default export buttons->
-                        <!--end::Primary button-->
+                        <!--begin::Hide default export buttons-->
+                        <div id="kt_datatable_example_buttons" class="d-none"></div>
+                        <!--end::Hide default export buttons->
+                            <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
                 </div>
@@ -293,73 +293,81 @@
                                     </tr>
                                 </thead>
                                 <tbody class="fw-semibold text-gray-600">
-                                    @foreach($categories as $category)
-                                    <tr>
-                                        <td>
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <!--begin::Thumbnail-->
-                                                <a href="apps/ecommerce/catalog/edit-category.html"
-                                                    class="symbol symbol-50px">
-                                                    @if (file_exists(public_path('storage/' . $category->imagen)))
-                                                        <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $category->imagen) }}');"></span>
-                                                    @else
-                                                        <div class="symbol-label fs-2 fw-semibold text-primary rounded-3">{{ substr($category->nombre_categoria, 0, 1) }}</div>
-                                                    @endif
-                                                </a>
-                                                <!--end::Thumbnail-->
-                                                <div class="ms-5">
-                                                    <!--begin::Title-->
+                                    @foreach ($categories as $category)
+                                        <tr>
+                                            <td>
+                                                <div class="form-check form-check-sm form-check-custom form-check-solid">
+                                                    <input class="form-check-input" type="checkbox" value="1" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <!--begin::Thumbnail-->
                                                     <a href="apps/ecommerce/catalog/edit-category.html"
-                                                        class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
-                                                        data-kt-ecommerce-category-filter="category_name" id="category_name">{{ $category->nombre_categoria }} </a>
-                                                    <!--end::Title-->
+                                                        class="symbol symbol-50px">
+                                                        @if (file_exists(public_path('storage/' . $category->imagen)))
+                                                            <span class="symbol-label"
+                                                                style="background-image:url('{{ asset('storage/' . $category->imagen) }}');"></span>
+                                                        @else
+                                                            <div
+                                                                class="symbol-label fs-2 fw-semibold text-primary rounded-3">
+                                                                {{ substr($category->nombre_categoria, 0, 1) }}</div>
+                                                        @endif
+                                                    </a>
+                                                    <!--end::Thumbnail-->
+                                                    <div class="ms-5">
+                                                        <!--begin::Title-->
+                                                        <a href="apps/ecommerce/catalog/edit-category.html"
+                                                            class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
+                                                            data-kt-ecommerce-category-filter="category_name"
+                                                            id="category_name">{{ $category->nombre_categoria }} </a>
+                                                        <!--end::Title-->
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="text-muted fs-7 fw-bold" id="category_description">{{ $category->descripcion }}</div>
-                                        </td>
-                                        <td data-filter="{{ $category->estado == '1' ? '1' : '0' }}" class="text-center">
-                                            <!--begin::Badges-->
-                                            <div class="badge badge-light-{{ $category->estado == '1' ? 'success' : 'danger' }} fw-bold"
-                                                id="category_status_badge">{{ $category->estado == '1' ? 'Activo' : 'Inactivo' }}</div>
-                                            <!--end::Badges-->
-                                        </td>
-                                        <td class="text-end">
-                                            <a href="#"
-                                                class="btn btn-sm btn-light btn-active-light-primary btn-flex btn-center"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">Acciones
-                                                <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
-                                            <!--begin::Menu-->
-                                            <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
-                                                data-kt-menu="true">
-                                                <!--begin::Menu item-->
-                                                <div class="menu-item px-3">
-                                                    <a href="{{ route('category.show', $category->id_categoria) }}"
-                                                        class="menu-link px-3">Mostrar</a>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="text-muted fs-7 fw-bold" id="category_description">
+                                                    {{ $category->descripcion }}</div>
+                                            </td>
+                                            <td data-filter="{{ $category->estado == '1' ? '1' : '0' }}"
+                                                class="text-center">
+                                                <!--begin::Badges-->
+                                                <div class="badge badge-light-{{ $category->estado == '1' ? 'success' : 'danger' }} fw-bold"
+                                                    id="category_status_badge">
+                                                    {{ $category->estado == '1' ? 'Activo' : 'Inactivo' }}</div>
+                                                <!--end::Badges-->
+                                            </td>
+                                            <td class="text-end">
+                                                <a href="#"
+                                                    class="btn btn-sm btn-light btn-active-light-primary btn-flex btn-center"
+                                                    data-kt-menu-trigger="click"
+                                                    data-kt-menu-placement="bottom-end">Acciones
+                                                    <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
+                                                <!--begin::Menu-->
+                                                <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
+                                                    data-kt-menu="true">
+                                                    <!--begin::Menu item-->
+                                                    <div class="menu-item px-3">
+                                                        <a href="{{ route('category.show', $category->id_categoria) }}"
+                                                            class="menu-link px-3">Mostrar</a>
+                                                    </div>
+                                                    <!--end::Menu item-->
+                                                    <!--begin::Menu item-->
+                                                    <div class="menu-item px-3">
+                                                        <a href="{{ route('category.edit', $category->id_categoria) }}"
+                                                            class="menu-link px-3">Editar</a>
+                                                    </div>
+                                                    <!--end::Menu item-->
+                                                    <!--begin::Menu item-->
+                                                    <div class="menu-item px-3">
+                                                        <a href="#" class="menu-link px-3"
+                                                            data-kt-filter="delete_row">Eliminar</a>
+                                                    </div>
+                                                    <!--end::Menu item-->
                                                 </div>
-                                                <!--end::Menu item-->
-                                                <!--begin::Menu item-->
-                                                <div class="menu-item px-3">
-                                                    <a href="apps/ecommerce/catalog/add-category.html"
-                                                        class="menu-link px-3">Editar</a>
-                                                </div>
-                                                <!--end::Menu item-->
-                                                <!--begin::Menu item-->
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-filter="delete_row">Eliminar</a>
-                                                </div>
-                                                <!--end::Menu item-->
-                                            </div>
-                                            <!--end::Menu-->
-                                        </td>
-                                    </tr>
+                                                <!--end::Menu-->
+                                            </td>
+                                        </tr>
                                     @endforeach
                                 </tbody>
                                 <!--end::Table body-->
@@ -380,15 +388,10 @@
         <!--end::Footer-->
     </div>
 @endsection
-@section('scripts')
+@push('scripts')
     <!--begin::Vendors Javascript(used for this page only)-->
-    <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
-    <script src="{{asset('plugins/custom/prismjs/prismjs.bundle.js')}}"></script>
-        <!--end::Vendors Javascript-->
-        <!--begin::Custom Javascript(used for this page only)-->
-        <!--end::Custom Javascript-->
-        <script src="{{asset('js/custom/documentation/documentation.js')}}"></script>
-        <script src="{{asset('js/custom/documentation/search.js')}}"></script>
+    <!--end::Vendors Javascript-->
+    <!--begin::Custom Javascript(used for this page only)-->
     <script>
         "use strict";
 
@@ -430,7 +433,7 @@
                             title: documentTitle,
                             exportOptions: {
                                 columns: ':not(:first-child):not(:last-child)'
-                                 // Excluye la primera y la última columna
+                                // Excluye la primera y la última columna
                             }
                         },
                         {
@@ -438,7 +441,7 @@
                             title: documentTitle,
                             exportOptions: {
                                 columns: ':not(:first-child):not(:last-child)'
-                                 // Excluye la primera y la última columna
+                                // Excluye la primera y la última columna
                             }
                         },
                         {
@@ -446,7 +449,7 @@
                             title: documentTitle,
                             exportOptions: {
                                 columns: ':not(:first-child):not(:last-child)'
-                                 // Excluye la primera y la última columna
+                                // Excluye la primera y la última columna
                             },
                             boom: true
                         },
@@ -455,9 +458,9 @@
                             title: documentTitle,
                             exportOptions: {
                                 columns: ':not(:first-child):not(:last-child)'
-                                 // Excluye la primera y la última columna
+                                // Excluye la primera y la última columna
                             },
-                            customize: function (doc) {
+                            customize: function(doc) {
                                 // Encabezados en negrita, centrados y con fondo gris claro
                                 doc.styles.tableHeader = {
                                     bold: true,
@@ -510,7 +513,7 @@
                 });
             }
 
-            
+
             // Delete customer
             var handleDeleteRows = () => {
                 // Select all delete buttons
@@ -759,4 +762,5 @@
             KTDatatablesExample.init();
         });
     </script>
-@endsection
+    <!--end::Custom Javascript-->
+@endpush

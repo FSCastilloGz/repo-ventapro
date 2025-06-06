@@ -2752,16 +2752,9 @@
     </div>
 @endsection
 
-@section('scripts')
+@push('scripts')
 		<!--begin::Vendors Javascript(used for this page only)-->
-		<script src="{{asset('plugins/custom/datatables/datatables.bundle.js')}}"></script>
-		<script src="{{asset('plugins/custom/vis-timeline/vis-timeline.bundle.js')}}"></script>
 		<!--end::Vendors Javascript-->
 		<!--begin::Custom Javascript(used for this page only)-->
-		<script src="{{asset('js/widgets.bundle.js')}}"></script>
-		<script src="{{asset('js/custom/widgets.js')}}"></script>
-		<script src="{{asset('js/custom/apps/chat/chat.js')}}"></script>
-		<script src="{{asset('js/custom/utilities/modals/upgrade-plan.js')}}"></script>
-		<script src="{{asset('js/custom/utilities/modals/users-search.js')}}"></script>
 		<!--end::Custom Javascript-->
-@endsection
+@endpush
