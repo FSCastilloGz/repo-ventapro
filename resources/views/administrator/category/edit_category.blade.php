@@ -220,7 +220,7 @@
                                 <a class="btn btn-light-primary me-5" href="{{ route('category.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
-                                <button type="submit" id="kt_ecommerce_add_category_submit" class="btn btn-light-success">
+                                <button type="submit" id="kt_docs_formvalidation_text_submit" class="btn btn-light-success">
                                     <span class="indicator-label">Guardar cambios</span>
                                     <span class="indicator-progress">Por favor espera...
                                         <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -243,8 +243,8 @@
 
 @endsection
 @push('scripts')
+
     <script>
-        // Define form element
         // Define form element
         const form = document.getElementById('kt_docs_formvalidation_text');
 
@@ -271,6 +271,7 @@
                 }
             }
         );
+
 
     </script>
 @endpush
