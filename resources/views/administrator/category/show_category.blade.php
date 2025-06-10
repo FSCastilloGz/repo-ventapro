@@ -70,11 +70,34 @@
                                 <!--begin::Card body-->
                                 <div class="card-body text-center pt-0">
                                     <!--begin::Image input-->
+                                    <style>
+                                        .image-input-placeholder {
+                                            background-image: url('{{ asset('media/svg/files/blank-image.svg') }}');
+                                        }
+
+                                        [data-bs-theme="dark"] .image-input-placeholder {
+                                            background-image: url('{{ asset('media/svg/files/blank-image-dark.svg') }}');
+                                        }
+                                    </style>
+
+                                    @if ($imagen_category == null)
+                                        <!--begin::Image input-->
+                                        <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
+                                            data-kt-image-input="true">
+                                            <!--begin::Preview existing avatar-->
+                                            <!--begin::Overlay-->
+                                                <div class="image-input-wrapper w-150px h-150px">
+                                                </div>
+                                            <!--end::Preview existing avatar-->
+                                        </div>
+                                        <!--end::Image input-->
+                                    @else
                                     <!--begin::Image input-->
-                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
+                                    <div class="image-input image-input-outline image-input-placeholder mb-3"
                                         data-kt-image-input="true">
                                         <!--begin::Preview existing avatar-->
                                         <!--begin::Overlay-->
+
                                         <a class="d-block overlay" data-fslightbox="lightbox-basic"
                                             href="{{ asset('storage/' . $imagen_category) }}">
                                             <div class="image-input-wrapper w-150px h-150px"
@@ -90,6 +113,7 @@
                                         <!--end::Preview existing avatar-->
                                     </div>
                                     <!--end::Image input-->
+                                    @endif
                                 </div>
                                 <!--end::Card body-->
                             </div>
@@ -104,27 +128,28 @@
                                     </div>
                                     <!--end::Card title-->
                                     <!--begin::Card toolbar-->
-                                    <div class="card-toolbar">
+                                    {{-- <div class="card-toolbar">
                                         @if ($estado_category == 1)
-                                        <div class="rounded-circle bg-success w-15px h-15px"
-                                            id="kt_ecommerce_add_category_status"></div>
+                                            <div class="rounded-circle bg-success w-15px h-15px"
+                                                id="kt_ecommerce_add_category_status"></div>
                                         @else
-                                        <div class="rounded-circle bg-danger w-15px h-15px"
-                                            id="kt_ecommerce_add_category_status"></div>
+                                            <div class="rounded-circle bg-danger w-15px h-15px"
+                                                id="kt_ecommerce_add_category_status"></div>
                                         @endif
-                                    </div>
+                                    </div> --}}
                                     <!--begin::Card toolbar-->
                                 </div>
                                 <!--end::Card header-->
                                 <!--begin::Card body-->
                                 <div class="card-body pt-0">
                                     <!--begin::Select2-->
-                                    <select class="form-select form-select-solid mb-2" data-control="select2" data-hide-search="true"
-                                        data-placeholder="Select an option" id="kt_ecommerce_add_category_status_select" disabled>
-                                        @if($estado_category == 1)
-                                        <option value="published">Activo</option>
+                                    <select class="form-select form-select-solid mb-2" data-control="select2"
+                                        data-hide-search="true" data-placeholder="Select an option"
+                                        id="kt_ecommerce_add_category_status_select" disabled>
+                                        @if ($estado_category == 1)
+                                            <option value="published">Activo</option>
                                         @else
-                                        <option value="unpublished">Inactivo</option>
+                                            <option value="unpublished">Inactivo</option>
                                         @endif
                                     </select>
                                     <!--end::Select2-->

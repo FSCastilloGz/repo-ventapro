@@ -59,7 +59,7 @@
                         <!--begin::Aside column-->
                         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
                             <!--begin::Thumbnail settings-->
-                            <div class="card card-flush py-4">
+                            <div class="card card-flush py-4 ">
                                 <!--begin::Card header-->
                                 <div class="card-header">
                                     <!--begin::Card title-->
@@ -70,65 +70,123 @@
                                 </div>
                                 <!--end::Card header-->
                                 <!--begin::Card body-->
-                                <div class="card-body text-center pt-0">
+                                <div class="card-body text-center pt-0 fv-row">
                                     <!--begin::Image input-->
-                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
-                                        data-kt-image-input="true">
-                                        <!--begin::Preview existing avatar-->
-                                        <div class="image-input-wrapper w-150px h-150px"
-                                            style="background-image: url({{ asset('storage/' . $imagen_category) }})">
+                                    <!--begin::Image input placeholder-->
+                                    <style>
+                                        .image-input-placeholder {
+                                            background-image: url('{{ asset('media/svg/files/blank-image.svg') }}');
+                                        }
+
+                                        [data-bs-theme="dark"] .image-input-placeholder {
+                                            background-image: url('{{ asset('media/svg/files/blank-image-dark.svg') }}');
+                                        }
+                                    </style>
+                                    <!--end::Image input placeholder-->
+                                    <!--begin::Image input-->
+                                    @if ($imagen_category == null)
+                                        <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
+                                            data-kt-image-input="true">
+                                            <!--begin::Preview existing avatar-->
+                                            <div class="image-input-wrapper w-150px h-150px">
+                                            </div>
+                                            <!--end::Preview existing avatar-->
+                                            <!--begin::Label-->
+                                            <label
+                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                                data-kt-image-input-action="change" data-bs-toggle="tooltip"
+                                                title="Change avatar">
+                                                <!--begin::Icon-->
+                                                <i class="ki-duotone ki-pencil fs-7">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                <!--end::Icon-->
+                                                <!--begin::Inputs-->
+                                                <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
+                                                <input type="hidden" name="avatar_remove" />
+                                                <!--end::Inputs-->
+                                            </label>
+                                            <!--end::Label-->
+                                            <!--begin::Cancel-->
+                                            <span
+                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                                data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
+                                                title="Cancel avatar">
+                                                <i class="ki-duotone ki-cross fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                            </span>
+                                            <!--end::Cancel-->
+                                            <!--begin::Remove-->
+                                            <span
+                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                                data-kt-image-input-action="remove" data-bs-toggle="tooltip"
+                                                title="Remove avatar">
+                                                <i class="ki-duotone ki-cross fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                            </span>
+                                            <!--end::Remove-->
                                         </div>
-                                        <!--end::Preview existing avatar-->
-
-
-                                        <!--begin::Label-->
-                                        <label
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                            title="Cambiar imagen">
-                                            <!--begin::Icon-->
-                                            <i class="ki-duotone ki-pencil fs-7">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <!--end::Icon-->
-                                            <!--begin::Inputs-->
-                                            <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
-                                            <input type="hidden" name="avatar_remove" />
-                                            <!--end::Inputs-->
-                                        </label>
-                                        <!--end::Label-->
-                                        <!--begin::Cancel-->
-                                        <span
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                            title="Cancelar imagen">
-                                            <i class="ki-duotone ki-cross fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </span>
-                                        <!--end::Cancel-->
-                                        <!--begin::Remove-->
-                                        {{-- <span
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                            title="Eliminar avatar">
-                                            <i class="ki-duotone ki-cross fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </span> --}}
-                                        <!--end::Remove-->
-                                    </div>
+                                    @else
+                                        <div class="image-input  image-input-outline image-input-placeholder mb-3"
+                                            data-kt-image-input="true">
+                                            <!--begin::Preview existing avatar-->
+                                            <div class="image-input-wrapper w-150px h-150px"
+                                                style="background-image: url('{{ asset('storage/' . $imagen_category) }}');">
+                                            </div>
+                                            <!--end::Preview existing avatar-->
+                                            <!--begin::Label-->
+                                            <label
+                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                                data-kt-image-input-action="change" data-bs-toggle="tooltip"
+                                                title="Change avatar">
+                                                <!--begin::Icon-->
+                                                <i class="ki-duotone ki-pencil fs-7">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                <!--end::Icon-->
+                                                <!--begin::Inputs-->
+                                                <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
+                                                <input type="hidden" name="avatar_remove" />
+                                                <!--end::Inputs-->
+                                            </label>
+                                            <!--end::Label-->
+                                            <!--begin::Cancel-->
+                                            <span
+                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                                data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
+                                                title="Cancel avatar">
+                                                <i class="ki-duotone ki-cross fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                            </span>
+                                            <!--end::Cancel-->
+                                            <!--begin::Remove-->
+                                            <span
+                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                                data-kt-image-input-action="remove" data-bs-toggle="tooltip"
+                                                title="Remove avatar">
+                                                <i class="ki-duotone ki-cross fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                            </span>
+                                            <!--end::Remove-->
+                                        </div>
+                                    @endif
                                     <!--end::Image input-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría.Solo *.png,
+                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
                                         *.jpg y
                                         *. JPEG se aceptan archivos de imagen</div>
                                     <!--end::Description-->
-                                </div>
-                                <!--end::Card body-->
+                                </div> <!--end::Card body-->
                             </div>
                             <!--end::Thumbnail settings-->
                             <!--begin::Status-->
@@ -154,13 +212,14 @@
                                     <select class="form-select form-select-solid mb-2" data-control="select2"
                                         data-hide-search="true" data-placeholder="Seleccione una opción"
                                         id="kt_ecommerce_add_category_status_select" name="category_status">
-                                        <option value="1" {{ $estado_category == 1 ? 'selected' : '' }}>Activo</option>
+                                        <option value="1" {{ $estado_category == 1 ? 'selected' : '' }}>Activo
+                                        </option>
                                         <option value="0" {{ $estado_category == 0 ? 'selected' : '' }}>Inactivo
                                         </option>
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    {{-- <div class="text-muted fs-7">Establezca el estado de la categoría.</div> --}}
+                                    <div class="text-muted fs-7">Establezca el estado de la categoría.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -198,12 +257,12 @@
                                     </div>
                                     <!--end::Input group-->
                                     <!--begin::Input group-->
-                                    <div>
+                                    <div class="fv-row">
                                         <!--begin::Label-->
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="category_description" class="form-control form-control-solid">{{ $descripcion_category }}</textarea>
+                                        <textarea name="category_description" placeholder="Descripción de la categoría" class="form-control form-control-solid mb-2">{{ $descripcion_category }}</textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
                                         <div class="text-muted fs-7">Establezca una descripción para la categoría para
@@ -220,7 +279,8 @@
                                 <a class="btn btn-light-primary me-5" href="{{ route('category.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
-                                <button type="submit" id="kt_docs_formvalidation_text_submit" class="btn btn-light-success">
+                                <button type="submit" id="kt_docs_formvalidation_text_submit"
+                                    class="btn btn-light-success">
                                     <span class="indicator-label">Guardar cambios</span>
                                     <span class="indicator-progress">Por favor espera...
                                         <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -243,7 +303,9 @@
 
 @endsection
 @push('scripts')
-
+    <!--begin::Vendors Javascript(used for this page only)-->
+    <!--end::Vendors Javascript-->
+    <!--begin::Custom Javascript(used for this page only)-->
     <script>
         // Define form element
         const form = document.getElementById('kt_docs_formvalidation_text');
@@ -255,8 +317,31 @@
                     'category_name': {
                         validators: {
                             notEmpty: {
-                                message: 'Text input is required'
-                            }
+                                message: 'Se requiere la entrada de texto'
+                            },
+                            stringLength: {
+                                min: 3,
+                                max: 30,
+                                message: 'El nombre de la categoría debe tener entre 3 y 30 caracteres'
+                            },
+
+                        }
+                    },
+                    'category_description': {
+                        validators: {
+                            stringLength: {
+                                max: 256,
+                                message: 'La descripción de la categoría no debe exceder los 256 caracteres'
+                            },
+                        }
+                    },
+                    'avatar': {
+                        validators: {
+                            file: {
+                                extension: 'jpg,jpeg,png',
+                                type: 'image/jpeg,image/png,image/jpg',
+                                message: 'El archivo seleccionado no es válido'
+                            },
                         }
                     },
                 },
@@ -272,6 +357,49 @@
             }
         );
 
+        // Submit button handler
+        const submitButton = document.getElementById('kt_docs_formvalidation_text_submit');
+        submitButton.addEventListener('click', function(e) {
+            // Prevent default button action
+            e.preventDefault();
 
+            // Validate form before submit
+            if (validator) {
+                validator.validate().then(function(status) {
+                    console.log('validated!');
+
+                    if (status == 'Valid') {
+                        // Show loading indication
+                        submitButton.setAttribute('data-kt-indicator', 'on');
+
+                        // Disable button to avoid multiple click
+                        submitButton.disabled = true;
+
+                        // Simulate form submission. For more info check the plugin's official documentation: https://sweetalert2.github.io/
+                        setTimeout(function() {
+                            // Remove loading indication
+                            submitButton.removeAttribute('data-kt-indicator');
+
+                            // Enable button
+                            submitButton.disabled = false;
+
+                            form.submit(); // Submit form
+                        }, 2000);
+                    }
+                    else {
+                        Swal.fire({
+                            text: "Lo siento, parece que hay algunos errores. Por favor, inténtalo de nuevo.",
+                            icon: "error",
+                            buttonsStyling: true,
+                            confirmButtonText: "¡Ok lo tengo!",
+                            customClass: {
+                                confirmButton: "btn btn-light-primary",
+                            }
+                        });
+                    }
+                });
+            }
+        });
     </script>
+    <!--end::Custom Javascript-->
 @endpush

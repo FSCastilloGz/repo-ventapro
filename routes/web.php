@@ -21,6 +21,10 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/administrator/show-category/{id}', [CategoryController::class, 'show'])->name('category.show');
     Route::get('/administrator/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
     Route::post('/administrator/update-category/{id}', [CategoryController::class, 'update'])->name('category.update');
+    Route::get('/administrator/create-category', [CategoryController::class, 'create'])->name('category.create');
+    Route::post('/administrator/store-category', [CategoryController::class, 'store'])->name('category.store');
+    Route::get('/administrator/delete-category/{id}', [CategoryController::class, 'destroy'])->name('category.delete');
+    Route::get('/administrator/status-category/{id}', [CategoryController::class, 'status'])->name('category.status');
 });
 
 Route::middleware(['seller'])->group(function () {

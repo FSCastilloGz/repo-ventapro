@@ -134,7 +134,7 @@
                         <!--begin::Hide default export buttons-->
                         <div id="kt_datatable_example_buttons" class="d-none"></div>
                         <!--end::Hide default export buttons->
-                            <!--end::Primary button-->
+                                                <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
                 </div>
@@ -202,7 +202,7 @@
                                                     <input class="form-check-input" type="radio" name="name_type"
                                                         value="all" checked="checked">
                                                     <span class="form-check-label text-gray-600">
-                                                        All
+                                                        Todo
                                                     </span>
                                                 </label>
                                                 <!--end::Option-->
@@ -235,11 +235,12 @@
 
                                         <!--begin::Actions-->
                                         <div class="d-flex justify-content-end">
-                                            <button type="reset" class="btn btn-light btn-active-light-primary me-2"
+                                            <button type="reset" class="btn btn-light btn-active-light-help me-2"
                                                 data-kt-menu-dismiss="true"
                                                 data-kt-docs-table-filter="reset">Reiniciar</button>
 
-                                            <button type="submit" class="btn btn-primary" data-kt-menu-dismiss="true"
+                                            <button type="submit" class="btn btn-light-primary"
+                                                data-kt-menu-dismiss="true"
                                                 data-kt-docs-table-filter="filter">Aplicar</button>
                                         </div>
                                         <!--end::Actions-->
@@ -250,11 +251,10 @@
                                 <!--end::Filter-->
 
                                 <!--begin::Add customer-->
-                                <button type="button" class="btn btn-primary" data-bs-toggle="tooltip"
-                                    title="Coming Soon">
+                                <a href="{{ route('category.create') }}" type="button" class="btn btn-light-success">
                                     <i class="ki-duotone ki-plus fs-2"></i>
-                                    Add Customer
-                                </button>
+                                    Agregar categoría
+                                </a>
                                 <!--end::Add customer-->
                             </div>
                             <!--end::Toolbar-->
@@ -303,9 +303,9 @@
                                             <td>
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Thumbnail-->
-                                                    <a href="apps/ecommerce/catalog/edit-category.html"
+                                                    <a href="{{ route('category.edit', $category->id_categoria) }}"
                                                         class="symbol symbol-50px">
-                                                        @if (file_exists(public_path('storage/' . $category->imagen)))
+                                                        @if ($category->imagen != null)
                                                             <span class="symbol-label"
                                                                 style="background-image:url('{{ asset('storage/' . $category->imagen) }}');"></span>
                                                         @else
@@ -317,7 +317,7 @@
                                                     <!--end::Thumbnail-->
                                                     <div class="ms-5">
                                                         <!--begin::Title-->
-                                                        <a href="apps/ecommerce/catalog/edit-category.html"
+                                                        <a href="{{ route('category.edit', $category->id_categoria) }}"
                                                             class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                             data-kt-ecommerce-category-filter="category_name"
                                                             id="category_name">{{ $category->nombre_categoria }} </a>
@@ -326,8 +326,12 @@
                                                 </div>
                                             </td>
                                             <td class="text-center">
-                                                <div class="text-muted fs-7 fw-bold" id="category_description">
-                                                    {{ $category->descripcion }}</div>
+                                                @if ($category->descripcion == null)
+                                                    <div class="text-muted fs-7 fw-bold">-</div>
+                                                @else
+                                                    <div class="text-muted fs-7 fw-bold" id="category_description">
+                                                        {{ $category->descripcion }}</div>
+                                                @endif
                                             </td>
                                             <td data-filter="{{ $category->estado == '1' ? '1' : '0' }}"
                                                 class="text-center">
@@ -359,10 +363,22 @@
                                                     </div>
                                                     <!--end::Menu item-->
                                                     <!--begin::Menu item-->
-                                                    <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3"
-                                                            data-kt-filter="delete_row">Eliminar</a>
-                                                    </div>
+                                                    @if ($category->estado == '1')
+                                                        <div class="menu-item px-3">
+                                                            <a href="{{ route('category.status', $category->id_categoria) }}"
+                                                                class="menu-link px-3">Desactivar</a>
+                                                        </div>
+                                                    @else
+                                                        <div class="menu-item px-3">
+                                                            <a href="{{ route('category.status', $category->id_categoria) }}"
+                                                                class="menu-link px-3">Activar</a>
+                                                        </div>
+                                                        <div class="menu-item px-3">
+                                                            <a onclick="showSwalModule('{{ $category->id_categoria }}')"
+                                                                id="Id" class="menu-link px-3"
+                                                                data-kt-filter="delete_row">Eliminar</a>
+                                                        </div>
+                                                    @endif
                                                     <!--end::Menu item-->
                                                 </div>
                                                 <!--end::Menu-->
@@ -379,6 +395,53 @@
                     <!--end::Category-->
                 </div>
                 <!--end::Content container-->
+                @if ($errors->any())
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: `{!! implode('<br>', $errors->all()) !!}`,
+                                icon: "error",
+                                buttonsStyling: true,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+
+                @if (session('Error'))
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: "{{ session('Error') }}",
+                                icon: "error",
+                                buttonsStyling: true,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+
+                @if (session('Success'))
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: "{{ session('Success') }}",
+                                icon: "success",
+                                buttonsStyling: false,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
             </div>
             <!--end::Content-->
         </div>
@@ -513,74 +576,6 @@
                 });
             }
 
-
-            // Delete customer
-            var handleDeleteRows = () => {
-                // Select all delete buttons
-                const deleteButtons = document.querySelectorAll('[data-kt-filter="delete_row"]');
-
-                deleteButtons.forEach(d => {
-                    // Delete button on click
-                    d.addEventListener('click', function(e) {
-                        e.preventDefault();
-
-                        // Select parent row
-                        const parent = e.target.closest('tr');
-
-                        // Get customer name
-                        const customerName = parent.querySelectorAll('td')[1].innerText;
-
-                        // SweetAlert2 pop up --- official docs reference: https://sweetalert2.github.io/
-                        Swal.fire({
-                            text: "Are you sure you want to delete " + customerName + "?",
-                            icon: "warning",
-                            showCancelButton: true,
-                            buttonsStyling: false,
-                            confirmButtonText: "Yes, delete!",
-                            cancelButtonText: "No, cancel",
-                            customClass: {
-                                confirmButton: "btn fw-bold btn-danger",
-                                cancelButton: "btn fw-bold btn-active-light-primary"
-                            }
-                        }).then(function(result) {
-                            if (result.value) {
-                                // Simulate delete request -- for demo purpose only
-                                Swal.fire({
-                                    text: "Deleting " + customerName,
-                                    icon: "info",
-                                    buttonsStyling: false,
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                }).then(function() {
-                                    Swal.fire({
-                                        text: "You have deleted " +
-                                            customerName + "!.",
-                                        icon: "success",
-                                        buttonsStyling: false,
-                                        confirmButtonText: "Ok, got it!",
-                                        customClass: {
-                                            confirmButton: "btn fw-bold btn-primary",
-                                        }
-                                    }).then(function() {
-                                        // delete row data from server and re-draw datatable
-                                        dt.draw();
-                                    });
-                                });
-                            } else if (result.dismiss === 'cancel') {
-                                Swal.fire({
-                                    text: customerName + " was not deleted.",
-                                    icon: "error",
-                                    buttonsStyling: false,
-                                    confirmButtonText: "Ok, got it!",
-                                    customClass: {
-                                        confirmButton: "btn fw-bold btn-primary",
-                                    }
-                                });
-                            }
-                        });
-                    })
-                });
-            }
             // Filter Datatable
             var handleFilterDatatable = () => {
                 // Select filter options
@@ -751,7 +746,6 @@
                     exportButtons();
                     handleSearchDatatable();
                     handleFilterDatatable();
-                    handleDeleteRows();
                     handleResetForm();
                 }
             };
@@ -761,6 +755,41 @@
         KTUtil.onDOMContentLoaded(function() {
             KTDatatablesExample.init();
         });
+    </script>
+    <script>
+        function showSwalModule(Id) {
+            Swal.fire({
+                text: "¿Estás seguro de que deseas eliminar este registro?",
+                icon: "warning",
+                buttonsStyling: false,
+                showCancelButton: true,
+                confirmButtonText: "¡Sí, eliminar!",
+                cancelButtonText: "Cancelar",
+                cancelButtonClass: "btn btn-light-primary",
+                customClass: {
+                    confirmButton: "btn btn-light-danger"
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Replace 'author.destroy' with the actual route name for deletion
+                    const deleteUrl = `{{ route('category.delete', ['id' => ':id']) }}`.replace(
+                        ':id', Id);
+
+                    // Redirect to the delete URL
+                    window.location.href = deleteUrl;
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    Swal.fire({
+                        text: "Acción cancelada",
+                        icon: "error",
+                        buttonsStyling: false,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary"
+                        }
+                    });
+                }
+            });
+        }
     </script>
     <!--end::Custom Javascript-->
 @endpush

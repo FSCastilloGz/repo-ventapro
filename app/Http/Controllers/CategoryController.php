@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class CategoryController extends Controller
 {
@@ -22,7 +23,8 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        // Retorna la vista para crear una nueva categoría
+        return view('administrator/category/create_category');
     }
 
     /**
@@ -30,7 +32,47 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+            // Validar la solicitud
+            $request->validate([
+                'category_name' => 'required|string|min:3|max:30|unique:categorias,nombre_categoria',
+                'category_description' => 'nullable|string|max:256',
+                'category_status' => 'required|boolean',
+                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            ], 
+            [
+                'category_name.unique' => 'El nombre de la categoría ya está en uso.',
+            ]
+        );
+
+            $nombre_category = $request->input('category_name');
+            $descripcion_category = $request->input('category_description');
+            $estado_category = (int) $request->input('category_status');
+            $imagen_category = $request->file('avatar');
+
+            // Validar la imagen
+            if ($imagen_category) {
+                // Guardar la imagen en el storage
+                $imagen_category = $imagen_category->store('media/categories', 'public');
+            }
+
+            // Llamar al SP para insertar la categoría
+            DB::insert('CALL sp_insert_categoria(?, ?, ?, ?)', [
+                $imagen_category,
+                $nombre_category,
+                $descripcion_category,
+                $estado_category,
+            ]);
+
+            return redirect()->route('category.index')->with('Success', 'Categoría creada correctamente.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('category.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        } catch (\Exception $e) {
+            return redirect()->route('category.index')
+                ->with('Error', 'Ocurrió un error al crear la categoría: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -100,7 +142,55 @@ class CategoryController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        try {
+
+            // Validar unicidad antes de llamar al SP
+            $request->validate([
+                'category_name' => 'required|string|min:3|max:30|unique:categorias,nombre_categoria,' . $id . ',id_categoria',
+                'category_description' => 'nullable|string|max:256',
+                'category_status' => 'required|boolean',
+                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            ],
+            [
+                'category_name.unique' => 'El nombre de la categoría ya está en uso.',
+            ]);
+            $nombre_category = $request->input('category_name');
+            $descripcion_category = $request->input('category_description');
+            $estado_category = (int) $request->input('category_status');
+            $imagen_category = $request->file('avatar');
+
+
+            if ($imagen_category) {
+                // Validar la imagen
+                $request->validate([
+                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
+                ]);
+
+                // Guardar la nueva imagen
+                $imagen_category = $imagen_category->store('media/categories', 'public');
+
+            } 
+
+
+            // Llamar al SP solo si la validación pasa
+            DB::update('CALL sp_update_categoria(?, ?, ?, ?, ?)', [
+                $id,
+                $imagen_category,
+                $nombre_category,
+                $descripcion_category,
+                $estado_category,
+            ]);
+
+            return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('category.index')
+                ->withErrors($e->validator)
+                ->withInput();
+    } catch (\Exception $e) {
+            return redirect()->route('category.index')
+                ->with('Error', 'Ocurrió un error al crear la categoría: ' . $e->getMessage());
+    }
+
     }
 
     /**
@@ -108,6 +198,34 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        try {
+            $categories = DB::select('CALL sp_show_categoria(?)', [$id]);
+            $category = $categories[0];
+            $imagen_category = $category->imagen;
+
+            if ($imagen_category) {
+                // Verificar si la imagen existe en el storage
+                if (Storage::disk('public')->exists($imagen_category)) {
+                    // Eliminar la imagen del storage
+                    Storage::disk('public')->delete($imagen_category);
+                }
+            }
+            DB::delete('CALL sp_delete_categoria(?)', [$id]);
+            return redirect()->route('category.index')->with('Success', 'Categoría eliminada correctamente.');
+        } catch (\Exception $e) {
+            return redirect()->route('category.index')->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
+        }
+    }
+
+    public function status(Request $request, string $id)
+    {
+        try {
+              // Llamar al SP para habilitar o deshabilitar la categoría
+            DB::update('CALL sp_status_categoria(?)', [$id]);
+
+            return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
+        } catch (\Exception $e) {
+            return redirect()->route('category.index')->with('Error', 'Ocurrió un error al actualizar la categoría: ' . $e->getMessage());
+        }
     }
 }
