@@ -26,7 +26,7 @@
 									<!--begin::Menu-->
 									<div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="#kt_app_sidebar_menu" data-kt-menu="true" data-kt-menu-expand="false">
 										<!--begin:Menu item-->
-										<div data-kt-menu-trigger="click" class="{{ request()->routeIs('dashboard.index') || request()->routeIs('daspos.index') ? 'menu-item here show menu-accordion' : 'menu-item menu-accordion' }}">
+										<div data-kt-menu-trigger="click" class="{{ request()->routeIs('administrator.dashboard.index') || request()->routeIs('administrator.daspos.index') ? 'menu-item here show menu-accordion' : 'menu-item menu-accordion' }}">
 											<!--begin:Menu link-->
 											<span class="menu-link">
 												<span class="menu-icon">
@@ -46,7 +46,7 @@
 												<!--begin:Menu item-->
 												<div class="menu-item">
 													<!--begin:Menu link-->
-													<a class="{{ request()->routeIs('dashboard.index') ? 'menu-link active' : 'menu-link' }}" href="{{route('dashboard.index')}}">
+													<a class="{{ request()->routeIs('administrator.dashboard.index') ? 'menu-link active' : 'menu-link' }}" href="{{route('administrator.dashboard.index')}}">
 														<span class="menu-bullet">
 															<span class="bullet bullet-dot"></span>
 														</span>
@@ -58,7 +58,7 @@
 												<!--begin:Menu item-->
 												<div class="menu-item">
 													<!--begin:Menu link-->
-													<a class="{{ request()->routeIs('daspos.index') ? 'menu-link active' : 'menu-link' }}" href="{{route('daspos.index')}}">
+													<a class="{{ request()->routeIs('administrator.daspos.index') ? 'menu-link active' : 'menu-link' }}" href="{{route('administrator.daspos.index')}}">
 														<span class="menu-bullet">
 															<span class="bullet bullet-dot"></span>
 														</span>
@@ -83,7 +83,10 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="{{ request()->routeIs('category.index') ? 'menu-link active' : 'menu-link' }}" href="{{ route('category.index') }}">
+											<a class="{{ request()->routeIs('administrator.category.index') ||
+                                            request()->routeIs('administrator.category.create') ||
+                                            request()->routeIs('administrator.category.edit') ||
+                                            request()->routeIs('administrator.category.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('administrator.category.index') }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-price-tag fs-2">
                                                     <span class="path1"></span>
@@ -115,7 +118,7 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('administrator.brand.index') || request()->routeIs('administrator.brand.create') || request()->routeIs('administrator.brand.edit') || request()->routeIs('administrator.brand.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('administrator.brand.index') }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-barcode fs-2">
                                                     <span class="path1"></span>

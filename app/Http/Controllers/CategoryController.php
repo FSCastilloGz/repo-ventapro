@@ -13,9 +13,9 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = DB::select(query: 'CALL sp_view_Categoria()');
+        $categories = DB::select('CALL sp_view_Categoria()');
 
-        return view('administrator/category/category', compact('categories'));
+        return view('administrator.category.category', compact('categories'));
     }
 
     /**
@@ -24,7 +24,7 @@ class CategoryController extends Controller
     public function create()
     {
         // Retorna la vista para crear una nueva categoría
-        return view('administrator/category/create_category');
+        return view('administrator.category.create_category');
     }
 
     /**
@@ -39,7 +39,7 @@ class CategoryController extends Controller
                 'category_description' => 'nullable|string|max:256',
                 'category_status' => 'required|boolean',
                 'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            ], 
+            ],
             [
                 'category_name.unique' => 'El nombre de la categoría ya está en uso.',
             ]
@@ -64,13 +64,13 @@ class CategoryController extends Controller
                 $estado_category,
             ]);
 
-            return redirect()->route('category.index')->with('Success', 'Categoría creada correctamente.');
+            return redirect()->route('administrator.category.index')->with('Success', 'Categoría creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('category.index')
+            return redirect()->route('administrator.category.index')
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Exception $e) {
-            return redirect()->route('category.index')
+            return redirect()->route('administrator.category.index')
                 ->with('Error', 'Ocurrió un error al crear la categoría: ' . $e->getMessage());
         }
     }
@@ -95,7 +95,7 @@ class CategoryController extends Controller
             $descripcion_category = $category->descripcion;
             $estado_category = $category->estado;
 
-            return view('administrator/category/show_category', compact(
+            return view('administrator.category.show_category', compact(
                 'nombre_category',
                 'descripcion_category',
                 'estado_category',
@@ -125,7 +125,7 @@ class CategoryController extends Controller
             $descripcion_category = $category->descripcion;
             $estado_category = $category->estado;
 
-            return view('administrator/category/edit_category', compact(
+            return view('administrator.administrator.category.edit_category', compact(
                 'id',
                 'nombre_category',
                 'descripcion_category',
@@ -169,7 +169,7 @@ class CategoryController extends Controller
                 // Guardar la nueva imagen
                 $imagen_category = $imagen_category->store('media/categories', 'public');
 
-            } 
+            }
 
 
             // Llamar al SP solo si la validación pasa
@@ -181,13 +181,13 @@ class CategoryController extends Controller
                 $estado_category,
             ]);
 
-            return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
+            return redirect()->route('administrator.category.index')->with('Success', 'Categoría actualizada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('category.index')
+            return redirect()->route('administrator.category.index')
                 ->withErrors($e->validator)
                 ->withInput();
     } catch (\Exception $e) {
-            return redirect()->route('category.index')
+            return redirect()->route('administrator.category.index')
                 ->with('Error', 'Ocurrió un error al crear la categoría: ' . $e->getMessage());
     }
 
@@ -211,9 +211,9 @@ class CategoryController extends Controller
                 }
             }
             DB::delete('CALL sp_delete_categoria(?)', [$id]);
-            return redirect()->route('category.index')->with('Success', 'Categoría eliminada correctamente.');
+            return redirect()->route('administrator.category.index')->with('Success', 'Categoría eliminada correctamente.');
         } catch (\Exception $e) {
-            return redirect()->route('category.index')->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
+            return redirect()->route('administrator.category.index')->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
         }
     }
 
@@ -223,9 +223,9 @@ class CategoryController extends Controller
               // Llamar al SP para habilitar o deshabilitar la categoría
             DB::update('CALL sp_status_categoria(?)', [$id]);
 
-            return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
+            return redirect()->route('administrator.category.index')->with('Success', 'Categoría actualizada correctamente.');
         } catch (\Exception $e) {
-            return redirect()->route('category.index')->with('Error', 'Ocurrió un error al actualizar la categoría: ' . $e->getMessage());
+            return redirect()->route('administrator.category.index')->with('Error', 'Ocurrió un error al actualizar la categoría: ' . $e->getMessage());
         }
     }
 }

@@ -11,7 +11,7 @@ class ErrorController extends Controller
      */
     public function administrator()
     {
-        $ruta = 'dashboard.index';
+        $ruta = 'administrator.dashboard.index';
 
         return view('error.error-404', compact('ruta'));
     }

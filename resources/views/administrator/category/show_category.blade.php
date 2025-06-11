@@ -19,7 +19,7 @@
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
+                                <a href="{{ route('administrator.dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('category.index') }}" class="text-muted text-hover-primary">Categoría</a>
+                                <a href="{{ route('administrator.category.index') }}" class="text-muted text-hover-primary">Categoría</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -211,7 +211,7 @@
                             <!--end::General options-->
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a class="btn btn-light-primary" href="{{ route('category.index') }}">Regresar</a>
+                                <a class="btn btn-light-primary" href="{{ route('administrator.category.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
 
