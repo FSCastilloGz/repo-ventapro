@@ -136,7 +136,7 @@ License: For each use you must have a valid license purchased only from above li
                                             <span class="path3"></span>
                                         </i>
                                     </button>
-                                    {{-- <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response"> --}}
+                                    <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                                     <!--end::Password-->
                                 </div> <!--end::Input group=-->
                                 <!--begin::Wrapper-->
@@ -267,17 +267,17 @@ License: For each use you must have a valid license purchased only from above li
                                             // Restaurar el estado del botón
                                             label.style.display = 'inline';
                                             progress.style.display = 'none';
-                                            // grecaptcha.ready(function() {
-                                            //     grecaptcha.execute(
-                                            //         '6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm', {
-                                            //             action: 'login'
-                                            //         }).then(function(token) {
-                                            //         document.getElementById(
-                                            //             'g-recaptcha-response'
-                                            //             ).value = token;
-                                            //         t.submit();
-                                            //     });
-                                            // });
+                                            grecaptcha.ready(function() {
+                                                grecaptcha.execute(
+                                                    '6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm', {
+                                                        action: 'login'
+                                                    }).then(function(token) {
+                                                    document.getElementById(
+                                                        'g-recaptcha-response'
+                                                        ).value = token;
+                                                    t.submit();
+                                                });
+                                            });
                                             t.submit();
                                         },
                                         2000
