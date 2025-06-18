@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+
 
 class ProductController extends Controller
 {
@@ -11,7 +14,8 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return view('administrator.product.index');
+        $products = DB::select('CALL sp_view_producto()');
+        return view('administrator.product.product', compact('products')  );
     }
 
     /**
@@ -19,7 +23,11 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        $categories = DB:: select('CALL sp_categoria_producto()');
+        $presentations = DB:: select('CALL sp_unidad_medida_producto()');
+        $brands = DB:: select('CALL sp_marca_producto()');
+        return view('administrator.product.create_product', compact('categories', 'presentations', 'brands'));
+
     }
 
     /**
@@ -27,7 +35,88 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+    try {
+            // Validar la solicitud
+            $request->validate([
+                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                'product_name' => 'required|string|min:3|max:30|unique:productos,nombre_producto',
+                'product_description' => 'nullable|string|max:256',
+                'price' => 'required|numeric|min:0',
+                'sku' => 'required|string|min:3|max:30|unique:productos,sku',
+                'barcode' => 'nullable|string|min:3|max:30',
+                'shelf' => 'required',
+                'warehouse' => 'nullable',
+                'color' => 'nullable|string|min:3|max:30',
+                'material' => 'nullable|string|min:3|max:30',
+                'size' => 'nullable|string|min:3|max:30',
+                'style' => 'nullable|string|min:3|max:30',
+                'product_category' => 'nullable',
+                'product_brand' => 'nullable',
+                'product_presentation' => 'nullable',
+                'product_status' => 'required|boolean',
+
+            ],
+            [
+                'product_name.unique' => 'El nombre del producto ya está en uso.',
+                'sku.unique' => 'El SKU del producto ya está en uso.',
+
+            ]
+        );
+
+            $imagen_product = $request->file('avatar');
+            $nombre_product = $request->input('product_name');
+            $descripcion_product = $request->input('product_description');
+            $price_product = $request->input('price');
+            $sku_product = $request->input('sku');
+            $barcode_product = $request->input('barcode');
+            $shelf_product = $request->input('shelf');
+            $warehouse_product = $request->input('warehouse');
+            $color_product = $request->input('color');
+            $material_product = $request->input('material');
+            $size_product = $request->input('size');
+            $style_product = $request->input('style');
+            $category_product = $request->input('product_category');
+            $brand_product = $request->input('product_brand');
+            $presentation_product = $request->input('product_presentation');
+            $status_product = (int) $request->input('product_status');
+
+            // Validar la imagen
+            if ($imagen_product) {
+                // Guardar la imagen en el storage
+                $imagen_product = $imagen_product->store('media/products', 'public');
+            }
+
+            // Llamar al SP para insertar el producto
+            DB::insert('CALL sp_insert_producto(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $imagen_product,
+                $nombre_product,
+                $descripcion_product,
+                $sku_product,
+                $barcode_product,
+                $shelf_product,
+                $warehouse_product,
+                $color_product,
+                $size_product,
+                $material_product,
+                $style_product,
+                $price_product,
+                $status_product,
+                $brand_product,
+                $category_product,
+                $presentation_product,
+            ]);
+
+            return redirect()->route('administrator.product.index')->with('Success', 'Producto creado correctamente.');
+    }
+    catch (\Illuminate\Validation\ValidationException $e) {
+        return redirect()->route('administrator.product.index')
+            ->withErrors($e->validator)
+            ->withInput();
+    }
+    catch (\Exception $e) {
+        return redirect()->route('administrator.product.index')
+            ->with('Error', 'Ocurrió un error al crear el producto: ' . $e->getMessage());
+    }
     }
 
     /**
@@ -35,7 +124,34 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        try {
+            $products = DB::select('CALL sp_show_producto(?)', [$id]);
+            if (empty($products)) {
+                return redirect()->route('administrator.product.index')->with('Error', 'Producto no encontrado.');
+            }
+            $product = $products[0];
+            $producto_imagen = $product->imagen;
+            $producto_nombre = $product->nombre_producto;
+            $producto_descripcion = $product->descripcion;
+            $producto_sku = $product->sku;
+            $producto_codigo_barra = $product->codigo_barra;
+            $producto_estante = $product->stock_estante;
+            $producto_almacen = $product->stock_almacen;
+            $producto_total = $product->stock_total;
+            $producto_color = $product->color;
+            $producto_tamano = $product->tamano;
+            $producto_material = $product->material;
+            $producto_estilo = $product->estilo;
+            $producto_precio = $product->precio;
+            $producto_estado = $product->estado;
+            $producto_marca = $product->nombre_marca;
+            $producto_categoria = $product->nombre_categoria;
+            $producto_presentacion = $product->unidad_medida;
+
+            return view('administrator.product.show_product', compact('producto_imagen', 'producto_nombre', 'producto_descripcion', 'producto_sku', 'producto_codigo_barra', 'producto_estante', 'producto_almacen', 'producto_total', 'producto_color', 'producto_tamano', 'producto_material', 'producto_estilo', 'producto_precio', 'producto_estado', 'producto_marca', 'producto_categoria', 'producto_presentacion'));
+        } catch (\Exception $e) {
+            return redirect()->route('administrator.product.index')->with('Error', 'Error al obtener el producto: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -43,7 +159,53 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        try {
+            $products = DB::select('CALL sp_show_producto(?)', [$id]);
+
+            // Verificar si se obtuvo alguna noticia
+            if (empty($products)) {
+                return redirect()->back()->with('Error', 'Hubo un error al cargar. El registro no existe.');
+            }
+
+            $product = $products[0];
+            $producto_imagen = $product->imagen;
+            $producto_nombre = $product->nombre_producto;
+            $producto_descripcion = $product->descripcion;
+            $producto_sku = $product->sku;
+            $producto_codigo_barra = $product->codigo_barra;
+            $producto_estante = $product->stock_estante;
+            $producto_almacen = $product->stock_almacen;
+            $producto_total = $product->stock_total;
+            $producto_color = $product->color;
+            $producto_tamano = $product->tamano;
+            $producto_material = $product->material;
+            $producto_estilo = $product->estilo;
+            $producto_precio = $product->precio;
+            $producto_estado = $product->estado;
+            $producto_marca = $product->nombre_marca;
+            $producto_id_marca = $product->id_marca;
+            $producto_categoria = $product->nombre_categoria;
+            $producto_id_categoria = $product->id_categoria;
+            $producto_presentacion = $product->unidad_medida;
+            $producto_id_presentacion = $product->id_unidad_medida;
+
+            $categories = DB::select('CALL sp_exception_categoria(?)', [$producto_id_categoria]);
+            $brands = DB::select('CALL sp_exception_marca(?)', [$producto_id_marca]);
+            $presentations = DB::select('CALL sp_exception_unidad_medida(?)', [$producto_id_presentacion]);
+
+
+
+            return view('administrator.product.edit_product', compact(
+                'id', 'producto_imagen', 'producto_nombre','producto_id_marca', 'producto_id_categoria', 'producto_id_presentacion',
+                'producto_descripcion', 'producto_sku', 'producto_codigo_barra', 'producto_estante',
+                'producto_almacen', 'producto_total', 'producto_color', 'producto_tamano',
+                'producto_material', 'producto_estilo', 'producto_precio', 'producto_estado',
+                'producto_marca', 'producto_categoria', 'producto_presentacion', 'categories', 'brands', 'presentations'
+            ));
+        } catch (\Exception $e) {
+            return redirect()->back()->with('Error', 'Ocurrió un error inesperado: ' . $e->getMessage());
+        }
+
     }
 
     /**
@@ -51,7 +213,112 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+            try {
+            // Validar la solicitud
+            $request->validate([
+                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                'product_name' => 'required|string|min:3|max:30|unique:productos,nombre_producto,' . $id . ',id_producto',
+                'product_description' => 'nullable|string|max:256',
+                'price' => 'required|numeric|min:0',
+                'sku' => 'required|string|min:3|max:30|unique:productos,sku,'  . $id . ',id_producto',
+                'barcode' => 'nullable|string|min:3|max:30',
+                'shelf' => 'required',
+                'warehouse' => 'nullable',
+                'color' => 'nullable|string|min:3|max:30',
+                'material' => 'nullable|string|min:3|max:30',
+                'size' => 'nullable|string|min:3|max:30',
+                'style' => 'nullable|string|min:3|max:30',
+                'product_category' => 'nullable',
+                'product_brand' => 'nullable',
+                'product_presentation' => 'nullable',
+                'product_status' => 'required|boolean',
+
+            ],
+            [
+                'product_name.unique' => 'El nombre del producto ya está en uso.',
+                'sku.unique' => 'El SKU del producto ya está en uso.',
+
+            ]
+        );
+
+            $imagen_product = $request->file('avatar');
+            $nombre_product = $request->input('product_name');
+            $descripcion_product = $request->input('product_description');
+            $price_product = $request->input('price');
+            $sku_product = $request->input('sku');
+            $barcode_product = $request->input('barcode');
+            $shelf_product = $request->input('shelf');
+            $warehouse_product = $request->input('warehouse');
+            $color_product = $request->input('color');
+            $material_product = $request->input('material');
+            $size_product = $request->input('size');
+            $style_product = $request->input('style');
+            $category_product = $request->input('product_category');
+            $brand_product = $request->input('product_brand');
+            $presentation_product = $request->input('product_presentation');
+            $status_product = (int) $request->input('product_status');
+
+            $products = DB::select('CALL sp_show_producto(?)', [$id]);
+            $product = $products[0];
+            $imagen_producto = $product->imagen;
+
+
+
+            if ($imagen_product) {
+                // Validar la imagen
+                $request->validate([
+                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
+                ]);
+
+                if ($imagen_producto) {
+                    if (Storage::disk('public')->exists($imagen_producto)) {
+                        Storage::disk('public')->delete($imagen_producto);
+                    }
+                }
+                // Guardar la nueva imagen
+                $imagen_product = $imagen_product->store('media/products', 'public');
+
+            }else{
+                if ($imagen_producto) {
+                    if (Storage::disk('public')->exists($imagen_producto)) {
+                        Storage::disk('public')->delete($imagen_producto);
+                    }
+                }
+            }
+
+
+            // Llamar al SP para actualizar el producto
+            DB::insert('CALL sp_update_producto( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $id,
+                $imagen_product,
+                $nombre_product,
+                $descripcion_product,
+                $sku_product,
+                $barcode_product,
+                $shelf_product,
+                $warehouse_product,
+                $color_product,
+                $size_product,
+                $material_product,
+                $style_product,
+                $price_product,
+                $status_product,
+                $brand_product,
+                $category_product,
+                $presentation_product,
+            ]);
+
+            return redirect()->route('administrator.product.index')->with('Success', 'Producto editado correctamente.');
+    }
+    catch (\Illuminate\Validation\ValidationException $e) {
+        return redirect()->route('administrator.product.index')
+            ->withErrors($e->validator)
+            ->withInput();
+    }
+    catch (\Exception $e) {
+        return redirect()->route('administrator.product.index')
+            ->with('Error', 'Ocurrió un error al editar el producto: ' . $e->getMessage());
+    }
     }
 
     /**
@@ -59,6 +326,41 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        try {
+            $products = DB::select('CALL sp_show_producto(?)', [$id]);
+            $product = $products[0];
+            $imagen_product = $product->imagen;
+            DB::delete('CALL sp_delete_producto(?)', [$id]);
+
+            if ($imagen_product) {
+                if (Storage::disk('public')->exists($imagen_product)) {
+                    Storage::disk('public')->delete($imagen_product);
+                }
+            }
+            return redirect()->route('administrator.product.index')->with('Success', 'Producto eliminada correctamente.');
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Error de restricción de clave foránea (relación con otras tablas)
+            if ($e->getCode() == '23000') {
+                return redirect()->route('administrator.product.index')
+                    ->with('Error', 'No se puede eliminar el producto porque está relacionada con otras tablas');
+            }
+            return redirect()->route('administrator.product.index')
+                ->with('Error', 'Ocurrió un error al eliminar el producto: ' . $e->getMessage());
+        } catch (\Exception $e) {
+            return redirect()->route('administrator.product.index')
+                ->with('Error', 'Ocurrió un error al eliminar el producto: ' . $e->getMessage());
+        }
+    }
+
+    public function status(Request $request, string $id)
+    {
+        try {
+              // Llamar al SP para habilitar o deshabilitar la categoría
+            DB::update('CALL sp_status_producto(?)', [$id]);
+
+            return redirect()->route('administrator.product.index')->with('Success', 'Producto actualizada correctamente.');
+        } catch (\Exception $e) {
+            return redirect()->route('administrator.product.index')->with('Error', 'Ocurrió un error al actualizar el producto: ' . $e->getMessage());
+        }
     }
 }

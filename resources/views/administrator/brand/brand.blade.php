@@ -1,5 +1,5 @@
 @extends('administrator.dashboard.app')
-@section('title', 'Marca')
+@section('title', 'Marcas')
 
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -162,7 +162,7 @@
                                                 <label
                                                     class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
                                                     <input class="form-check-input" type="radio" name="name_type"
-                                                        value="1">
+                                                        value="Activo">
                                                     <span class="form-check-label text-gray-600">
                                                         Activo
                                                     </span>
@@ -173,7 +173,7 @@
                                                 <label
                                                     class="form-check form-check-sm form-check-custom form-check-solid mb-3">
                                                     <input class="form-check-input" type="radio" name="name_type"
-                                                        value="0">
+                                                        value="Inactivo">
                                                     <span class="form-check-label text-gray-600">
                                                         Inactivo
                                                     </span>
@@ -261,7 +261,7 @@
                                                         {{ $brand->descripcion }}</div>
                                                 @endif
                                             </td>
-                                            <td data-filter="{{ $brand->estado == '1' ? '1' : '0' }}"
+                                            <td data-filter="{{ $brand->estado == '1' ? 'Activo' : 'Inactivo' }}"
                                                 class="text-center">
                                                 <!--begin::Badges-->
                                                 <div class="badge badge-light-{{ $brand->estado == '1' ? 'success' : 'danger' }} fw-bold"

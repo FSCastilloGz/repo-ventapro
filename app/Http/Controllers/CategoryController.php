@@ -125,7 +125,7 @@ class CategoryController extends Controller
             $descripcion_category = $category->descripcion;
             $estado_category = $category->estado;
 
-            return view('administrator.administrator.category.edit_category', compact(
+            return view('administrator.category.edit_category', compact(
                 'id',
                 'nombre_category',
                 'descripcion_category',
@@ -159,6 +159,11 @@ class CategoryController extends Controller
             $estado_category = (int) $request->input('category_status');
             $imagen_category = $request->file('avatar');
 
+            $categories = DB::select('CALL sp_show_categoria(?)', [$id]);
+            $category = $categories[0];
+            $imagen_categoria = $category->imagen;
+
+
 
             if ($imagen_category) {
                 // Validar la imagen
@@ -166,9 +171,20 @@ class CategoryController extends Controller
                     'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
                 ]);
 
+                if ($imagen_categoria) {
+                    if (Storage::disk('public')->exists($imagen_categoria)) {
+                        Storage::disk('public')->delete($imagen_categoria);
+                    }
+                }
                 // Guardar la nueva imagen
                 $imagen_category = $imagen_category->store('media/categories', 'public');
 
+            }else{
+                if ($imagen_categoria) {
+                    if (Storage::disk('public')->exists($imagen_categoria)) {
+                        Storage::disk('public')->delete($imagen_categoria);
+                    }
+                }
             }
 
 
@@ -188,7 +204,7 @@ class CategoryController extends Controller
                 ->withInput();
     } catch (\Exception $e) {
             return redirect()->route('administrator.category.index')
-                ->with('Error', 'Ocurrió un error al crear la categoría: ' . $e->getMessage());
+                ->with('Error', 'Ocurrió un error al editar la categoría: ' . $e->getMessage());
     }
 
     }
@@ -202,18 +218,25 @@ class CategoryController extends Controller
             $categories = DB::select('CALL sp_show_categoria(?)', [$id]);
             $category = $categories[0];
             $imagen_category = $category->imagen;
+            DB::delete('CALL sp_delete_categoria(?)', [$id]);
 
             if ($imagen_category) {
-                // Verificar si la imagen existe en el storage
                 if (Storage::disk('public')->exists($imagen_category)) {
-                    // Eliminar la imagen del storage
                     Storage::disk('public')->delete($imagen_category);
                 }
             }
-            DB::delete('CALL sp_delete_categoria(?)', [$id]);
             return redirect()->route('administrator.category.index')->with('Success', 'Categoría eliminada correctamente.');
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Error de restricción de clave foránea (relación con otras tablas)
+            if ($e->getCode() == '23000') {
+                return redirect()->route('administrator.category.index')
+                    ->with('Error', 'No se puede eliminar la categoría porque está relacionada con la tabla productos.');
+            }
+            return redirect()->route('administrator.category.index')
+                ->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
         } catch (\Exception $e) {
-            return redirect()->route('administrator.category.index')->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
+            return redirect()->route('administrator.category.index')
+                ->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
         }
     }
 

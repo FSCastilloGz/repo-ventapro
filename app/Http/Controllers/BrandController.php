@@ -152,7 +152,15 @@ class BrandController extends Controller
         try {
             DB::delete('CALL sp_delete_marca(?)', [$id]);
             return redirect()->route('administrator.brand.index')->with('Success', 'Marca eliminada correctamente.');
-        } catch (\Exception $e) {
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Error de restricción de clave foránea (relación con otras tablas)
+            if ($e->getCode() == '23000') {
+                return redirect()->route('administrator.brand.index')
+                    ->with('Error', 'No se puede eliminar la marca porque está relacionada con la tabla productos.');
+            }
+            return redirect()->route('administrator.category.index')
+                ->with('Error', 'Ocurrió un error al eliminar la marca: ' . $e->getMessage());
+        }  catch (\Exception $e) {
             return redirect()->route('administrator.brand.index')
                 ->with('Error', 'Ocurrió un error al eliminar la marca: ' . $e->getMessage());
         }

@@ -25,7 +25,7 @@ License: For each use you must have a valid license purchased only from above li
 		<meta property="og:url" content="https://keenthemes.com/metronic" />
 		<meta property="og:site_name" content="Metronic by Keenthemes" />
 		<link rel="canonical" href="http://preview.keenthemes.comdashboards/ecommerce.html" />
-		<link rel="shortcut icon" href="{{asset('media/logos/vector3.ico')}}" />
+		<link rel="shortcut icon" href="{{asset('media/logos/favicon.ico')}}" />
 		<!--begin::Fonts(mandatory for all pages)-->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
 		<!--end::Fonts-->
@@ -59,6 +59,7 @@ License: For each use you must have a valid license purchased only from above li
 					<!--end::Sidebar-->
 					<!--begin::Main-->
                     @yield('content')
+
 					<!--end:::Main-->
 				</div>
 				<!--end::Wrapper-->
@@ -75,7 +76,6 @@ License: For each use you must have a valid license purchased only from above li
 		</div>
 		<!--end::Scrolltop-->
 		<!--begin::Javascript-->
-		<script>var hostUrl = "assets/";</script>
 		<!--begin::Global Javascript Bundle(mandatory for all pages)-->
 		<script src="{{asset('plugins/global/plugins.bundle.js')}}"></script>
 		<script src="{{asset('js/scripts.bundle.js')}}"></script>

@@ -9,6 +9,7 @@ use App\Http\Controllers\DasPosController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\PresentationController;
 
 Route::middleware(['signin'])->group(function () {
     Route::get('/', [SignInController::class, 'index'])->name('signin.index');
@@ -42,6 +43,26 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/administrator/delete-brand/{id}', [BrandController::class, 'destroy'])->name('administrator.brand.delete');
     Route::get('/administrator/status-brand/{id}', [BrandController::class, 'status'])->name('administrator.brand.status');
     Route::get('/administrator/show-brand/{id}', [BrandController::class, 'show'])->name('administrator.brand.show');
+
+    // Rutas para la gestión de presentaciones
+    Route::get('/administrator/presentations', [PresentationController::class, 'index'])->name('administrator.presentation.index');
+    Route::get('/administrator/create-presentation', [PresentationController::class, 'create'])->name('administrator.presentation.create');
+    Route::post('/administrator/store-presentation', [PresentationController::class, 'store'])->name('administrator.presentation.store');
+    Route::get('/administrator/edit-presentation/{id}', [PresentationController::class, 'edit'])->name('administrator.presentation.edit');
+    Route::post('/administrator/update-presentation/{id}', [PresentationController::class, 'update'])->name('administrator.presentation.update');
+    Route::get('/administrator/delete-presentation/{id}', [PresentationController::class, 'destroy'])->name('administrator.presentation.delete');
+    Route::get('/administrator/show-presentation/{id}', [PresentationController::class, 'show'])->name('administrator.presentation.show');
+    Route::get('/administrator/status-presentation/{id}', [PresentationController::class, 'status'])->name('administrator.presentation.status');
+
+    // Rutas para la gestion de productos
+    Route::get('/administrator/products', [ProductController::class, 'index'])->name('administrator.product.index');
+    Route::get('/administrator/create-product', [ProductController::class, 'create'])->name('administrator.product.create');
+    Route::post('/administrator/store-product', [ProductController::class, 'store'])->name('administrator.product.store');
+    Route::get('/administrator/edit-product/{id}', [ProductController::class, 'edit'])->name('administrator.product.edit');
+    Route::post('/administrator/update-product/{id}', [ProductController::class, 'update'])->name('administrator.product.update');
+    Route::get('/administrator/delete-product/{id}', [ProductController::class, 'destroy'])->name('administrator.product.delete');
+    Route::get('/administrator/show-product/{id}', [ProductController::class, 'show'])->name('administrator.product.show');
+    Route::get('/administrator/status-product/{id}', [ProductController::class, 'status'])->name('administrator.product.status');
 
 });
 

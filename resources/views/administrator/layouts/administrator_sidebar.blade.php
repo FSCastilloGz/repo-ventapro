@@ -102,7 +102,10 @@
 										<!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('administrator.product.index') ||
+                                            request()->routeIs('administrator.product.create') ||
+                                            request()->routeIs('administrator.product.edit') ||
+                                            request()->routeIs('administrator.product.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('administrator.product.index') }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-package fs-2">
                                                     <span class="path1"></span>
@@ -139,7 +142,10 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('administrator.presentation.index') ||
+                                            request()->routeIs('administrator.presentation.create') ||
+                                            request()->routeIs('administrator.presentation.edit') ||
+                                            request()->routeIs('administrator.presentation.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('administrator.presentation.index') }}">
 												<span class="menu-icon">
                                                     <i class="ki-duotone ki-lots-shopping fs-2">
                                                     <span class="path1"></span>

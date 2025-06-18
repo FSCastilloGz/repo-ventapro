@@ -212,7 +212,7 @@
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="category_description" placeholder="Descripción de la categoría" class="form-control form-control-solid mb-2"></textarea>
+                                        <textarea name="category_description" placeholder="Descripción de la categoría" class="form-control form-control-solid mb-2" placeholder="Descripcion de la categoria"></textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
                                         <div class="text-muted fs-7">Establezca una descripción para la categoría para
