@@ -388,7 +388,7 @@ License: For each use you must have a valid license purchased only from above li
         }
     </script> <!--end::Custom Javascript-->
     <!--end::Javascript-->
-    {{-- <script src="https://www.google.com/recaptcha/api.js?render=6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm"></script> --}}
+    <script src="https://www.google.com/recaptcha/api.js?render=6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm"></script>
 </body>
 <!--end::Body-->
 
