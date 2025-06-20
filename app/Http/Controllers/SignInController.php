@@ -22,17 +22,17 @@ class SignInController extends Controller
      */
     public function authentication(Request $request)
     {
-        $recaptcha = $request->input('g-recaptcha-response');
-        $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-            'secret' => '6LeRUEwrAAAAAJmCQdWv6iGKWECAhs0oO0zMha4b',
-            'response' => $recaptcha,
-            'remoteip' => $request->ip(),
-        ]);
-        $result = $response->json();
+        // $recaptcha = $request->input('g-recaptcha-response');
+        // $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+        //     'secret' => '6LeRUEwrAAAAAJmCQdWv6iGKWECAhs0oO0zMha4b',
+        //     'response' => $recaptcha,
+        //     'remoteip' => $request->ip(),
+        // ]);
+        // $result = $response->json();
 
-        if (!($result['success'] ?? false) || ($result['score'] ?? 0) < 0.5) {
-            return redirect()->route('signin.index')->with('notification', 'not-robot');
-        }
+        // if (!($result['success'] ?? false) || ($result['score'] ?? 0) < 0.5) {
+        //     return redirect()->route('signin.index')->with('notification', 'not-robot');
+        // }
 
         $user = $request->input('user');
         $password = $request->input('password');
@@ -58,9 +58,9 @@ class SignInController extends Controller
                 // Redirigir según el rol del usuario
                 switch ($datos[0]->rol) {
                     case 'Administrador':
-                        return redirect()->route('administrator.dashboard.index')->with('notification', 'success');
+                        return redirect()->route('dashboard.index')->with('notification', 'success');
                     case 'Vendedor':
-                        return redirect()->route('administrator.pos.index')->with('notification', 'success');
+                        return redirect()->route('pos.index')->with('notification', 'success');
                 }
             }
         }

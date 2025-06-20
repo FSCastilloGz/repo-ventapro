@@ -1,4 +1,4 @@
-@extends('administrator.dashboard.app')
+@extends('dashboard.app')
 @section('title', 'POS')
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -790,7 +790,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 @endsection

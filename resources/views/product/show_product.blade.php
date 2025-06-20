@@ -1,4 +1,4 @@
-@extends('administrator.dashboard.app')
+@extends('dashboard.app')
 @section('title', 'Mostrar Producto')
 
 @section('content')
@@ -19,7 +19,7 @@
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.dashboard.index') }}"
+                                <a href="{{ route('dashboard.index') }}"
                                     class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
@@ -37,7 +37,7 @@
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted"><a href="{{ route('administrator.product.index') }}"
+                            <li class="breadcrumb-item text-muted"><a href="{{ route('product.index') }}"
                                     class="text-muted text-hover-primary">Productos</a></li>
                             <!--end::Item-->
                         </ul>
@@ -191,7 +191,7 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('administrator.category.create') }}"
+                                    <a href="{{ route('category.create') }}"
                                         class="btn btn-light-primary btn-sm">
                                         <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva categoría</a>
                                     <!--end::Button-->
@@ -226,7 +226,7 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('administrator.brand.create') }}"
+                                    <a href="{{ route('brand.create') }}"
                                         class="btn btn-light-primary btn-sm">
                                         <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva marca</a>
                                     <!--end::Button-->
@@ -261,7 +261,7 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('administrator.presentation.create') }}"
+                                    <a href="{{ route('presentation.create') }}"
                                         class="btn btn-light-primary btn-sm">
                                         <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva presentacion</a>
                                     <!--end::Button-->
@@ -459,7 +459,7 @@
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
                                 <a class="btn btn-light-primary"
-                                    href="{{ route('administrator.product.index') }}">Regresar</a>
+                                    href="{{ route('product.index') }}">Regresar</a>
                                 <!--end::Button-->
                             </div>
                             <!--end::Main column-->
@@ -472,7 +472,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 @endsection

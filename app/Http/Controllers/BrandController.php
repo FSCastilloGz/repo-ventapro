@@ -14,7 +14,7 @@ class BrandController extends Controller
     {
         $brands = DB::select('CALL sp_view_marca()');
 
-        return view('administrator.brand.brand', compact('brands'));
+        return view('brand.brand', compact('brands'));
 
     }
 
@@ -23,7 +23,7 @@ class BrandController extends Controller
      */
     public function create()
     {
-        return view('administrator.brand.create_brand');
+        return view('brand.create_brand');
     }
 
     /**
@@ -51,13 +51,13 @@ class BrandController extends Controller
                 $estado_brand,
             ]);
 
-            return redirect()->route('administrator.brand.index')->with('Success', 'Marca creada correctamente.');
+            return redirect()->route('brand.index')->with('Success', 'Marca creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Exception $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->with('Error', 'Ocurrió un error al crear la marca: ' . $e->getMessage());
         }
     }
@@ -71,16 +71,16 @@ class BrandController extends Controller
             $brands = DB::select('CALL sp_show_marca(?)', [$id]);
 
             if (empty($brands)) {
-                return redirect()->route('administrator.brand.index')->with('Error', 'Marca no encontrada.');
+                return redirect()->route('brand.index')->with('Error', 'Marca no encontrada.');
             }
             $brand = $brands[0];
             $nombre_brand = $brand->nombre_marca;
             $descripcion_brand = $brand->descripcion;
             $estado_brand = $brand->estado;
 
-            return view('administrator.brand.show_brand', compact('nombre_brand', 'descripcion_brand', 'estado_brand'));
+            return view('brand.show_brand', compact('nombre_brand', 'descripcion_brand', 'estado_brand'));
         } catch (\Exception $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->with('Error', 'Ocurrió un error al mostrar la marca: ' . $e->getMessage());
         }
     }
@@ -94,16 +94,16 @@ class BrandController extends Controller
             $brands = DB::select('CALL sp_show_marca(?)', [$id]);
 
             if (empty($brands)) {
-                return redirect()->route('administrator.brand.index')->with('Error', 'Marca no encontrada.');
+                return redirect()->route('brand.index')->with('Error', 'Marca no encontrada.');
             }
             $brand = $brands[0];
             $nombre_brand = $brand->nombre_marca;
             $descripcion_brand = $brand->descripcion;
             $estado_brand = $brand->estado;
 
-            return view('administrator.brand.edit_brand', compact('id', 'nombre_brand', 'descripcion_brand', 'estado_brand'));
+            return view('brand.edit_brand', compact('id', 'nombre_brand', 'descripcion_brand', 'estado_brand'));
         } catch (\Exception $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->with('Error', 'Ocurrió un error al editar la marca: ' . $e->getMessage());
         }
     }
@@ -133,13 +133,13 @@ class BrandController extends Controller
                 $estado_brand,
             ]);
 
-            return redirect()->route('administrator.brand.index')->with('Success', 'Marca actualizada correctamente.');
+            return redirect()->route('brand.index')->with('Success', 'Marca actualizada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Exception $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->with('Error', 'Ocurrió un error al actualizar la marca: ' . $e->getMessage());
         }
     }
@@ -151,17 +151,17 @@ class BrandController extends Controller
     {
         try {
             DB::delete('CALL sp_delete_marca(?)', [$id]);
-            return redirect()->route('administrator.brand.index')->with('Success', 'Marca eliminada correctamente.');
+            return redirect()->route('brand.index')->with('Success', 'Marca eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
             if ($e->getCode() == '23000') {
-                return redirect()->route('administrator.brand.index')
+                return redirect()->route('brand.index')
                     ->with('Error', 'No se puede eliminar la marca porque está relacionada con la tabla productos.');
             }
-            return redirect()->route('administrator.category.index')
+            return redirect()->route('category.index')
                 ->with('Error', 'Ocurrió un error al eliminar la marca: ' . $e->getMessage());
         }  catch (\Exception $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->with('Error', 'Ocurrió un error al eliminar la marca: ' . $e->getMessage());
         }
     }
@@ -170,9 +170,9 @@ class BrandController extends Controller
     {
         try {
             DB::update('CALL sp_status_marca(?)', [$id]);
-            return redirect()->route('administrator.brand.index')->with('Success', 'Estado de la marca actualizado correctamente.');
+            return redirect()->route('brand.index')->with('Success', 'Estado de la marca actualizado correctamente.');
         } catch (\Exception $e) {
-            return redirect()->route('administrator.brand.index')
+            return redirect()->route('brand.index')
                 ->with('Error', 'Ocurrió un error al actualizar el estado de la marca: ' . $e->getMessage());
         }
     }

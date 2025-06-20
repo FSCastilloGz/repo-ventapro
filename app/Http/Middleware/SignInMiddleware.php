@@ -19,10 +19,10 @@ class SignInMiddleware
         if (Session::has('rol')) {
             $rol = Session::get('rol');
             if ($rol === 'Administrador') {
-                return redirect()->route('administrator.dashboard.index')->with('notification', 'denied');
+                return redirect()->route('dashboard.index')->with('notification', 'denied');
             }
             if ($rol === 'Vendedor') {
-                return redirect()->route('administrator.pos.index')->with('notification', 'denied');
+                return redirect()->route('pos.index')->with('notification', 'denied');
             }
         }
         $response = $next($request);

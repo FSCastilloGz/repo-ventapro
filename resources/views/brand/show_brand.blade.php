@@ -1,5 +1,5 @@
-@extends('administrator.dashboard.app')
-@section('title', 'Mostrar presentación')
+@extends('dashboard.app')
+@section('title', 'Mostrar marca')
 
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -13,13 +13,13 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            Mostrar presentación</h1>
+                            Mostrar marca</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
+                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.presentation.index') }}" class="text-muted text-hover-primary">Presentaciones</a>
+                                <a href="{{ route('brand.index') }}" class="text-muted text-hover-primary">Marca</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -82,9 +82,9 @@
                                 <div class="card-body pt-0">
                                     <!--begin::Select2-->
                                     <select class="form-select form-select-solid mb-2" data-control="select2"
-                                        data-hide-search="true" data-placeholder="Seleccione una opción"
+                                        data-hide-search="true" data-placeholder="Select an option"
                                         id="kt_ecommerce_add_category_status_select" disabled>
-                                        @if ($estado_presentacion == 1)
+                                        @if ($estado_brand == 1)
                                             <option value="published">Activo</option>
                                         @else
                                             <option value="unpublished">Inactivo</option>
@@ -116,12 +116,12 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de unidad de medida</label>
+                                        <label class="form-label">Nombre de marca</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="presentation_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de unidad de medida"
-                                            value="{{ $nombre_presentacion }}" readonly />
+                                        <input type="text" name="brand_name"
+                                            class="form-control form-control-solid mb-2" placeholder="Product name"
+                                            value="{{ $nombre_brand }}" readonly />
                                         <!--end::Input-->
                                         <!--begin::Description-->
                                         {{-- <div class="text-muted fs-7">Se requiere un nombre de categoría y se recomienda ser
@@ -129,30 +129,13 @@
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
-                                    <!--begin::Input group-->
-                                    <div class="mb-10 fv-row">
-                                        <!--begin::Label-->
-                                        <label class="form-label">Nombre de sigla</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <input type="text" name="presentation_acronym"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de sigla"
-                                            value="{{ $acronimo_presentacion }}" readonly />
-                                        <!--end::Input-->
-                                        <!--begin::Description-->
-                                        {{-- <div class="text-muted fs-7">Se requiere un nombre de categoría y se recomienda ser
-                                            único.</div> --}}
-                                        <!--end::Description-->
-                                    </div>
-                                    <!--end::Input group-->
-
                                     <!--begin::Input group-->
                                     <div>
                                         <!--begin::Label-->
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="textarea_input" class="form-control form-control-solid" readonly>{{ $descripcion_presentacion }}</textarea>
+                                        <textarea name="textarea_input" class="form-control form-control-solid" readonly>{{ $descripcion_brand }}</textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
                                         {{-- <div class="text-muted fs-7">Establezca una descripción para la categoría para
@@ -166,7 +149,7 @@
                             <!--end::General options-->
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a class="btn btn-light-primary" href="{{ route('administrator.presentation.index') }}">Regresar</a>
+                                <a class="btn btn-light-primary" href="{{ route('brand.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
 
@@ -182,7 +165,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 

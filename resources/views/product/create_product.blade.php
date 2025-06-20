@@ -1,5 +1,5 @@
-@extends('administrator.dashboard.app')
-@section('title', 'Editar Producto')
+@extends('dashboard.app')
+@section('title', 'Agregar Producto')
 
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -13,13 +13,13 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            Editar producto</h1>
+                            Agregar producto</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.dashboard.index') }}"
+                                <a href="{{ route('dashboard.index') }}"
                                     class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
@@ -37,7 +37,7 @@
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted"><a href="{{ route('administrator.product.index') }}"
+                            <li class="breadcrumb-item text-muted"><a href="{{ route('product.index') }}"
                                     class="text-muted text-hover-primary">Productos</a></li>
                             <!--end::Item-->
                         </ul>
@@ -58,7 +58,7 @@
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <!--begin::Form-->
                     <form id="kt_docs_formvalidation_text" class="form d-flex flex-column flex-lg-row"
-                        action="{{ route('administrator.product.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                        action="{{ route('product.store') }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
                         @csrf
                         <!--begin::Aside column-->
@@ -89,102 +89,52 @@
                                     </style>
                                     <!--end::Image input placeholder-->
                                     <!--begin::Image input-->
-                                    @if ($producto_imagen == null)
-                                        <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
-                                            data-kt-image-input="true">
-                                            <!--begin::Preview existing avatar-->
-                                            <div class="image-input-wrapper w-150px h-150px">
-                                            </div>
-                                            <!--end::Preview existing avatar-->
-                                            <!--begin::Label-->
-                                            <label
-                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                                data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                title="Change avatar">
-                                                <!--begin::Icon-->
-                                                <i class="ki-duotone ki-pencil fs-7">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                <!--end::Icon-->
-                                                <!--begin::Inputs-->
-                                                <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
-                                                <input type="hidden" name="avatar_remove" />
-                                                <!--end::Inputs-->
-                                            </label>
-                                            <!--end::Label-->
-                                            <!--begin::Cancel-->
-                                            <span
-                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                                data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                title="Cancel avatar">
-                                                <i class="ki-duotone ki-cross fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                            </span>
-                                            <!--end::Cancel-->
-                                            <!--begin::Remove-->
-                                            <span
-                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                                data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                title="Remove avatar">
-                                                <i class="ki-duotone ki-cross fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                            </span>
-                                            <!--end::Remove-->
+                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
+                                        data-kt-image-input="true">
+                                        <!--begin::Preview existing avatar-->
+                                        <div class="image-input-wrapper w-150px h-150px">
                                         </div>
-                                    @else
-                                        <div class="image-input  image-input-outline image-input-placeholder mb-3"
-                                            data-kt-image-input="true">
-                                            <!--begin::Preview existing avatar-->
-                                            <div class="image-input-wrapper w-150px h-150px"
-                                                style="background-image: url('{{ asset('storage/' . $producto_imagen) }}');">
-                                            </div>
-                                            <!--end::Preview existing avatar-->
-                                            <!--begin::Label-->
-                                            <label
-                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                                data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                title="Change avatar">
-                                                <!--begin::Icon-->
-                                                <i class="ki-duotone ki-pencil fs-7">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                <!--end::Icon-->
-                                                <!--begin::Inputs-->
-                                                <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
-                                                <input type="hidden" name="avatar_remove" />
-                                                <!--end::Inputs-->
-                                            </label>
-                                            <!--end::Label-->
-                                            <!--begin::Cancel-->
-                                            <span
-                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                                data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                title="Cancel avatar">
-                                                <i class="ki-duotone ki-cross fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                            </span>
-                                            <!--end::Cancel-->
-                                            <!--begin::Remove-->
-                                            <span
-                                                class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                                data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                title="Remove avatar">
-                                                <i class="ki-duotone ki-cross fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                            </span>
-                                            <!--end::Remove-->
-                                        </div>
-                                    @endif
+                                        <!--end::Preview existing avatar-->
+                                        <!--begin::Label-->
+                                        <label
+                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                            data-kt-image-input-action="change" data-bs-toggle="tooltip"
+                                            title="Change avatar">
+                                            <!--begin::Icon-->
+                                            <i class="ki-duotone ki-pencil fs-7">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            <!--end::Icon-->
+                                            <!--begin::Inputs-->
+                                            <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
+                                            <input type="hidden" name="avatar_remove" />
+                                            <!--end::Inputs-->
+                                        </label>
+                                        <!--end::Label-->
+                                        <!--begin::Cancel-->
+                                        <span
+                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                            data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
+                                            title="Cancel avatar">
+                                            <i class="ki-duotone ki-cross fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                        </span>
+                                        <!--end::Cancel-->
+                                        <!--begin::Remove-->
+                                        <span
+                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                            data-kt-image-input-action="remove" data-bs-toggle="tooltip"
+                                            title="Remove avatar">
+                                            <i class="ki-duotone ki-cross fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                        </span>
+                                        <!--end::Remove-->
+                                    </div>
                                     <!--end::Image input-->
                                     <!--begin::Description-->
                                     <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
@@ -193,7 +143,6 @@
                                     <!--end::Description-->
                                 </div> <!--end::Card body-->
                             </div>
-
                             <!--end::Thumbnail settings-->
                             <!--begin::Status-->
                             <div class="card card-flush py-4">
@@ -218,14 +167,15 @@
                                     <select class="form-select form-select-solid mb-2" data-control="select2"
                                         data-hide-search="true" data-placeholder="Seleccione una opción"
                                         id="kt_ecommerce_add_category_status_select" name="product_status">
-                                        <option value="1" {{ $producto_estado == 1 ? 'selected="selected"' : '' }}>Activo
+                                        <option value="1" selected="selected">Activo
                                         </option>
-                                        <option value="0" {{ $producto_estado == 0 ? 'selected="selected"' : '' }}>Inactivo
+                                        <option value="0">Inactivo
                                         </option>
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado del producto.</div>
+                                    <div class="text-muted fs-7">Establezca el estado del producto. Por defecto, se
+                                        establece en "Activo".</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -252,7 +202,6 @@
                                     <select class="form-select form-select-solid" data-control="select2"
                                         data-placeholder="Seleccione una opción" name="product_category" data-allow-clear="true">
                                         <option value=""></option>
-                                        <option value="{{$producto_id_categoria}}" selected>{{$producto_categoria}}</option>
                                         @foreach ($categories as $category)
                                             <option value="{{ $category->id_categoria }}">{{ $category->nombre_categoria }}
                                             </option>
@@ -263,7 +212,7 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('administrator.category.create') }}"
+                                    <a href="{{ route('category.create') }}"
                                         class="btn btn-light-primary btn-sm">
                                         <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva categoría</a>
                                     <!--end::Button-->
@@ -292,7 +241,6 @@
                                     <select class="form-select form-select-solid" data-control="select2"
                                         data-placeholder="Seleccione una opción" name="product_brand" data-allow-clear="true">
                                         <option value=""></option>
-                                        <option value="{{$producto_id_marca}}" selected>{{$producto_marca}}</option>
                                         @foreach ($brands as $brand)
                                             <option value="{{ $brand->id_marca }}">{{ $brand->nombre_marca }}</option>
                                         @endforeach
@@ -302,7 +250,7 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('administrator.brand.create') }}"
+                                    <a href="{{ route('brand.create') }}"
                                         class="btn btn-light-primary btn-sm">
                                         <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva marca</a>
                                     <!--end::Button-->
@@ -328,9 +276,9 @@
                                     <label class="form-label">Presentaciones</label>
                                     <!--end::Label-->
                                     <!--begin::Select2-->
-                                    <select class="form-select form-select-solid" data-control="select2" data-placeholder="Seleccione una opción" data-allow-clear="true" name="product_presentation">
+                                    <select class="form-select form-select-solid" data-control="select2"
+                                        data-placeholder="Seleccione una opción" name="product_presentation" data-allow-clear="true" >
                                         <option value=""></option>
-                                        <option value="{{$producto_id_presentacion}}" selected>{{$producto_presentacion}}</option>
                                         @foreach ($presentations as $presentation)
                                             <option value="{{ $presentation->id_unidad_medida }}">
                                                 {{ $presentation->unidad_medida }}</option>
@@ -341,7 +289,7 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('administrator.presentation.create') }}"
+                                    <a href="{{ route('presentation.create') }}"
                                         class="btn btn-light-primary btn-sm">
                                         <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva presentacion</a>
                                     <!--end::Button-->
@@ -378,7 +326,7 @@
                                                     <!--begin::Input-->
                                                     <input type="text" name="product_name"
                                                         class="form-control form-control-solid mb-2"
-                                                        placeholder="Nombre del producto" value="{{$producto_nombre}}" />
+                                                        placeholder="Nombre del producto" value="" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
                                                     <div class="text-muted fs-7">Se requiere y se recomienda un nombre de
@@ -393,8 +341,7 @@
                                                     <label class="form-label">Descripción</label>
                                                     <!--end::Label-->
                                                     <!--begin::Editor-->
-                                                    <textarea name="product_description" class="form-control form-control-solid mb-2"
-                                                        placeholder="Descripcion del producto">{{$producto_descripcion}}</textarea>
+                                                    <textarea name="product_description" class="form-control form-control-solid mb-2" placeholder="Descripcion del producto"></textarea>
                                                     <!--end::Editor-->
                                                     <!--begin::Description-->
                                                     <div class="text-muted fs-7">Establecer una descripción en el producto
@@ -425,7 +372,7 @@
                                                     <!--begin::Input-->
                                                     <input type="number" name="price"
                                                         class="form-control form-control-solid mb-2"
-                                                        placeholder="Precio del producto" value="{{$producto_precio}}" />
+                                                        placeholder="Precio del producto" value="" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
                                                     <div class="text-muted fs-7">Establezca el precio del producto.</div>
@@ -455,7 +402,7 @@
                                                     <!--begin::Input-->
                                                     <input type="text" name="sku"
                                                         class="form-control form-control-solid mb-2"
-                                                        placeholder="Número de sku" value="{{$producto_sku}}" />
+                                                        placeholder="Número de sku" value="" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
                                                     <div class="text-muted fs-7">Ingrese al producto SKU.</div>
@@ -470,7 +417,7 @@
                                                     <!--begin::Input-->
                                                     <input type="text" name="barcode"
                                                         class="form-control form-control-solid mb-2"
-                                                        placeholder="Número de código de barras" value="{{$producto_codigo_barra}}" />
+                                                        placeholder="Número de código de barras" value="" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
                                                     <div class="text-muted fs-7">Ingrese el número de código de barras del
@@ -487,10 +434,10 @@
                                                     <div class="d-flex gap-3">
                                                         <input type="number" name="shelf"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="En el estante" value="{{$producto_estante}}" />
+                                                            placeholder="En el estante" value="" />
                                                         <input type="number" name="warehouse"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="En el almacén" value="{{$producto_almacen}}" />
+                                                            placeholder="En el almacén" value="" />
                                                     </div>
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
@@ -506,20 +453,20 @@
                                                     <div class="d-flex gap-3 mb-2">
                                                         <input type="text" name="color"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Color" value="{{$producto_color}}" />
+                                                            placeholder="Color" value="" />
                                                         <input type="text" name="size"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Tamaño" value="{{$producto_tamano}}" />
+                                                            placeholder="Tamaño" value="" />
                                                     </div>
                                                     <!--end::Input-->
                                                     <!--begin::Input-->
                                                     <div class="d-flex gap-3 mb-2">
                                                         <input type="text" name="material"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Material" value="{{$producto_material}}" />
+                                                            placeholder="Material" value="" />
                                                         <input type="text" name="style"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Estilo" value="{{$producto_estilo}}" />
+                                                            placeholder="Estilo" value="" />
                                                     </div>
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
@@ -538,7 +485,7 @@
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
                                 <a class="btn btn-light-primary me-5"
-                                    href="{{ route('administrator.product.index') }}">Regresar</a>
+                                    href="{{ route('product.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
                                 <button type="submit" id="kt_docs_formvalidation_text_submit"
@@ -559,7 +506,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 @endsection

@@ -1,4 +1,4 @@
-@extends('administrator.dashboard.app')
+@extends('dashboard.app')
 @section('title', 'Panel')
 
 @section('content')
@@ -2747,7 +2747,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 @endsection

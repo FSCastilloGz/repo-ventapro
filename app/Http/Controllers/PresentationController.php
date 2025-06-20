@@ -13,7 +13,7 @@ class PresentationController extends Controller
     public function index()
     {
         $presentations = DB::select('CALL sp_view_unidad_medida()');
-        return view('administrator.presentation.presentation', compact('presentations'));
+        return view('presentation.presentation', compact('presentations'));
     }
 
     /**
@@ -21,7 +21,7 @@ class PresentationController extends Controller
      */
     public function create()
     {
-        return view('administrator.presentation.create_presentation');
+        return view('presentation.create_presentation');
     }
 
     /**
@@ -51,13 +51,13 @@ class PresentationController extends Controller
                 $estado_presentacion,
             ]);
 
-            return redirect()->route('administrator.presentation.index')->with('Success', 'Presentación creada correctamente.');
+            return redirect()->route('presentation.index')->with('Success', 'Presentación creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Exception $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Error al crear la presentación: ' . $e->getMessage());
         }
     }
@@ -70,7 +70,7 @@ class PresentationController extends Controller
         try {
             $presentations = DB::select('CALL sp_show_unidad_medida(?)', [$id]);
             if (empty($presentations)) {
-                return redirect()->route('administrator.presentation.index')
+                return redirect()->route('presentation.index')
                     ->with('Error', 'Presentación no encontrada.');
             }
             $presentation = $presentations[0];
@@ -79,14 +79,14 @@ class PresentationController extends Controller
             $descripcion_presentacion = $presentation->descripcion;
             $estado_presentacion = $presentation->estado;
 
-            return view('administrator.presentation.show_presentation', compact(
+            return view('presentation.show_presentation', compact(
                 'nombre_presentacion',
                 'acronimo_presentacion',
                 'descripcion_presentacion',
                 'estado_presentacion'
             ));
         } catch (\Exception $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Error al mostrar la presentación: ' . $e->getMessage());
         }
     }
@@ -98,7 +98,7 @@ class PresentationController extends Controller
     {
         $presentations = DB::select('CALL sp_show_unidad_medida(?)', [$id]);
         if (empty($presentations)) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Presentación no encontrada.');
         }
         $presentation = $presentations[0];
@@ -106,7 +106,7 @@ class PresentationController extends Controller
         $acronimo_presentacion = $presentation->sigla;
         $descripcion_presentacion = $presentation->descripcion;
         $estado_presentacion = $presentation->estado;
-        return view('administrator.presentation.edit_presentation', compact(
+        return view('presentation.edit_presentation', compact(
             'id',
             'nombre_presentacion',
             'acronimo_presentacion',
@@ -143,13 +143,13 @@ class PresentationController extends Controller
                 $estado_presentacion,
             ]);
 
-            return redirect()->route('administrator.presentation.index')->with('Success', 'Presentación actualizada correctamente.');
+            return redirect()->route('presentation.index')->with('Success', 'Presentación actualizada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Exception $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Error al actualizar la presentación: ' . $e->getMessage());
         }
     }
@@ -161,17 +161,17 @@ class PresentationController extends Controller
     {
         try {
             DB::delete('CALL sp_delete_unidad_medida(?)', [$id]);
-            return redirect()->route('administrator.presentation.index')->with('Success', 'Presentación eliminada correctamente.');
+            return redirect()->route('presentation.index')->with('Success', 'Presentación eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
             if ($e->getCode() == '23000') {
-                return redirect()->route('administrator.presentation.index')
+                return redirect()->route('presentation.index')
                     ->with('Error', 'No se puede eliminar la presentacion porque está relacionada con la tabla productos.');
             }
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Ocurrió un error al eliminar la categoría: ' . $e->getMessage());
         }  catch (\Exception $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Error al eliminar la presentación: ' . $e->getMessage());
         }
     }
@@ -180,9 +180,9 @@ class PresentationController extends Controller
     {
         try {
             DB::update('CALL sp_status_unidad_medida(?)', [$id]);
-            return redirect()->route('administrator.presentation.index')->with('Success', 'Estado de la presentación actualizado correctamente.');
+            return redirect()->route('presentation.index')->with('Success', 'Estado de la presentación actualizado correctamente.');
         } catch (\Exception $e) {
-            return redirect()->route('administrator.presentation.index')
+            return redirect()->route('presentation.index')
                 ->with('Error', 'Error al cambiar el estado de la presentación: ' . $e->getMessage());
         }
     }

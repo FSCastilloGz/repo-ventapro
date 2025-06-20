@@ -1,5 +1,5 @@
-@extends('administrator.dashboard.app')
-@section('title', 'Editar presentación')
+@extends('dashboard.app')
+@section('title', 'Crear presentación')
 
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -13,13 +13,13 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            Editar presentación</h1>
+                            Crear presentación</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
+                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.presentation.index') }}" class="text-muted text-hover-primary">Presentaciones</a>
+                                <a href="{{ route('presentation.index') }}" class="text-muted text-hover-primary">Presentaciones</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -53,7 +53,7 @@
                 <!--begin::Content container-->
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <form id="kt_docs_formvalidation_text" class="form d-flex flex-column flex-lg-row"
-                        action="{{ route('administrator.presentation.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                        action="{{ route('presentation.store') }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
                         @csrf
                         <!--begin::Aside column-->
@@ -81,14 +81,14 @@
                                     <select class="form-select form-select-solid mb-2" data-control="select2"
                                         data-hide-search="true" data-placeholder="Seleccione una opción"
                                         id="kt_ecommerce_add_category_status_select" name="presentation_status">
-                                        <option value="1" {{ $estado_presentacion == 1 ? 'selected' : '' }}>Activo
+                                        <option value="1" selected="selected">Activo
                                         </option>
-                                        <option value="0" {{ $estado_presentacion == 0 ? 'selected' : '' }}>Inactivo
+                                        <option value="0">Inactivo
                                         </option>
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado de la unidad de medida.</div>
+                                    <div class="text-muted fs-7">Establezca el estado de la presentación. Por defecto, se establece en "Activo".</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -117,7 +117,7 @@
                                         <!--begin::Input-->
                                         <input type="text" name="presentation_name"
                                             class="form-control form-control-solid mb-2" placeholder="Nombre de la unidad de medida"
-                                            value="{{ $nombre_presentacion }}" />
+                                            value="" />
                                         <!--end::Input-->
                                         <!--begin::Description-->
                                         <div class="text-muted fs-7">Se requiere un nombre de unidad de medida y se recomienda ser
@@ -128,12 +128,12 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de sigla</label>
+                                        <label class=" form-label">Nombre de la sigla</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="acronym_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la unidad de medida"
-                                            value="{{ $acronimo_presentacion }}" />
+                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la sigla"
+                                            value="" />
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -144,7 +144,7 @@
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="presentation_description" placeholder="Descripción de la unidad de medida" class="form-control form-control-solid mb-2">{{ $descripcion_presentacion }}</textarea>
+                                        <textarea name="presentation_description" placeholder="Descripción de la unidad de medida" class="form-control form-control-solid mb-2"></textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
                                         <div class="text-muted fs-7">Establezca una descripción para la unidad de medida para
@@ -158,7 +158,7 @@
                             <!--end::General options-->
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a class="btn btn-light-primary me-5" href="{{ route('administrator.presentation.index') }}">Regresar</a>
+                                <a class="btn btn-light-primary me-5" href="{{ route('presentation.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
                                 <button type="submit" id="kt_docs_formvalidation_text_submit"
@@ -179,7 +179,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 

@@ -1,4 +1,4 @@
-@extends('administrator.dashboard.app')
+@extends('dashboard.app')
 @section('title', 'Editar categoría')
 
 @section('content')
@@ -19,7 +19,7 @@
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
+                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.category.index') }}" class="text-muted text-hover-primary">Categoría</a>
+                                <a href="{{ route('category.index') }}" class="text-muted text-hover-primary">Categoría</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -53,7 +53,7 @@
                 <!--begin::Content container-->
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <form id="kt_docs_formvalidation_text" class="form d-flex flex-column flex-lg-row"
-                        action="{{ route('administrator.category.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                        action="{{ route('category.update', ['id' => $id]) }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
                         @csrf
                         <!--begin::Aside column-->
@@ -276,7 +276,7 @@
                             <!--end::General options-->
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a class="btn btn-light-primary me-5" href="{{ route('administrator.category.index') }}">Regresar</a>
+                                <a class="btn btn-light-primary me-5" href="{{ route('category.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
                                 <button type="submit" id="kt_docs_formvalidation_text_submit"
@@ -297,7 +297,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 

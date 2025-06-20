@@ -11,7 +11,7 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        return view('administrator/dashboard/dashboard');
+        return view('dashboard.dashboard');
     }
 
     /**

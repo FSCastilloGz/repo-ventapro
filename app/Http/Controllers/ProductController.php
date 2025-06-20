@@ -15,7 +15,7 @@ class ProductController extends Controller
     public function index()
     {
         $products = DB::select('CALL sp_view_producto()');
-        return view('administrator.product.product', compact('products')  );
+        return view('product.product', compact('products')  );
     }
 
     /**
@@ -26,7 +26,7 @@ class ProductController extends Controller
         $categories = DB:: select('CALL sp_categoria_producto()');
         $presentations = DB:: select('CALL sp_unidad_medida_producto()');
         $brands = DB:: select('CALL sp_marca_producto()');
-        return view('administrator.product.create_product', compact('categories', 'presentations', 'brands'));
+        return view('product.create_product', compact('categories', 'presentations', 'brands'));
 
     }
 
@@ -106,15 +106,15 @@ class ProductController extends Controller
                 $presentation_product,
             ]);
 
-            return redirect()->route('administrator.product.index')->with('Success', 'Producto creado correctamente.');
+            return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
     }
     catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('administrator.product.index')
+        return redirect()->route('product.index')
             ->withErrors($e->validator)
             ->withInput();
     }
     catch (\Exception $e) {
-        return redirect()->route('administrator.product.index')
+        return redirect()->route('product.index')
             ->with('Error', 'Ocurrió un error al crear el producto: ' . $e->getMessage());
     }
     }
@@ -127,7 +127,7 @@ class ProductController extends Controller
         try {
             $products = DB::select('CALL sp_show_producto(?)', [$id]);
             if (empty($products)) {
-                return redirect()->route('administrator.product.index')->with('Error', 'Producto no encontrado.');
+                return redirect()->route('product.index')->with('Error', 'Producto no encontrado.');
             }
             $product = $products[0];
             $producto_imagen = $product->imagen;
@@ -148,9 +148,9 @@ class ProductController extends Controller
             $producto_categoria = $product->nombre_categoria;
             $producto_presentacion = $product->unidad_medida;
 
-            return view('administrator.product.show_product', compact('producto_imagen', 'producto_nombre', 'producto_descripcion', 'producto_sku', 'producto_codigo_barra', 'producto_estante', 'producto_almacen', 'producto_total', 'producto_color', 'producto_tamano', 'producto_material', 'producto_estilo', 'producto_precio', 'producto_estado', 'producto_marca', 'producto_categoria', 'producto_presentacion'));
+            return view('product.show_product', compact('producto_imagen', 'producto_nombre', 'producto_descripcion', 'producto_sku', 'producto_codigo_barra', 'producto_estante', 'producto_almacen', 'producto_total', 'producto_color', 'producto_tamano', 'producto_material', 'producto_estilo', 'producto_precio', 'producto_estado', 'producto_marca', 'producto_categoria', 'producto_presentacion'));
         } catch (\Exception $e) {
-            return redirect()->route('administrator.product.index')->with('Error', 'Error al obtener el producto: ' . $e->getMessage());
+            return redirect()->route('product.index')->with('Error', 'Error al obtener el producto: ' . $e->getMessage());
         }
     }
 
@@ -195,7 +195,7 @@ class ProductController extends Controller
 
 
 
-            return view('administrator.product.edit_product', compact(
+            return view('product.edit_product', compact(
                 'id', 'producto_imagen', 'producto_nombre','producto_id_marca', 'producto_id_categoria', 'producto_id_presentacion',
                 'producto_descripcion', 'producto_sku', 'producto_codigo_barra', 'producto_estante',
                 'producto_almacen', 'producto_total', 'producto_color', 'producto_tamano',
@@ -308,15 +308,15 @@ class ProductController extends Controller
                 $presentation_product,
             ]);
 
-            return redirect()->route('administrator.product.index')->with('Success', 'Producto editado correctamente.');
+            return redirect()->route('product.index')->with('Success', 'Producto editado correctamente.');
     }
     catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('administrator.product.index')
+        return redirect()->route('product.index')
             ->withErrors($e->validator)
             ->withInput();
     }
     catch (\Exception $e) {
-        return redirect()->route('administrator.product.index')
+        return redirect()->route('product.index')
             ->with('Error', 'Ocurrió un error al editar el producto: ' . $e->getMessage());
     }
     }
@@ -337,17 +337,17 @@ class ProductController extends Controller
                     Storage::disk('public')->delete($imagen_product);
                 }
             }
-            return redirect()->route('administrator.product.index')->with('Success', 'Producto eliminada correctamente.');
+            return redirect()->route('product.index')->with('Success', 'Producto eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
             if ($e->getCode() == '23000') {
-                return redirect()->route('administrator.product.index')
+                return redirect()->route('product.index')
                     ->with('Error', 'No se puede eliminar el producto porque está relacionada con otras tablas');
             }
-            return redirect()->route('administrator.product.index')
+            return redirect()->route('product.index')
                 ->with('Error', 'Ocurrió un error al eliminar el producto: ' . $e->getMessage());
         } catch (\Exception $e) {
-            return redirect()->route('administrator.product.index')
+            return redirect()->route('product.index')
                 ->with('Error', 'Ocurrió un error al eliminar el producto: ' . $e->getMessage());
         }
     }
@@ -358,9 +358,9 @@ class ProductController extends Controller
               // Llamar al SP para habilitar o deshabilitar la categoría
             DB::update('CALL sp_status_producto(?)', [$id]);
 
-            return redirect()->route('administrator.product.index')->with('Success', 'Producto actualizada correctamente.');
+            return redirect()->route('product.index')->with('Success', 'Producto actualizada correctamente.');
         } catch (\Exception $e) {
-            return redirect()->route('administrator.product.index')->with('Error', 'Ocurrió un error al actualizar el producto: ' . $e->getMessage());
+            return redirect()->route('product.index')->with('Error', 'Ocurrió un error al actualizar el producto: ' . $e->getMessage());
         }
     }
 }

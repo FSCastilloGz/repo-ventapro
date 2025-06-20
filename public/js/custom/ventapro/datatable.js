@@ -22,14 +22,21 @@ var KTDatatablesExample = function () {
             "info": false,
             'order': [],
             'pageLength': 10,
-            'columnDefs': [{
-                'targets': 0,
-                'orderable': false
+            'scrollX': true,
+            'scrollCollapse': true,
+            'fixedColumns': {
+                left: 0,
+                right: 1
             },
-        {
-            'targets': -1, // Última columna
-            'searchable': false // <-- Esto excluye la última columna de la búsqueda global
-        }]
+            'columnDefs': [
+                // {
+                //     'targets': 0,
+                //     'orderable': false
+                // },
+                {
+                    'targets': -1, // Última columna
+                    'searchable': false // <-- Esto excluye la última columna de la búsqueda global
+                }]
         });
     }
 
@@ -185,7 +192,7 @@ var KTDatatablesExample = function () {
 }();
 
 // Filtro personalizado por data-filter
-$.fn.dataTable.ext.search.push(function(settings, data, dataIndex, rowData, counter) {
+$.fn.dataTable.ext.search.push(function (settings, data, dataIndex, rowData, counter) {
     // Obtén el valor seleccionado del filtro
     let nameType = '';
     document.querySelectorAll('[data-kt-docs-table-filter="name_type"] [name="name_type"]').forEach(r => {
@@ -207,6 +214,8 @@ $.fn.dataTable.ext.search.push(function(settings, data, dataIndex, rowData, coun
     // Compara el filtro con el valor de data-filter
     return dataFilter == nameType;
 });
+
+
 
 // On document ready
 KTUtil.onDOMContentLoaded(function () {

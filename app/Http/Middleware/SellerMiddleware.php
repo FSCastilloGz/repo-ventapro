@@ -19,7 +19,7 @@ class SellerMiddleware
         if (Session::has('rol')) {
             $rol = Session::get('rol');
             if ($rol === 'Administrador') {
-                return redirect()->route('administrator.error');
+                return redirect()->route('error');
             }
         }
         if (!Session::has('rol')) {

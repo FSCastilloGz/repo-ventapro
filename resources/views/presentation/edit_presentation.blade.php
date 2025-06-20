@@ -1,5 +1,5 @@
-@extends('administrator.dashboard.app')
-@section('title', 'Crear categoría')
+@extends('dashboard.app')
+@section('title', 'Editar presentación')
 
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -13,13 +13,13 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            Crear categoría</h1>
+                            Editar presentación</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
+                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('administrator.category.index') }}" class="text-muted text-hover-primary">Categoría</a>
+                                <a href="{{ route('presentation.index') }}" class="text-muted text-hover-primary">Presentaciones</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -53,92 +53,11 @@
                 <!--begin::Content container-->
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <form id="kt_docs_formvalidation_text" class="form d-flex flex-column flex-lg-row"
-                        action="{{ route('administrator.category.store') }}" method="POST" autocomplete="off"
+                        action="{{ route('presentation.update', ['id' => $id]) }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
                         @csrf
                         <!--begin::Aside column-->
                         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
-                            <!--begin::Thumbnail settings-->
-                            <div class="card card-flush py-4 ">
-                                <!--begin::Card header-->
-                                <div class="card-header">
-                                    <!--begin::Card title-->
-                                    <div class="card-title">
-                                        <h2>Imagen</h2>
-                                    </div>
-                                    <!--end::Card title-->
-                                </div>
-                                <!--end::Card header-->
-                                <!--begin::Card body-->
-                                <div class="card-body text-center pt-0 fv-row">
-                                    <!--begin::Image input-->
-                                    <!--begin::Image input placeholder-->
-                                    <style>
-                                        .image-input-placeholder {
-                                            background-image: url('{{ asset('media/svg/files/blank-image.svg') }}');
-                                        }
-
-                                        [data-bs-theme="dark"] .image-input-placeholder {
-                                            background-image: url('{{ asset('media/svg/files/blank-image-dark.svg') }}');
-                                        }
-                                    </style>
-                                    <!--end::Image input placeholder-->
-                                    <!--begin::Image input-->
-                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
-                                        data-kt-image-input="true">
-                                        <!--begin::Preview existing avatar-->
-                                        <div class="image-input-wrapper w-150px h-150px">
-                                        </div>
-                                        <!--end::Preview existing avatar-->
-                                        <!--begin::Label-->
-                                        <label
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                            title="Change avatar">
-                                            <!--begin::Icon-->
-                                            <i class="ki-duotone ki-pencil fs-7">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <!--end::Icon-->
-                                            <!--begin::Inputs-->
-                                            <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
-                                            <input type="hidden" name="avatar_remove" />
-                                            <!--end::Inputs-->
-                                        </label>
-                                        <!--end::Label-->
-                                        <!--begin::Cancel-->
-                                        <span
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                            title="Cancel avatar">
-                                            <i class="ki-duotone ki-cross fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </span>
-                                        <!--end::Cancel-->
-                                        <!--begin::Remove-->
-                                        <span
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                            title="Remove avatar">
-                                            <i class="ki-duotone ki-cross fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </span>
-                                        <!--end::Remove-->
-                                    </div>
-                                    <!--end::Image input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
-                                        *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div>
-                                    <!--end::Description-->
-                                </div> <!--end::Card body-->
-                            </div>
-                            <!--end::Thumbnail settings-->
                             <!--begin::Status-->
                             <div class="card card-flush py-4">
                                 <!--begin::Card header-->
@@ -161,15 +80,15 @@
                                     <!--begin::Select2-->
                                     <select class="form-select form-select-solid mb-2" data-control="select2"
                                         data-hide-search="true" data-placeholder="Seleccione una opción"
-                                        id="kt_ecommerce_add_category_status_select" name="category_status">
-                                        <option value="1" selected="selected">Activo
+                                        id="kt_ecommerce_add_category_status_select" name="presentation_status">
+                                        <option value="1" {{ $estado_presentacion == 1 ? 'selected' : '' }}>Activo
                                         </option>
-                                        <option value="0">Inactivo
+                                        <option value="0" {{ $estado_presentacion == 0 ? 'selected' : '' }}>Inactivo
                                         </option>
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado de la categoría. Por defecto, se establece en "Activo".</div>
+                                    <div class="text-muted fs-7">Establezca el estado de la unidad de medida.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -193,29 +112,42 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="required form-label">Nombre de categoría</label>
+                                        <label class="required form-label">Nombre de la unidad de medida</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="category_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de categoría"
-                                            value="" />
+                                        <input type="text" name="presentation_name"
+                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la unidad de medida"
+                                            value="{{ $nombre_presentacion }}" />
                                         <!--end::Input-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Se requiere un nombre de categoría y se recomienda ser
+                                        <div class="text-muted fs-7">Se requiere un nombre de unidad de medida y se recomienda ser
                                             único.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
+                                    <!--begin::Input group-->
+                                    <div class="mb-10 fv-row">
+                                        <!--begin::Label-->
+                                        <label class="form-label">Nombre de sigla</label>
+                                        <!--end::Label-->
+                                        <!--begin::Input-->
+                                        <input type="text" name="acronym_name"
+                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la unidad de medida"
+                                            value="{{ $acronimo_presentacion }}" />
+                                        <!--end::Input-->
+                                    </div>
+                                    <!--end::Input group-->
+
                                     <!--begin::Input group-->
                                     <div class="fv-row">
                                         <!--begin::Label-->
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="category_description" placeholder="Descripción de la categoría" class="form-control form-control-solid mb-2" placeholder="Descripcion de la categoria"></textarea>
+                                        <textarea name="presentation_description" placeholder="Descripción de la unidad de medida" class="form-control form-control-solid mb-2">{{ $descripcion_presentacion }}</textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Establezca una descripción para la categoría para
+                                        <div class="text-muted fs-7">Establezca una descripción para la unidad de medida para
                                             mejorar la visibilidad.</div>
                                         <!--end::Description-->
                                     </div>
@@ -226,7 +158,7 @@
                             <!--end::General options-->
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a class="btn btn-light-primary me-5" href="{{ route('administrator.category.index') }}">Regresar</a>
+                                <a class="btn btn-light-primary me-5" href="{{ route('presentation.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
                                 <button type="submit" id="kt_docs_formvalidation_text_submit"
@@ -247,7 +179,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        @include('administrator.layouts.administrator_footer')
+        @include('layouts.administrator_footer')
         <!--end::Footer-->
     </div>
 
@@ -264,7 +196,7 @@
         var validator = FormValidation.formValidation(
             form, {
                 fields: {
-                    'category_name': {
+                    'presentation_name': {
                         validators: {
                             notEmpty: {
                                 message: 'Se requiere la entrada de texto'
@@ -272,25 +204,25 @@
                             stringLength: {
                                 min: 3,
                                 max: 30,
-                                message: 'El nombre de la categoría debe tener entre 3 y 30 caracteres'
+                                message: 'El nombre de la unidad de medida debe tener entre 3 y 30 caracteres'
                             },
 
                         }
                     },
-                    'category_description': {
+                    'acronym_name': {
                         validators: {
                             stringLength: {
-                                max: 256,
-                                message: 'La descripción de la categoría no debe exceder los 256 caracteres'
+                                min: 1,
+                                max: 10,
+                                message: 'El nombre de la sigla debe tener entre 1 y 10 caracteres'
                             },
                         }
                     },
-                    'avatar': {
+                    'presentation_description': {
                         validators: {
-                            file: {
-                                extension: 'jpg,jpeg,png',
-                                type: 'image/jpeg,image/png,image/jpg',
-                                message: 'El archivo seleccionado no es válido'
+                            stringLength: {
+                                max: 256,
+                                message: 'La descripción de la unidad de medida no debe exceder los 256 caracteres'
                             },
                         }
                     },

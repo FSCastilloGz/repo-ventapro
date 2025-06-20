@@ -50,12 +50,12 @@ License: For each use you must have a valid license purchased only from above li
 			<!--begin::Page-->
 			<div class="app-page flex-column flex-column-fluid" id="kt_app_page">
 				<!--begin::Header-->
-                @include('administrator.layouts.administrator_header')
+                @include('layouts.administrator_header')
 				<!--end::Header-->
 				<!--begin::Wrapper-->
 				<div class="app-wrapper flex-column flex-row-fluid" id="kt_app_wrapper">
 					<!--begin::Sidebar-->
-                    @include('administrator.layouts.administrator_sidebar')
+                    @include('layouts.administrator_sidebar')
 					<!--end::Sidebar-->
 					<!--begin::Main-->
                     @yield('content')
