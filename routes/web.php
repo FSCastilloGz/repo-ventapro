@@ -11,6 +11,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\PresentationController;
 use App\Http\Controllers\ProviderController;
+use App\Http\Controllers\ProfileController;
 
 Route::middleware(['signin'])->group(function () {
     Route::get('/', [SignInController::class, 'index'])->name('signin.index');
@@ -21,6 +22,7 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
     Route::get('/pos', [DasPosController::class, 'index'])->name('daspos.index');
     Route::get('/error-404', [ErrorController::class, 'administrator'])->name('error');
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
 
     // Rutas para la gestión de categorías
     Route::get('/categories', [CategoryController::class, 'index'])->name('category.index');
@@ -67,10 +69,14 @@ Route::middleware(['administrator'])->group(function () {
 
     // Rutas para la gestion de proveedores
     Route::get('/providers', [ProviderController::class, 'index'])->name('provider.index');
-    Route::get('/create-provider', [ProviderController::class, 'create'])->name('provider.create');
-    Route::post('/store-provider', [ProviderController::class, 'store'])->name('provider.store');
-    Route::get('/edit-provider/{id}', [ProviderController::class, 'edit'])->name('provider.edit');
-    Route::post('/update-provider/{id}', [ProviderController::class, 'update'])->name('provider.update');
+    Route::get('/create-natural-provider', [ProviderController::class, 'create_natural'])->name('provider.natural.create');
+    Route::get('/create-legal-provider', [ProviderController::class, 'create_legal'])->name('provider.legal.create');
+    Route::post('/store-natural-provider', [ProviderController::class, 'store_natural'])->name('provider.natural.store');
+    Route::post('/store-legal-provider', [ProviderController::class, 'store_legal'])->name('provider.legal.store');
+    Route::get('/edit-natural-provider/{id}', [ProviderController::class, 'edit_natural'])->name('provider.natural.edit');
+    Route::get('/edit-legal-provider/{id}', [ProviderController::class, 'edit_legal'])->name('provider.legal.edit');
+    Route::post('/update-natural-provider/{id}', [ProviderController::class, 'update_natural'])->name('provider.natural.update');
+    Route::post('/update-legal-provider/{id}', [ProviderController::class, 'update_legal'])->name('provider.legal.update');
     Route::get('/delete-provider/{id}', [ProviderController::class, 'destroy'])->name('provider.delete');
     Route::get('/show-provider/{id}', [ProviderController::class, 'show'])->name('provider.show');
     Route::get('/status-provider/{id}', [ProviderController::class, 'status'])->name('provider.status');

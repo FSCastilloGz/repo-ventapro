@@ -193,7 +193,6 @@
                                     <!--end::Description-->
                                 </div> <!--end::Card body-->
                             </div>
-
                             <!--end::Thumbnail settings-->
                             <!--begin::Status-->
                             <div class="card card-flush py-4">

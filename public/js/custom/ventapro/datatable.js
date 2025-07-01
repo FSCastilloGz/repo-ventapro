@@ -23,10 +23,9 @@ var KTDatatablesExample = function () {
             'order': [],
             'pageLength': 10,
             'scrollX': true,
-            'scrollCollapse': true,
             'fixedColumns': {
-                left: 0,
-                right: 1
+                left: 1,
+
             },
             'columnDefs': [
                 // {

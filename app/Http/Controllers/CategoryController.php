@@ -55,7 +55,7 @@ class CategoryController extends Controller
                 // Guardar la imagen en el storage
                 $imagen_category = $imagen_category->store('media/categories', 'public');
             }
-
+            
             // Llamar al SP para insertar la categoría
             DB::insert('CALL sp_insert_categoria(?, ?, ?, ?)', [
                 $imagen_category,
@@ -63,7 +63,7 @@ class CategoryController extends Controller
                 $descripcion_category,
                 $estado_category,
             ]);
-
+            
             return redirect()->route('category.index')->with('Success', 'Categoría creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('category.index')
@@ -218,13 +218,15 @@ class CategoryController extends Controller
             $categories = DB::select('CALL sp_show_categoria(?)', [$id]);
             $category = $categories[0];
             $imagen_category = $category->imagen;
-            DB::delete('CALL sp_delete_categoria(?)', [$id]);
 
             if ($imagen_category) {
                 if (Storage::disk('public')->exists($imagen_category)) {
                     Storage::disk('public')->delete($imagen_category);
                 }
             }
+
+            DB::delete('CALL sp_delete_categoria(?)', [$id]);
+
             return redirect()->route('category.index')->with('Success', 'Categoría eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)

@@ -83,7 +83,7 @@
 										<!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('profile.index') ? 'menu-link active' : 'menu-link' }}" href="{{route('profile.index')}}">
 												<span class="menu-icon">
 													<i class="ki-duotone ki-address-book fs-2">
 													<span class="path1"></span>
@@ -206,10 +206,12 @@
                                             request()->routeIs('provider.edit') ||
                                             request()->routeIs('provider.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('provider.index') }}">
 												<span class="menu-icon">
-                                                    <i class="ki-duotone ki-courier fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                        <span class="path3"></span>
+													<i class="ki-duotone ki-truck fs-2">
+														<span class="path1"></span>
+														<span class="path2"></span>
+														<span class="path3"></span>
+														<span class="path4"></span>
+														<span class="path5"></span>
                                                     </i>
                                                 </span>
                                                 <span class="menu-title">Proveedores</span>
@@ -221,13 +223,11 @@
                                         <div class="menu-item">
 											<!--begin:Menu link-->
 											<a class="menu-link" href="#">
-                                                    <span class="menu-icon">
-                                                    <i class="ki-duotone ki-truck fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                    <span class="path3"></span>
-                                                    <span class="path4"></span>
-                                                    <span class="path5"></span>
+												<span class="menu-icon">
+													<i class="ki-duotone ki-courier fs-2">
+                                                        <span class="path1"></span>
+                                                        <span class="path2"></span>
+                                                        <span class="path3"></span>
                                                     </i>
 												</span>
 												<span class="menu-title">Ordenes de compra</span>

@@ -80,12 +80,13 @@ class ProductController extends Controller
             $presentation_product = $request->input('product_presentation');
             $status_product = (int) $request->input('product_status');
 
-            // Validar la imagen
+                        // Validar la imagen
             if ($imagen_product) {
                 // Guardar la imagen en el storage
                 $imagen_product = $imagen_product->store('media/products', 'public');
             }
 
+            
             // Llamar al SP para insertar el producto
             DB::insert('CALL sp_insert_producto(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $imagen_product,
@@ -105,6 +106,8 @@ class ProductController extends Controller
                 $category_product,
                 $presentation_product,
             ]);
+            
+
 
             return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
     }
@@ -330,13 +333,13 @@ class ProductController extends Controller
             $products = DB::select('CALL sp_show_producto(?)', [$id]);
             $product = $products[0];
             $imagen_product = $product->imagen;
-            DB::delete('CALL sp_delete_producto(?)', [$id]);
-
             if ($imagen_product) {
                 if (Storage::disk('public')->exists($imagen_product)) {
                     Storage::disk('public')->delete($imagen_product);
                 }
             }
+            DB::delete('CALL sp_delete_producto(?)', [$id]);
+
             return redirect()->route('product.index')->with('Success', 'Producto eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)

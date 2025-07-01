@@ -141,7 +141,8 @@
                                         *.jpg y
                                         *. JPEG se aceptan archivos de imagen</div>
                                     <!--end::Description-->
-                                </div> <!--end::Card body-->
+                                </div> 
+                                <!--end::Card body-->
                             </div>
                             <!--end::Thumbnail settings-->
                             <!--begin::Status-->

@@ -199,28 +199,42 @@
                                 </div>
 
                                 <!--end::Filter-->
+                                <!--begin::Menu wrapper-->
+                                <div>
+                                    <!--begin::Toggle-->
+                                    <button type="button" class="btn btn-light-success rotate"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"
+                                        data-kt-menu-offset="30px, 30px">
+                                        Agregar proveedor
+                                        <span class="svg-icon fs-3 rotate-180 ms-3 me-0"><i
+                                                class="ki-duotone ki-plus fs-2"></i></span>
+                                    </button>
+                                    <!--end::Toggle-->
 
-                                <!--begin::Add customer-->
-                                <a href="{{ route('provider.create') }}" type="button" class="btn btn-light-success">
-                                    <i class="ki-duotone ki-plus fs-2"></i>
-                                    Agregar proveedor
-                                </a>
-                                <!--end::Add customer-->
+                                    <!--begin::Menu-->
+                                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg-light-primary fw-semibold w-auto min-w-200 mw-300px"
+                                        data-kt-menu="true">
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="{{ route('provider.natural.create') }}" class="menu-link px-3">
+                                                Agregar persona natural
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="{{ route('provider.legal.create') }}" class="menu-link px-3">
+                                                Agregar persona juridica
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                    </div>
+                                    <!--end::Menu-->
+                                </div>
+                                <!--end::Dropdown wrapper-->
                             </div>
                             <!--end::Toolbar-->
-
-                            <!--begin::Group actions-->
-                            <div class="d-flex justify-content-end align-items-center d-none"
-                                data-kt-docs-table-toolbar="selected">
-                                <div class="fw-bold me-5">
-                                    <span class="me-2" data-kt-docs-table-select="selected_count"></span> Seleccionado
-                                </div>
-
-                                <button type="button" class="btn btn-danger"
-                                    data-kt-docs-table-select="delete_selected">
-                                    Acción de selección
-                                </button>
-                            </div>
                         </div>
                         <!--end::Card header-->
                         <!--begin::Card body-->
@@ -248,40 +262,69 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('provider.edit', $provider->id_proveedor) }}"
-                                                            class="symbol symbol-50px">
-                                                            @if ($provider->tipo_proveedor == 1)
-                                                                @if ($provider->pena_imagen != null)
-                                                                    <span class="symbol-label"
-                                                                        style="background-image:url('{{ asset('storage/' . $provider->pena_imagen) }}');"></span>
+                                                        @if ($provider->tipo_proveedor == 1)
+                                                            <a href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
+                                                                class="symbol symbol-50px">
+                                                                @if ($provider->tipo_proveedor == 1)
+                                                                    @if ($provider->pena_imagen != null)
+                                                                        <span class="symbol-label"
+                                                                            style="background-image:url('{{ asset('storage/' . $provider->pena_imagen) }}');"></span>
+                                                                    @else
+                                                                        <div
+                                                                            class="symbol-label fs-2 fw-semibold text-primary rounded-3">
+                                                                            {{ substr($provider->nombre, 0, 1) }}</div>
+                                                                    @endif
                                                                 @else
-                                                                    <div
-                                                                        class="symbol-label fs-2 fw-semibold text-primary rounded-3">
-                                                                        {{ substr($provider->nombre, 0, 1) }}</div>
+                                                                    @if ($provider->peju_imagen != null)
+                                                                        <span class="symbol-label"
+                                                                            style="background-image:url('{{ asset('storage/' . $provider->peju_imagen) }}');"></span>
+                                                                    @else
+                                                                        <div
+                                                                            class="symbol-label fs-2 fw-semibold text-primary rounded-3">
+                                                                            {{ substr($provider->nombre_comercial, 0, 1) }}
+                                                                        </div>
+                                                                    @endif
                                                                 @endif
-                                                            @else
-                                                                @if ($provider->peju_imagen != null)
-                                                                    <span class="symbol-label"
-                                                                        style="background-image:url('{{ asset('storage/' . $provider->peju_imagen) }}');"></span>
+                                                            </a>
+                                                        @else
+                                                            <a href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
+                                                                class="symbol symbol-50px">
+                                                                @if ($provider->tipo_proveedor == 1)
+                                                                    @if ($provider->pena_imagen != null)
+                                                                        <span class="symbol-label"
+                                                                            style="background-image:url('{{ asset('storage/' . $provider->pena_imagen) }}');"></span>
+                                                                    @else
+                                                                        <div
+                                                                            class="symbol-label fs-2 fw-semibold text-primary rounded-3">
+                                                                            {{ substr($provider->nombre, 0, 1) }}</div>
+                                                                    @endif
                                                                 @else
-                                                                    <div
-                                                                        class="symbol-label fs-2 fw-semibold text-primary rounded-3">
-                                                                        {{ substr($provider->nombre_comercial, 0, 1) }}</div>
+                                                                    @if ($provider->peju_imagen != null)
+                                                                        <span class="symbol-label"
+                                                                            style="background-image:url('{{ asset('storage/' . $provider->peju_imagen) }}');"></span>
+                                                                    @else
+                                                                        <div
+                                                                            class="symbol-label fs-2 fw-semibold text-primary rounded-3">
+                                                                            {{ substr($provider->nombre_comercial, 0, 1) }}
+                                                                        </div>
+                                                                    @endif
                                                                 @endif
-                                                            @endif
-                                                        </a><!--end::Thumbnail-->
+                                                            </a>
+                                                        @endif
+                                                        <!--end::Thumbnail-->
                                                         <div class="ms-5">
                                                             <!--begin::Title-->
                                                             @if ($provider->tipo_proveedor == 1)
-                                                                <a href="{{ route('provider.edit', $provider->id_proveedor) }}"
+                                                                <a href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
                                                                     class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                     data-kt-ecommerce-category-filter="category_name"
                                                                     id="category_name">{{ $provider->nombre }}</a>
                                                             @else
-                                                                <a href="{{ route('provider.edit', $provider->id_proveedor) }}"
+                                                                <a href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
                                                                     class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                     data-kt-ecommerce-category-filter="category_name"
-                                                                    id="category_name">{{ $provider->nombre_comercial }} </a>
+                                                                    id="category_name">{{ $provider->nombre_comercial }}
+                                                                </a>
                                                             @endif
                                                             <!--end::Title-->
                                                         </div>
@@ -292,7 +335,7 @@
                                                         <div class="text-muted fs-7 fw-bold">No disponible</div>
                                                     @else
                                                         <div class="text-muted fs-7 fw-bold" id="category_description">
-                                                            {{ $provider->detalle_via }}</div>
+                                                            {{ $provider->detalle_via }} {{ $provider->numero }}</div>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
@@ -308,14 +351,16 @@
                                                         @if ($provider->pena_correo_electronico == null)
                                                             <div class="text-muted fs-7 fw-bold">No disponible</div>
                                                         @else
-                                                            <div class="text-muted fs-7 fw-bold" id="category_description">
+                                                            <div class="text-muted fs-7 fw-bold"
+                                                                id="category_description">
                                                                 {{ $provider->pena_correo_electronico }}</div>
                                                         @endif
                                                     @else
                                                         @if ($provider->peju_correo_electronico == null)
                                                             <div class="text-muted fs-7 fw-bold">No disponible</div>
                                                         @else
-                                                            <div class="text-muted fs-7 fw-bold" id="category_description">
+                                                            <div class="text-muted fs-7 fw-bold"
+                                                                id="category_description">
                                                                 {{ $provider->peju_correo_electronico }}</div>
                                                         @endif
                                                     @endif
@@ -368,10 +413,17 @@
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
-                                                        <div class="menu-item px-3">
-                                                            <a href="{{ route('provider.edit', $provider->id_proveedor) }}"
-                                                                class="menu-link px-3">Editar</a>
-                                                        </div>
+                                                        @if ($provider->tipo_proveedor == 1)
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
+                                                                    class="menu-link px-3">Editar</a>
+                                                            </div>
+                                                        @else
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
+                                                                    class="menu-link px-3">Editar</a>
+                                                            </div>
+                                                        @endif
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         @if ($provider->estado == '1')
