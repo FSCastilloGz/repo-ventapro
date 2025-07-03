@@ -207,6 +207,11 @@ class ProviderController extends Controller
             $province_provider = $request->input('province');
             $district_provider = $request->input('district');
 
+                        if ($imagen_provider) {
+                // Guardar la imagen en el storage
+                $imagen_provider = $imagen_provider->store('media/providers', 'public');
+            }
+
             // Llamar al SP para insertar el proveedor
             DB::insert('CALL sp_insert_proveedor_legal(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $imagen_provider,
@@ -231,10 +236,7 @@ class ProviderController extends Controller
             ]);
 
             // Validar la imagen
-            if ($imagen_provider) {
-                // Guardar la imagen en el storage
-                $imagen_provider = $imagen_provider->store('media/providers', 'public');
-            }
+
 
             return redirect()->route('provider.index')->with('Success', 'Proveedor legal creado correctamente.');
     }
@@ -548,29 +550,23 @@ class ProviderController extends Controller
 
             $imagen_proveedor = $provider->pena_imagen;
 
-                       
-            if ($imagen_provider) {
-                // Validar la imagen
-                $request->validate([
-                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
-                ]);
-
-                if ($imagen_proveedor) {
-                    if (Storage::disk('public')->exists($imagen_proveedor)) {
-                        Storage::disk('public')->delete($imagen_proveedor);
-                    }
+            $removeImage = $request->input('avatar_remove');
+            // Si el usuario marcó para eliminar la imagen existente
+            if ($removeImage && $imagen_proveedor) {
+                if (Storage::disk('public')->exists($imagen_proveedor)) {
+                    Storage::disk('public')->delete($imagen_proveedor);
                 }
-                // Guardar la nueva imagen
-                $imagen_provider = $imagen_provider->store('media/providers', 'public');
-
-            }else{
-                if ($imagen_proveedor) {
-                    if (Storage::disk('public')->exists($imagen_proveedor)) {
-                        Storage::disk('public')->delete($imagen_proveedor);
-                    }
-                }
+                $imagen_provider = null; // ya no guardamos nada
             }
-
+            elseif ($imagen_provider) {
+                if ($imagen_proveedor && Storage::disk('public')->exists($imagen_proveedor)) {
+                    Storage::disk('public')->delete($imagen_proveedor);
+                }
+                $imagen_provider = $imagen_provider->store('media/customers', 'public');
+            }
+            else {
+                $imagen_provider = $imagen_proveedor; // conservar si no hay cambios
+            }
 
 
             // Llamar al SP para insertar el proveedor

@@ -11,6 +11,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\PresentationController;
 use App\Http\Controllers\ProviderController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProfileController;
 
 Route::middleware(['signin'])->group(function () {
@@ -81,6 +83,42 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/show-provider/{id}', [ProviderController::class, 'show'])->name('provider.show');
     Route::get('/status-provider/{id}', [ProviderController::class, 'status'])->name('provider.status');
 
+
+    // Rutas para la gestion de clientes
+    Route::get('/customers', [CustomerController::class, 'index'])->name('customer.index');
+    Route::get('/create-natural-customer', [CustomerController::class, 'create_natural'])->name('customer.natural.create');
+    Route::get('/create-legal-customer', [CustomerController::class, 'create_legal'])->name('customer.legal.create');
+    Route::post('/store-natural-customer', [CustomerController::class, 'store_natural'])->name('customer.natural.store');
+    Route::post('/store-legal-customer', [CustomerController::class, 'store_legal'])->name('customer.legal.store');
+    Route::get('/edit-natural-customer/{id}', [CustomerController::class, 'edit_natural'])->name('customer.natural.edit');
+    Route::get('/edit-legal-customer/{id}', [CustomerController::class, 'edit_legal'])->name('customer.legal.edit');
+    Route::post('/update-natural-customer/{id}', [CustomerController::class, 'update_natural'])->name('customer.natural.update');
+    Route::post('/update-legal-customer/{id}', [CustomerController::class, 'update_legal'])->name('customer.legal.update');
+    Route::get('/delete-customer/{id}', [CustomerController::class, 'destroy'])->name('customer.delete');
+    Route::get('/show-customer/{id}', [CustomerController::class, 'show'])->name('customer.show');
+    Route::get('/status-customer/{id}', [CustomerController::class, 'status'])->name('customer.status');
+
+
+    
+    // Rutas para la gestion de empleados
+    Route::get('/employees', [EmployeeController::class, 'index'])->name('employee.index');
+    Route::get('/create-natural-employee', [EmployeeController::class, 'create'])->name('employee.create');
+    Route::post('/store-natural-employee', [EmployeeController::class, 'store'])->name('employee.store');
+    Route::get('/edit-natural-employee/{id}', [EmployeeController::class, 'edit'])->name('employee.edit');
+    Route::post('/update-natural-employee/{id}', [EmployeeController::class, 'update'])->name('employee.update');
+    Route::get('/delete-employee/{id}', [EmployeeController::class, 'destroy'])->name('employee.delete');
+    Route::get('/show-employee/{id}', [EmployeeController::class, 'show'])->name('employee.show');
+    Route::get('/status-employee/{id}', [EmployeeController::class, 'status'])->name('employee.status');
+
+        // Rutas para la gestion de orden de compra
+    Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.index');
+    Route::get('/create-purchase-order', [PurchaseOrderController::class, 'create'])->name('purchase.create');
+    Route::post('/store-purchase-order', [PurchaseOrderController::class, 'store'])->name('purchase.store');
+    Route::get('/edit-purchase-order/{id}', [PurchaseOrderController::class, 'edit'])->name('purchase.edit');
+    Route::post('/update-purchase-order/{id}', [PurchaseOrderController::class, 'update'])->name('purchase.update');
+    Route::get('/delete-purchase-order/{id}', [PurchaseOrderController::class, 'destroy'])->name('purchase.delete');
+    Route::get('/show-purchase-order/{id}', [PurchaseOrderController::class, 'show'])->name('purchase.show');
+    Route::get('/status-purchase-order/{id}', [PurchaseOrderController::class, 'status'])->name('purchase.status');
 
 
 

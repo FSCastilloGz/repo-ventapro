@@ -265,29 +265,24 @@ class ProductController extends Controller
             $product = $products[0];
             $imagen_producto = $product->imagen;
 
-
-
-            if ($imagen_product) {
-                // Validar la imagen
-                $request->validate([
-                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
-                ]);
-
-                if ($imagen_producto) {
-                    if (Storage::disk('public')->exists($imagen_producto)) {
-                        Storage::disk('public')->delete($imagen_producto);
-                    }
+            $removeImage = $request->input('avatar_remove');
+            // Si el usuario marcó para eliminar la imagen existente
+            if ($removeImage && $imagen_producto) {
+                if (Storage::disk('public')->exists($imagen_producto)) {
+                    Storage::disk('public')->delete($imagen_producto);
                 }
-                // Guardar la nueva imagen
-                $imagen_product = $imagen_product->store('media/products', 'public');
-
-            }else{
-                if ($imagen_producto) {
-                    if (Storage::disk('public')->exists($imagen_producto)) {
-                        Storage::disk('public')->delete($imagen_producto);
-                    }
-                }
+                $imagen_product = null; // ya no guardamos nada
             }
+            elseif ($imagen_product) {
+                if ($imagen_producto && Storage::disk('public')->exists($imagen_producto)) {
+                    Storage::disk('public')->delete($imagen_producto);
+                }
+                $imagen_product = $imagen_product->store('media/products', 'public');
+            }
+            else {
+                $imagen_product = $imagen_producto; // conservar si no hay cambios
+            }
+
 
 
             // Llamar al SP para actualizar el producto

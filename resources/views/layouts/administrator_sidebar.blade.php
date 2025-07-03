@@ -202,9 +202,11 @@
                                         <div class="menu-item">
 											<!--begin:Menu link-->
 											<a class="{{ request()->routeIs('provider.index') ||
-                                            request()->routeIs('provider.create') ||
-                                            request()->routeIs('provider.edit') ||
-                                            request()->routeIs('provider.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('provider.index') }}">
+                                            request()->routeIs('provider.natural.create') ||
+                                            request()->routeIs('provider.legal.create') ||
+                                            request()->routeIs('provider.natural.edit') ||
+                                            request()->routeIs('provider.legal.edit') ||
+                                            request()->routeIs('provider.natural.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('provider.index') }}">
 												<span class="menu-icon">
 													<i class="ki-duotone ki-truck fs-2">
 														<span class="path1"></span>
@@ -263,12 +265,20 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('customer.index') ||
+                                            request()->routeIs('customer.natural.create') ||
+                                            request()->routeIs('customer.legal.create') ||
+                                            request()->routeIs('customer.natural.edit') ||
+                                            request()->routeIs('customer.legal.edit') ||
+                                            request()->routeIs('customer.natural.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('customer.index') }}">
 												<span class="menu-icon">
-                                                    <i class="ki-duotone ki-user fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
+													<i class="ki-duotone ki-people fs-2">
+													<span class="path1"></span>
+													<span class="path2"></span>
+													<span class="path3"></span>
+													<span class="path4"></span>
+													<span class="path5"></span>
+													</i>
                                                 </span>
                                                 <span class="menu-title">Clientes</span>
                                             </a>
@@ -331,6 +341,85 @@
                                             <!--end:Menu link-->
                                         </div>
                                         <!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item pt-5">
+											<!--begin:Menu content-->
+											<div class="menu-content">
+												<span class="menu-heading fw-bold text-uppercase fs-7">OTROS</span>
+											</div>
+											<!--end:Menu content-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+                                        <div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link" href="#">
+                                                <span class="menu-icon">
+													<i class="ki-duotone ki-shop fs-2">
+													<span class="path1"></span>
+													<span class="path2"></span>
+													<span class="path3"></span>
+													<span class="path4"></span>
+													<span class="path5"></span>
+													</i>
+                                                </span>
+												<span class="menu-title">Empresa</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+                                        <div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="{{ request()->routeIs('employee.index') ||
+                                            request()->routeIs('employee.create') ||
+                                            request()->routeIs('employee.edit') ||
+                                            request()->routeIs('employee.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('employee.index') }}">
+                                                <span class="menu-icon">
+													<i class="ki-duotone ki-profile-user fs-2">
+													<span class="path1"></span>
+													<span class="path2"></span>
+													<span class="path3"></span>
+													<span class="path4"></span>
+													</i>
+                                                </span>
+												<span class="menu-title">Empleados</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+                                        <div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link" href="#">
+                                                <span class="menu-icon">
+													<i class="ki-duotone ki-user-tick fs-2">
+													<span class="path1"></span>
+													<span class="path2"></span>
+													<span class="path3"></span>
+													</i>
+                                                </span>
+												<span class="menu-title">Roles</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+                                        <div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link" href="#">
+                                                <span class="menu-icon">
+													<i class="ki-duotone ki-user fs-2">
+													<span class="path1"></span>
+													<span class="path2"></span>
+													</i>
+                                                </span>
+												<span class="menu-title">Usuarios</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+
 									</div>
 									<!--end::Menu-->
 								</div>

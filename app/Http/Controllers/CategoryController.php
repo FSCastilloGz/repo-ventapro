@@ -165,26 +165,23 @@ class CategoryController extends Controller
 
 
 
-            if ($imagen_category) {
-                // Validar la imagen
-                $request->validate([
-                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
-                ]);
+            $removeImage = $request->input('avatar_remove');
 
-                if ($imagen_categoria) {
-                    if (Storage::disk('public')->exists($imagen_categoria)) {
-                        Storage::disk('public')->delete($imagen_categoria);
-                    }
+            // Si el usuario marcó para eliminar la imagen existente
+            if ($removeImage && $imagen_categoria) {
+                if (Storage::disk('public')->exists($imagen_categoria)) {
+                    Storage::disk('public')->delete($imagen_categoria);
                 }
-                // Guardar la nueva imagen
+                $imagen_category = null; // ya no guardamos nada
+            }
+            elseif ($imagen_category) {
+                if ($imagen_categoria && Storage::disk('public')->exists($imagen_categoria)) {
+                    Storage::disk('public')->delete($imagen_categoria);
+                }
                 $imagen_category = $imagen_category->store('media/categories', 'public');
-
-            }else{
-                if ($imagen_categoria) {
-                    if (Storage::disk('public')->exists($imagen_categoria)) {
-                        Storage::disk('public')->delete($imagen_categoria);
-                    }
-                }
+            }
+            else {
+                $imagen_category = $imagen_categoria; // conservar si no hay cambios
             }
 
 
