@@ -207,7 +207,8 @@
                                             <option value="{{ $category->id_categoria }}">{{ $category->nombre_categoria }}
                                             </option>
                                         @endforeach
-                                    </select> <!--end::Select2-->
+                                    </select> 
+                                    <!--end::Select2-->
                                     <!--begin::Description-->
                                     <div class="text-muted fs-7 py-2 mb-10">Establezca una categoria al producto.</div>
                                     <!--end::Description-->

@@ -14,8 +14,8 @@ class PurchaseOrderController extends Controller
      */
     public function index()
     {
-        $employees = DB::select('CALL sp_view_empleado()');
-        return view('employee.employee', compact('employees'));
+        $purchaseorders = DB::select('CALL sp_view_orden_compra()');
+        return view('purchase_order.purchase_order', compact('purchaseorders'));
     }
 
     /**
@@ -23,12 +23,10 @@ class PurchaseOrderController extends Controller
      */
     public function create()
     {
-        $sexs = DB::select('CALL sp_view_sexo()');
-        $types_documents = DB::select('CALL sp_view_tipo_documento()');
-        $types_vias = DB::select('CALL sp_view_tipo_via()');
-        $types_zonas = DB::select('CALL sp_view_tipo_zona()');
-
-        return view('employee.create_employee', compact('sexs', 'types_documents', 'types_vias', 'types_zonas'));
+        $providers = DB::select('CALL sp_proveedor_compra()');
+        $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
+        $products = DB::select('CALL sp_producto_compra()');
+        return view('purchase_order.create_purchase_order', compact('providers', 'paymentmethods', 'products'));
     }
 
     /**
@@ -40,104 +38,63 @@ class PurchaseOrderController extends Controller
      */
     public function store(Request $request)
     {
-    try {
+        // try {
+        //     // // Validar la solicitud
+        //     // $request->validate([
+        //     //     'provider' => 'required|exists:proveedores,id_proveedor',
+        //     //     'payment_method' => 'required|exists:tipo_comprobantes,id_tipo_comprobante',
+        //     //     'purchase_order_number' => 'required|string|max:20|unique:ordenes_compra,numero_orden_compra',
+        //     //     'date_purchase_order' => 'required|date',
+        //     //     'notes' => 'nullable|string|max:255',
+        //     //     'products' => 'required|array|min:1',
+        //     //     'products.*.id' => 'required|exists:productos,id_producto',
+        //     //     'products.*.quantity' => 'required|numeric|min:1',
+        //     //     'products.*.price' => 'required|numeric|min:0',
+        //     // ]);
 
-            // Validar la solicitud
-            $request->validate([
-                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-                'employee_status' => 'required|boolean',
-                'name' => 'required|string|min:3|max:24',
-                'lastname_patern' => 'nullable|string|max:30',
-                'lastname_matern' => 'nullable|string|max:30',
-                'type_document' => 'nullable',
-                'number_document' => 'nullable|string|max:30|unique:actores,numero_documento',
-                'email' => 'nullable|string|max:50',
-                'sex' => 'nullable',
-                'date_birthday'=> 'nullable',
-                'phone' => 'nullable',
-                'operator' => 'nullable',
-                'detail_via' => 'nullable',
-                'number' => 'nullable',
-                'ubigeo' => 'nullable',
-                'department' => 'nullable',
-                'province' => 'nullable',
-                'district' => 'nullable'
-            ],
-            [
-                'number_document.unique' => 'El numero de documento ya está en uso.',
-
-            ],
-
-        );
-
-            $imagen_employee = $request->file('avatar');
-            $status_employee = (int) $request->input('employee_status');
-            $name_employee = $request->input('name');
-            $last_name_patern_employee = $request->input('lastname_patern');
-            $last_name_matern_employee = $request->input('lastname_matern');
-            $type_document_employee = $request->input('type_document');
-            $number_document_employee = $request->input('number_document');
-            $email_employee = $request->input('email');
-            $sex_employee = $request->input('sex');
-            $date_birthday_raw = $request->input('date_birthday');
-            $date_birthday_employee = null;
-            if (!empty($date_birthday_raw)) {
-                $date_birthday_employee = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
-            }
-            $phone_employee = $request->input('phone');
-            $operator_employee = $request->input('operator');
-            $detail_via_employee = $request->input('detail_via');
-            $number_employee = $request->input('number');
-            $denomiation_via_employee = $request->input('denomination_via');
-            $denomination_area_employee = $request->input('denomination_area');
-            $ubigeo_employee = $request->input('ubigeo');
-            $department_employee = $request->input('department');
-            $province_employee = $request->input('province');
-            $district_employee = $request->input('district');
-
-                        // Validar la imagen
-            if ($imagen_employee) {
-                // Guardar la imagen en el storage
-                $imagen_employee = $imagen_employee->store('media/employees', 'public');
-            }
+        //     // // Procesar los datos de la orden de compra
+        //     // $providerId = $request->input('provider');
+        //     // $paymentMethodId = $request->input('payment_method');
+        //     // $purchaseOrderNumber = $request->input('purchase_order_number');
+        //     // $datePurchaseOrder = Carbon::parse($request->input('date_purchase_order'))->format('Y-m-d');
+        //     // $notes = $request->input('notes', '');
+        //     // $products = $request->input('products');
 
 
-            // Llamar al SP para insertar el empleado
-            DB::insert('CALL sp_insert_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                $imagen_employee,
-                $name_employee,
-                $last_name_patern_employee,
-                $last_name_matern_employee,
-                $sex_employee,
-                $date_birthday_employee,
-                $email_employee,
-                $status_employee,
-                $type_document_employee,
-                $number_document_employee,
-                $phone_employee,
-                $operator_employee,
-                $detail_via_employee,
-                $number_employee,
-                $denomiation_via_employee,
-                $denomination_area_employee,
-                $ubigeo_employee,
-                $department_employee,
-                $province_employee,
-                $district_employee,
-            ]);
+        //     // // Llamar al SP para insertar la orden de compra
+        //     // DB::insert('CALL sp_insert_orden_compra(?, ?, ?, ?, ?)', [
+        //     //     $providerId,
+        //     //     $paymentMethodId,
+        //     //     $purchaseOrderNumber,
+        //     //     $datePurchaseOrder,
+        //     //     $notes,
+        //     // ]);
 
+        //     // // Obtener el ID de la última orden de compra insertada
+        //     // $lastPurchaseOrderId = DB::getPdo()->lastInsertId();
 
-            return redirect()->route('employee.index')->with('Success', 'empleado creado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('employee.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('employee.index')
-            ->with('Error', 'Ocurrió un error al crear el empleado : ' . $e->getMessage());
-    }
+        //     // // Insertar los productos asociados a la orden de compra
+        //     // foreach ($products as $product) {
+        //     //     DB::insert('CALL sp_insert_producto_orden_compra(?, ?, ?, ?)', [
+        //     //         $lastPurchaseOrderId,
+        //     //         $product['id'],
+        //     //         $product['quantity'],
+        //     //         $product['price'],
+        //     //     ]);
+        //     // }
+
+        //     return redirect()->route('purchase.index')->with('Success', 'Orden de compra creada correctamente.');
+        // } catch (\Illuminate\Validation\ValidationException $e) {
+        //     return redirect()->back()->withErrors($e->validator)->withInput();
+        // } catch (\Exception $e) {
+        //     return redirect()->back()->with('Error', 'Ocurrió un error al crear la orden de compra: ' . $e->getMessage());
+        // }
+            $products = $request->input('products');
+
+                    echo "<pre>";
+            print_r("Datos de la orden de compra procesados:");
+            print_r($products);
+            echo "</pre>";
     }
 
 

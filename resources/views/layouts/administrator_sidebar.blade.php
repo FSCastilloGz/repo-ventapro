@@ -224,7 +224,10 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('purchase.index') ||
+                                            request()->routeIs('purchase.create') ||
+                                            request()->routeIs('purchase.edit') ||
+                                            request()->routeIs('purchase.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('purchase.index') }}">
 												<span class="menu-icon">
 													<i class="ki-duotone ki-courier fs-2">
                                                         <span class="path1"></span>

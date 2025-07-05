@@ -1,5 +1,5 @@
 @extends('dashboard.app')
-@section('title', 'Categorias')
+@section('title', 'Ordenes de compras')
 
 @section('content')
     <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
@@ -13,7 +13,7 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            Categorías</h1>
+                            Ordenes de compras</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
@@ -84,7 +84,7 @@
                         <!--begin::Hide default export buttons-->
                         <div id="kt_datatable_example_buttons" class="d-none"></div>
                         <!--end::Hide default export buttons->
-                                                <!--end::Primary button-->
+                                                        <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
                 </div>
@@ -95,7 +95,7 @@
             <div id="kt_app_content" class="app-content flex-column-fluid">
                 <!--begin::Content container-->
                 <div id="kt_app_content_container" class="app-container container-xxl">
-                    <!--begin::Category-->
+                    <!--begin::purchase-->
                     <div class="card card-flush">
                         <!--begin::Card header-->
                         <div class="card-header align-items-center py-5 gap-2 gap-md-5">
@@ -109,7 +109,7 @@
                                     </i>
                                     <input type="text" data-kt-filter="search"
                                         class="form-control form-control-solid w-250px ps-12"
-                                        placeholder="Buscar categoría" />
+                                        placeholder="Buscar orden de compra" />
                                 </div>
                                 <!--end::Search-->
                             </div>
@@ -201,9 +201,9 @@
                                 <!--end::Filter-->
 
                                 <!--begin::Add customer-->
-                                <a href="{{ route('category.create') }}" type="button" class="btn btn-light-success">
+                                <a href="{{ route('purchase.create') }}" type="button" class="btn btn-light-success">
                                     <i class="ki-duotone ki-plus fs-2"></i>
-                                    Agregar categoría
+                                    Agregar orden de compra
                                 </a>
                                 <!--end::Add customer-->
                             </div>
@@ -230,77 +230,67 @@
                                 <table class="table align-middle table-row-dashed fs-6 gy-5" id="kt_datatable_example">
                                     <thead>
                                         <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
-                                            <th class="min-w-250px text-center">Categoría</th>
-                                            <th class="min-w-150px text-center">Descripción</th>
-                                            <th class="min-w-150px text-center">Estado</th>
-                                            <th class="text-end min-w-70px">Comportamiento</th>
+                                            <th class="min-w-175px">Proveedor</th>
+                                            <th class="text-end min-w-100px">Comprobante</th>
+                                            <th class="text-end min-w-100px">Total</th>
+                                            <th class="text-end min-w-100px">Fecha</th>
+                                            <th class="text-end min-w-70px">Estado</th>
+                                            <th class="text-end min-w-100px">Comportamiento</th>
                                         </tr>
                                     </thead>
                                     <tbody class="fw-semibold text-gray-600">
-                                        @foreach ($categories as $category)
+                                        @foreach ($purchaseorders as $purchaseorder)
                                             <tr>
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('category.edit', $category->id_categoria) }}" class="symbol symbol-50px"> @if ($category->imagen != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $category->imagen) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($category->nombre_categoria, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('category.edit', $category->id_categoria) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-category-filter="category_name" id="category_name">{{ $category->nombre_categoria }} </a>
+                                                        <a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="symbol symbol-50px"> @if ($purchaseorder->imagen != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_comercial, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_comercial }} </a>
                                                             <!--end::Title-->
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td class="text-center">
-                                                    @if ($category->descripcion == null)
-                                                        <div class="text-muted fs-7 fw-bold">No disponible</div>
-                                                    @else
-                                                        <div class="text-muted fs-7 fw-bold" id="category_description">
-                                                            {{ $category->descripcion }}</div>
-                                                    @endif
+                                                <td class="text-end pe-0">
+                                                    <span class="fw-bold">{{$purchaseorder->nombre_comprobante}}</span>
                                                 </td>
-                                                <td data-filter="{{ $category->estado == '1' ? 'Activo' : 'Inactivo' }}"
-                                                    class="text-center">
+
+                                                <td class="text-end pe-0">
+                                                    <span class="fw-bold">{{$purchaseorder->monto_total}}</span>
+                                                </td>
+                                                <td class="text-end" data-order="2024-06-15">
+                                                    <span class="fw-bold">{{$purchaseorder->fecha}}</span>
+                                                </td>
+                                                <td class="text-end pe-0" data-order="Completed">
                                                     <!--begin::Badges-->
-                                                    <div class="badge badge-light-{{ $category->estado == '1' ? 'success' : 'danger' }} fw-bold"
-                                                        id="category_status_badge">
-                                                        {{ $category->estado == '1' ? 'Activo' : 'Inactivo' }}</div>
+                                                    <div class="badge badge-light-success">{{$purchaseorder->estado_com}}</div>
                                                     <!--end::Badges-->
                                                 </td>
+
                                                 <td class="text-end">
                                                     <a href="#"
-                                                        class="btn btn-sm btn-light btn-active-light-primary btn-flex btn-center"
+                                                        class="btn btn-sm btn-light btn-flex btn-center btn-active-light-primary"
                                                         data-kt-menu-trigger="click"
-                                                        data-kt-menu-placement="bottom-end">Acciones
+                                                        data-kt-menu-placement="bottom-end">Actions
                                                         <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="{{ route('category.show', $category->id_categoria) }}"
-                                                                class="menu-link px-3">Mostrar</a>
+                                                            <a href="apps/ecommerce/sales/details.html"
+                                                                class="menu-link px-3">View</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="{{ route('category.edit', $category->id_categoria) }}"
-                                                                class="menu-link px-3">Editar</a>
+                                                            <a href="apps/ecommerce/sales/edit-order.html"
+                                                                class="menu-link px-3">Edit</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
-                                                        @if ($category->estado == '1')
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('category.status', $category->id_categoria) }}"
-                                                                    class="menu-link px-3">Desactivar</a>
-                                                            </div>
-                                                        @else
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('category.status', $category->id_categoria) }}"
-                                                                    class="menu-link px-3">Activar</a>
-                                                            </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $category->id_categoria }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
-                                                        @endif
+                                                        <div class="menu-item px-3">
+                                                            <a href="#" class="menu-link px-3"
+                                                                data-kt-ecommerce-order-filter="delete_row">Delete</a>
+                                                        </div>
                                                         <!--end::Menu item-->
                                                     </div>
                                                     <!--end::Menu-->
@@ -316,7 +306,7 @@
                         </div>
                         <!--end::Card body-->
                     </div>
-                    <!--end::Category-->
+                    <!--end::purchase-->
                 </div>
                 <!--end::Content container-->
                 @if ($errors->any())
@@ -396,7 +386,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     // Replace 'author.destroy' with the actual route name for deletion
-                    const deleteUrl = `{{ route('category.delete', ['id' => ':id']) }}`.replace(
+                    const deleteUrl = `{{ route('purchase.delete', ['id' => ':id']) }}`.replace(
                         ':id', Id);
 
                     // Redirect to the delete URL
