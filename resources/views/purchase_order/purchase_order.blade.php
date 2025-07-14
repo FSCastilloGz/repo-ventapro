@@ -234,7 +234,6 @@
                                             <th class="text-end min-w-100px">Comprobante</th>
                                             <th class="text-end min-w-100px">Total</th>
                                             <th class="text-end min-w-100px">Fecha</th>
-                                            <th class="text-end min-w-70px">Estado</th>
                                             <th class="text-end min-w-100px">Comportamiento</th>
                                         </tr>
                                     </thead>
@@ -244,7 +243,7 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="symbol symbol-50px"> @if ($purchaseorder->imagen != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_comercial, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_comercial }} </a>
+                                                        <a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="symbol symbol-50px"> @if ($purchaseorder->imagen_visible != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen_visible) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_visible, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_visible }} </a>
                                                             <!--end::Title-->
                                                         </div>
                                                     </div>
@@ -259,37 +258,33 @@
                                                 <td class="text-end" data-order="2024-06-15">
                                                     <span class="fw-bold">{{$purchaseorder->fecha}}</span>
                                                 </td>
-                                                <td class="text-end pe-0" data-order="Completed">
-                                                    <!--begin::Badges-->
-                                                    <div class="badge badge-light-success">{{$purchaseorder->estado_com}}</div>
-                                                    <!--end::Badges-->
-                                                </td>
+
 
                                                 <td class="text-end">
                                                     <a href="#"
                                                         class="btn btn-sm btn-light btn-flex btn-center btn-active-light-primary"
                                                         data-kt-menu-trigger="click"
-                                                        data-kt-menu-placement="bottom-end">Actions
+                                                        data-kt-menu-placement="bottom-end">Acciones
                                                         <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="apps/ecommerce/sales/details.html"
-                                                                class="menu-link px-3">View</a>
+                                                            <a href="{{ route('purchase.show', $purchaseorder->id_compra) }}"
+                                                                class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="apps/ecommerce/sales/edit-order.html"
-                                                                class="menu-link px-3">Edit</a>
+                                                            <a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}"
+                                                                class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="#" class="menu-link px-3"
-                                                                data-kt-ecommerce-order-filter="delete_row">Delete</a>
+                                                                data-kt-ecommerce-order-filter="delete_row">Eliminar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                     </div>

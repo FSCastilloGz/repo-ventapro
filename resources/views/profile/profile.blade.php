@@ -1544,7 +1544,7 @@
                         </div>
                         <!--end::Col-->
                         <!--begin::Col-->
-                        <div class="col-xl-8">
+                        {{-- <div class="col-xl-8">
                             <!--begin::Table Widget 5-->
                             <div class="card card-flush h-xl-100">
                                 <!--begin::Card header-->
@@ -1828,7 +1828,7 @@
                                 <!--end::Card body-->
                             </div>
                             <!--end::Table Widget 5-->
-                        </div>
+                        </div> --}}
                         <!--end::Col-->
                     </div>
                     <!--end::Row-->
@@ -1839,7 +1839,7 @@
         </div>
         <!--end::Content wrapper-->
         <!--begin::Footer-->
-        <div id="kt_app_footer" class="app-footer">
+        {{-- <div id="kt_app_footer" class="app-footer">
             <!--begin::Footer container-->
             <div class="app-container container-fluid d-flex flex-column flex-md-row flex-center flex-md-stack py-3">
                 <!--begin::Copyright-->
@@ -1864,7 +1864,7 @@
                 <!--end::Menu-->
             </div>
             <!--end::Footer container-->
-        </div>
+        </div> --}}
         <!--end::Footer-->
     </div>
 @endsection

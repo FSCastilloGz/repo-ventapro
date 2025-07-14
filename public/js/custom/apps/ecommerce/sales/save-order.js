@@ -6,21 +6,8 @@ var KTAppEcommerceSalesSaveOrder = (function () {
             (() => {
                 $("#kt_ecommerce_edit_order_date").flatpickr({
                     dateFormat: "d/m/Y",
+                    defaultDate: new Date(),
                 });
-                const r = (e) => {
-                    if (!e.id) return e.text;
-                    var t = document.createElement("span"),
-                        r = "";
-                    return (
-                        (r +=
-                            '<img src="' +
-                            e.element.getAttribute("data-kt-select2-country") +
-                            '" class="rounded-circle h-20px me-2" alt="image"/>'),
-                        (r += e.text),
-                        (t.innerHTML = r),
-                        $(t)
-                    );
-                };
 
                 (e = document.querySelector(
                     "#kt_ecommerce_edit_order_product_table"
@@ -49,6 +36,8 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                     let productRowIndex = 0; // Variable para llevar el índice de la fila
 
                     t.forEach((checkbox) => {
+                        
+                        
                         checkbox.addEventListener("change", (event) => {
                             const row = checkbox.closest("tr");
                             const imagen = row
@@ -72,45 +61,183 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                             if (event.target.checked) {
                                 // Agrega la fila a la tabla
                                 const tr = document.createElement("tr");
+                                tr.classList.add(
+                                    "border-top",
+                                    "border-top-dashed",
+                                    "product-row"
+                                );
+                                // Agrega un atributo para identificar la fila
+                                const subTr = document.createElement("tr");
+                                subTr.classList.add("subtable-row");
                                 tr.setAttribute("data-product-id", productId);
+                                subTr.setAttribute(
+                                    "data-subtable-for",
+                                    productId
+                                );
+                                subTr.style.display = "none";
+
+                                // Agrega un atributo para identificar la fila
                                 tr.innerHTML = `
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <!--begin::Thumbnail-->
-                                            <a
-                                                class="symbol symbol-50px">
-                                                <span class="symbol-label"
-                                                    style="background-image:url(${imagen});"></span>
+                                    <td style="height: 100px;" class="text-start align-middle">
+                                        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
+                                            <!-- Imagen -->
+                                            <a class="symbol symbol-50px flex-shrink-0">
+                                                <span class="symbol-label" style="background-image:url(${imagen});"></span>
                                             </a>
-                                            <!--end::Thumbnail-->
-                                            <div class="ms-5">
-                                                <a
-                                                    class="fw-bold text-gray-600 text-hover-primary">${productName}</a>
-                                                    <div class="fs-7 text-muted">SKU: ${sku}</div>
+                                            <!-- Texto -->
+                                            <div class="flex-grow-1 text-wrap">
+                                                <div class="fw-bold text-gray-600 text-hover-primary fs-6">${productName}</div>
+                                                <div class="fs-7 text-muted text-break">SKU: ${sku}</div>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="text-end">
+                                    <td style="height: 100px;" class="text-end fv-row">
                                         <input type="hidden" name="products[${productRowIndex}][id]" value="${productId}"/>
-                                        <input type="text" class="form-control form-control-solid input-cantidad" name="products[${productRowIndex}][quantity]"/>
+                                        <input type="text" class="form-control form-control-solid input-cantidad" name="products[${productRowIndex}][quantity]" placeholder="0" />
                                     </td>
-                                    <td class="text-end">
-                                    <div class="input-group input-group-solid">
-                                        <span class="input-group-text">S/.</span>
-                                        <input type="text" class="form-control input-precio" name="products[${productRowIndex}][price]" />
-                                    </div>
+                                    <td style="height: 100px;" class="text-end fv-row">
+                                        <input type="text" class="form-control form-control-solid input-precio" name="products[${productRowIndex}][price]" placeholder="0.00" />                                    
                                     </td>
-                                    <td class="text-end">S/. <span class="total-celda">0.00</span></td>
-                                    <td class="text-end">
-                                        <a href="#" class="btn btn-icon btn-light-danger">
-                                            <i class="ki-duotone ki-trash fs-2hx"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>
-                                        </a>
+                                    <td style="height: 100px;" class="text-end">
+                                    <span class="total-celda" >0.00</span>
+                                    <input type="hidden" name="products[${productRowIndex}][subtotal]" value="0.00"/>
                                     </td>
+                                    <td style="height: 100px;" class="text-end">
+                                        <div class="d-flex flex-wrap justify-content-end gap-2">
+                                            <button type="button" class="btn btn-icon btn-active-light-primary toggle"
+                                                data-kt-docs-datatable-subtable="expand_row" title="Mostrar detalles">
+                                                <span class="svg-icon fs-3 m-0 toggle-off" style="display:inline-block;">
+                                                    <i class="ki-duotone ki-plus-square fs-2hx">
+                                                        <span class="path1"></span><span class="path2"></span><span class="path3"></span>
+                                                    </i>
+                                                </span>
+                                                <span class="svg-icon fs-3 m-0 toggle-on" style="display:none;">
+                                                    <i class="ki-duotone ki-minus-square fs-2hx">
+                                                        <span class="path1"></span><span class="path2"></span>
+                                                    </i>
+                                                </span>
+                                            </button>
+                                            <a href="#" class="btn btn-icon btn-active-light-danger btn-eliminar" title="Eliminar producto">
+                                                <i class="ki-duotone ki-trash fs-2hx">
+                                                    <span class="path1"></span><span class="path2"></span><span class="path3"></span>
+                                                    <span class="path4"></span><span class="path5"></span>
+                                                </i>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                `;
+                                const selectId = `kt_docs_select_rich_${productId}`;
+                                subTr.innerHTML = `
+                                    <td style="height: 100px;">
+                                        <select id="${selectId}"
+                                            class="form-select form-select-solid"
+                                            data-placeholder="Seleccione una opción"
+                                            name="products[${productRowIndex}][provider_id_bonus]"
+                                            data-allow-clear="true">
+                                            <option value=""></option>
+                                            ${selectHtml}
+                                        </select>
+                                    </td>
+                                    <td style="height: 100px;">
+                                        <input type="text" class="form-control form-control-solid input-cantidad-bonus" name="products[${productRowIndex}][quantity_bonus]" placeholder="0" />
+                                    </td>
+                                    <td style="height: 100px;">
+                                    </td>
+                                    <td>
+                                    </td style="height: 100px;">
+                                    <td>
+                                    </td style="height: 100px;">
                                 `;
                                 tableBody.appendChild(tr);
+                                tableBody.appendChild(subTr);
+                                
+
+                                function ajustarColspanParaMovil() {
+                                    const isMobile = window.innerWidth <= 500; // Puedes ajustar el breakpoint
+                                    // Selecciona todos los selects que tengan el patrón de id
+                                    document
+                                        .querySelectorAll(
+                                            'select[id^="kt_docs_select_rich_"]'
+                                        )
+                                        .forEach((select) => {
+                                            const td = select.closest("td");
+                                            if (td) {
+                                                if (isMobile) {
+                                                    td.setAttribute(
+                                                        "colspan",
+                                                        "3"
+                                                    );
+                                                } else {
+                                                    td.removeAttribute(
+                                                        "colspan"
+                                                    );
+                                                }
+                                            }
+                                        });
+                                }
+
+                                // Ejecutar al cargar la página
+                                window.addEventListener(
+                                    "load",
+                                    ajustarColspanParaMovil
+                                );
+                                // Ejecutar al redimensionar pantalla
+                                window.addEventListener(
+                                    "resize",
+                                    ajustarColspanParaMovil
+                                );
+
+                                const select = subTr.querySelector(
+                                    "#" + selectId
+                                );
+                                if (select) {
+                                    $(select).select2({
+                                        placeholder: "Seleccione una opción",
+                                        templateSelection: optionFormat,
+                                        templateResult: optionFormat,
+                                    });
+                                }
+
                                 // Después de tableBody.appendChild(tr);
+                                const toggleBtn = tr.querySelector(
+                                    '[data-kt-docs-datatable-subtable="expand_row"]'
+                                );
+                                toggleBtn.addEventListener("click", (e) => {
+                                    e.preventDefault();
+                                    const subtableRow = tableBody.querySelector(
+                                        `tr[data-subtable-for="${productId}"]`
+                                    );
+
+                                    if (subtableRow) {
+                                        const isHidden =
+                                            subtableRow.style.display ===
+                                            "none";
+                                        subtableRow.style.display = isHidden
+                                            ? "table-row"
+                                            : "none";
+
+                                        // Cambia visibilidad de íconos
+                                        toggleBtn.querySelector(
+                                            ".toggle-off"
+                                        ).style.display = isHidden
+                                            ? "none"
+                                            : "inline-block";
+                                        toggleBtn.querySelector(
+                                            ".toggle-on"
+                                        ).style.display = isHidden
+                                            ? "inline-block"
+                                            : "none";
+                                    }
+                                });
+
                                 const inputCantidad =
                                     tr.querySelector(".input-cantidad");
+                                const inputCantidadBonus = subTr.querySelector(
+                                    ".input-cantidad-bonus"
+                                );
+                                const inputperception =
+                                    document.querySelector(".input-perception");
                                 const inputPrecio =
                                     tr.querySelector(".input-precio");
                                 // Aplica el mask para decimales (por ejemplo, dos decimales)
@@ -121,16 +248,30 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     placeholder: "",
                                 }).mask(inputPrecio);
                                 Inputmask({
-                                    alias: "numeric",
-                                    mask: "9",
-                                    repeat: 10,
-                                    greedy: false,
+                                    alias: "decimal",
+                                    digits: 2,
                                     rightAlignNumerics: false,
+                                    placeholder: "",
+                                }).mask(inputperception);
+                                Inputmask({
+                                    alias: "integer",
+                                    rightAlignNumerics: false,
+                                    placeholder: "",
                                 }).mask(inputCantidad);
+                                Inputmask({
+                                    alias: "integer",
+                                    rightAlignNumerics: false,
+                                    placeholder: "",
+                                }).mask(inputCantidadBonus);
                                 const celdaTotal =
                                     tr.querySelector(".total-celda");
+                                const inputTotal = tr.querySelector(
+                                    'input[name="products[' +
+                                        productRowIndex +
+                                        '][subtotal]"]'
+                                );
                                 const btnEliminar =
-                                    tr.querySelector(".btn-light-danger");
+                                    tr.querySelector(".btn-eliminar");
 
                                 function actualizarTotal() {
                                     const cantidad =
@@ -150,6 +291,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     celdaTotal.textContent = (
                                         cantidad * precio
                                     ).toFixed(2);
+                                    inputTotal.value = celdaTotal.textContent;
                                     actualizarTotalesTabla();
                                 }
 
@@ -161,80 +303,144 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     "input",
                                     actualizarTotal
                                 );
+
+                                inputperception.addEventListener(
+                                    "input",
+                                    actualizarTotal
+                                );
                                 actualizarTotal();
 
                                 // Evento para eliminar la fila al hacer clic en el botón de eliminar
                                 btnEliminar.addEventListener(
                                     "click",
-                                    function (e) {
-                                        e.preventDefault();
+                                    function (event) {
+                                        event.preventDefault();
                                         // Desmarca el checkbox correspondiente
                                         const checkbox = document.querySelector(
                                             `#kt_ecommerce_edit_order_product_table tr[data-kt-ecommerce-edit-order-id="${productId}"] input[type="checkbox"]`
                                         );
                                         if (checkbox) checkbox.checked = false;
                                         tr.remove();
+                                        subTr.remove();
+
                                         actualizarMensajeVacioTablaSeleccionados();
                                         actualizarTotalesTabla();
                                     }
                                 );
 
                                 actualizarMensajeVacioTablaSeleccionados();
-                                productRowIndex++; // Incrementa para la siguiente fila
 
+                                ee.addField(
+                                    `products[${productRowIndex}][quantity]`,
+                                    {
+                                        validators: {
+                                            notEmpty: {
+                                                message:
+                                                    "Obligatorio",
+                                            },
+                                        },
+                                    }
+                                );
+
+                                ee.addField(
+                                    `products[${productRowIndex}][price]`,
+                                    {
+                                        validators: {
+                                            notEmpty: {
+                                                message:
+                                                    "Obligatorio",
+                                            },
+                                        },
+                                    }
+                                );
+
+                                productRowIndex++; // Incrementa para la siguiente fila
                             } else {
                                 // Elimina la fila de la tabla
                                 const tr = tableBody.querySelector(
                                     `tr[data-product-id="${productId}"]`
                                 );
                                 if (tr) tableBody.removeChild(tr);
+                                const subTr = tableBody.querySelector(
+                                    `tr.subtable-row[data-subtable-for="${productId}"]`
+                                );
+                                if (subTr) tableBody.removeChild(subTr);
                                 actualizarMensajeVacioTablaSeleccionados();
                             }
 
                             // Aquí puedes actualizar el total si lo necesitas
                         });
                     });
-                    const d = () => {
-                            const e = r.querySelector("span"),
-                                t = r.querySelectorAll(
-                                    '[data-kt-ecommerce-edit-order-filter="product"]'
-                                );
-                            t.length < 1
-                                ? (e.classList.remove("d-none"),
-                                  (o.innerText = "0.00"))
-                                : (e.classList.add("d-none"), i(t));
-                        },
-                        i = (e) => {
-                            let t = 0;
-                            e.forEach((e) => {
-                                const r = parseFloat(
-                                    e.querySelector(
-                                        '[data-kt-ecommerce-edit-order-filter="price"]'
-                                    ).innerText
-                                );
-                                t = parseFloat(t + r);
-                            }),
-                                (o.innerText = t.toFixed(2));
-                        };
-                })(),
-                (() => {
-                    let e;
-                    const t = document.getElementById(
+
+                    let ee;
+                    const tt = document.getElementById(
                             "kt_ecommerce_edit_order_form"
                         ),
                         r = document.getElementById(
                             "kt_ecommerce_edit_order_submit"
                         );
-                    (e = FormValidation.formValidation(t, {
+                    (ee = FormValidation.formValidation(tt, {
                         fields: {
+                            provider: {
+                                validators: {
+                                    notEmpty: {
+                                        message: "Se requierre un proveedor",
+                                    },
+                                },
+                            },
                             payment_method: {
                                 validators: {
                                     notEmpty: {
-                                        message: "Payment method is required",
+                                        message:
+                                            "Se requiere tipo de comprobante",
+                                    },
+                                },
+                            },
+                            type_payment: {
+                                validators: {
+                                    notEmpty: {
+                                        message: "Se requiere un tipo de pago",
+                                    },
+                                },
+                            },
+                            serie: {
+                                validators: {
+                                    notEmpty: {
+                                        message: "Se requiere una serie",
+                                    },
+                                },
+                            },
+                            numero: {
+                                validators: {
+                                    notEmpty: {
+                                        message: "Se requiere un numero",
+                                    },
+                                },
+                            },
+                            date: {
+                                validators: {
+                                    notEmpty: {
+                                        message: "Se requiere una fecha",
+                                    },
+                                },
+                            },
+                            productsCheck: {
+                                validators: {
+                                    callback: {
+                                        message:
+                                            "Debes agregar al menos un producto",
+                                        callback: function (input) {
+                                            const productos =
+                                                document.querySelectorAll(
+                                                    "tr.product-row"
+                                                );
+                                            return productos.length > 0;
+                                        },
                                     },
                                 },
                             },
                         },
+
                         plugins: {
                             trigger: new FormValidation.plugins.Trigger(),
                             bootstrap: new FormValidation.plugins.Bootstrap5({
@@ -244,56 +450,77 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                             }),
                         },
                     })),
-                        r.addEventListener("click", (o) => {
-                            o.preventDefault(),
-                                e &&
-                                    e.validate().then(function (e) {
-                                        console.log("validated!"),
-                                            "Valid" == e
-                                                ? (r.setAttribute(
-                                                      "data-kt-indicator",
-                                                      "on"
-                                                  ),
-                                                  (r.disabled = !0),
-                                                  setTimeout(function () {
-                                                      r.removeAttribute(
-                                                          "data-kt-indicator"
-                                                      );
-                                                      Swal.fire({
-                                                          text: "Form has been successfully submitted!",
-                                                          icon: "success",
-                                                          buttonsStyling: !1,
-                                                          confirmButtonText:
-                                                              "Ok, got it!",
-                                                          customClass: {
-                                                              confirmButton:
-                                                                  "btn btn-primary",
-                                                          },
-                                                      }).then(function (
-                                                          result
-                                                      ) {
-                                                          if (
-                                                              result.isConfirmed
-                                                          ) {
-                                                              r.disabled = !1;
-                                                              t.submit(); // <-- Esto envía el formulario al action definido en el form
-                                                          }
-                                                      });
-                                                  }, 2000))
-                                                : Swal.fire({
-                                                      html: "Sorry, looks like there are some errors detected, please try again.",
-                                                      icon: "error",
+                        // Revalidate Select2 input. For more info, plase visit the official plugin site: https://select2.org/
+                        $(tt.querySelector('[name="provider"]')).on(
+                            "change",
+                            function () {
+                                // Revalidate the field when an option is chosen
+                                ee.revalidateField("provider");
+                            }
+                        );
+                    // Revalidate Select2 input. For more info, plase visit the official plugin site: https://select2.org/
+                    $(tt.querySelector('[name="payment_method"]')).on(
+                        "change",
+                        function () {
+                            // Revalidate the field when an option is chosen
+                            ee.revalidateField("payment_method");
+                        }
+                    );
+                    $(tt.querySelector('[name="type_payment"]')).on(
+                        "change",
+                        function () {
+                            // Revalidate the field when an option is chosen
+                            ee.revalidateField("type_payment");
+                        }
+                    );
+
+                    r.addEventListener("click", (o) => {
+                        o.preventDefault(),
+                            ee &&
+                                ee.validate().then(function (e) {
+                                    console.log("validated!"),
+                                        "Valid" == e
+                                            ? (r.setAttribute(
+                                                  "data-kt-indicator",
+                                                  "on"
+                                              ),
+                                              (r.disabled = !0),
+                                              setTimeout(function () {
+                                                  r.removeAttribute(
+                                                      "data-kt-indicator"
+                                                  );
+                                                  Swal.fire({
+                                                      text: "¡El formulario se ha presentado con éxito!",
+                                                      icon: "success",
                                                       buttonsStyling: !1,
                                                       confirmButtonText:
-                                                          "Ok, got it!",
+                                                          "Ok, lo tengo!",
                                                       customClass: {
                                                           confirmButton:
                                                               "btn btn-primary",
                                                       },
+                                                  }).then(function (result) {
+                                                      if (result.isConfirmed) {
+                                                          r.disabled = !1;
+                                                          tt.submit(); // <-- Esto envía el formulario al action definido en el form
+                                                      }
                                                   });
-                                    });
-                        });
-                })();
+                                              }, 2000))
+                                            : Swal.fire({
+                                                  html: "Lo siento, parece que hay algunos errores detectados, intente nuevamente.",
+                                                  icon: "error",
+                                                  buttonsStyling: !1,
+                                                  confirmButtonText:
+                                                      "Ok, lo tengo!",
+                                                  customClass: {
+                                                      confirmButton:
+                                                          "btn btn-primary",
+                                                  },
+                                              });
+                                });
+                    });
+                })(),
+                (() => {})();
         },
     };
 })();
@@ -313,29 +540,42 @@ function actualizarMensajeVacioTablaSeleccionados() {
         mensaje.style.display = "none";
     }
 }
-
 function actualizarTotalesTabla() {
     let subtotal = 0;
-    // Selecciona todas las celdas de total de productos
+
+    // Sumar subtotales de cada producto
     document
         .querySelectorAll("#selected_products_table .total-celda")
         .forEach(function (td) {
             subtotal += parseFloat(td.textContent) || 0;
         });
 
-    // Actualiza el subtotal
-    // document.getElementById('subtotal_td').textContent = '$' + subtotal.toFixed(2);
+    // Mostrar subtotal
+    document.getElementById("subtotal_td").textContent = subtotal.toFixed(2);
 
-    // // Calcula el VAT (si es 0%, siempre será 0)
-    // document.getElementById('vat_td').textContent = '$0.00';
+    // Verificar estado del checkbox
+    document.getElementById("flexCheckChecked").addEventListener("change", actualizarTotalesTabla);
+    let igv = 0;
 
-    // // Shipping fijo, puedes cambiarlo si es variable
-    // const shipping = 5.00;
-    // document.getElementById('shipping_td').textContent = '$' + shipping.toFixed(2);
+    if (document.getElementById("flexCheckChecked").checked) {
+        igv = parseFloat(document.querySelector(".input-igv")?.value) || 0;
+        if (isNaN(igv) || igv < 0) {
+            igv = 0;
+        }
+    }
 
-    // Grand Total = subtotal + shipping + VAT
-    // const grandTotal = subtotal + shipping;
-    const grandTotal = subtotal;
-    document.getElementById("grand_total_td").textContent =
-        "S/. " + grandTotal.toFixed(2);
+    // Obtener percepción
+    let perception = parseFloat(document.querySelector(".input-perception")?.value) || 0;
+
+    // Calcular IGV
+    const igvAmount = (subtotal * igv) / 100;
+
+    document.getElementById("igv").textContent = igvAmount.toFixed(2);
+    document.getElementById("igv_amount_input").value = igvAmount.toFixed(2);
+
+    const grandTotal = subtotal + igvAmount + perception;
+
+    // Mostrar total final
+    document.getElementById("grand_total_td").textContent = grandTotal.toFixed(2);
+    document.getElementById("grand_total").value = grandTotal.toFixed(2);
 }

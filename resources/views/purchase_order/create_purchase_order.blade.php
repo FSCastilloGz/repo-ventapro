@@ -59,7 +59,7 @@
                     <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row"
                         action="{{ route('purchase.store') }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
-                        @csrf                        <!--begin::Aside column-->
+                        @csrf <!--begin::Aside column-->
                         <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
                             <!--begin::Order details-->
                             <div class="card card-flush py-4">
@@ -85,7 +85,7 @@
                                                     class="form-select form-select-solid"
                                                     data-placeholder="Seleccione una opción" name="provider"
                                                     data-allow-clear="true">
-                                                    <option value=""></option>
+                                                    <option  ></option>
                                                     @foreach ($providers as $provider)
                                                         <option value="{{ $provider->id_proveedor }}"
                                                             data-kt-rich-content-subcontent="..."
@@ -110,10 +110,33 @@
                                             <select class="form-select form-select-solid" data-control="select2"
                                                 data-placeholder="Seleccione una opción" name="payment_method"
                                                 data-allow-clear="true">
-                                                <option value=""></option>
+                                                <option  ></option>
                                                 @foreach ($paymentmethods as $paymentmethod)
                                                     <option value="{{ $paymentmethod->id_tipo_comprobante }}">
                                                         {{ $paymentmethod->nombre_comprobante }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <!--end::Select2-->
+                                            <!--begin::Description-->
+                                            <div class="text-muted fs-7">Establezca el tipo de comprobante para procesar.
+                                            </div>
+                                            <!--end::Description-->
+                                        </div>
+                                        <!--end::Input group-->
+                                        <!--begin::Input group-->
+                                        <div class="fv-row">
+                                            <!--begin::Label-->
+                                            <label class="required form-label">Tipo de pago</label>
+                                            <!--end::Label-->
+                                            <!--begin::Select2-->
+                                            <select class="form-select form-select-solid" data-control="select2"
+                                                data-placeholder="Seleccione una opción" name="type_payment"
+                                                data-allow-clear="true">
+                                                <option  ></option>
+                                                @foreach ($typepayments as $typepayment)
+                                                    <option value="{{ $typepayment->id_tipo_medio_pago }}">
+                                                        {{ $typepayment->nombre_medio }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -132,7 +155,7 @@
                                             <!--begin::Select2-->
                                             <input type="text" name="serie"
                                                 class="form-control form-control-solid mb-3 mb-lg-0" placeholder=""
-                                                value="" />
+                                                  />
                                             <!--end::Select2-->
                                             <!--begin::Description-->
                                             <div class="text-muted fs-7">Establezca la serie del comprobante para procesar.
@@ -148,7 +171,7 @@
                                             <!--begin::Select2-->
                                             <input type="text" name="numero"
                                                 class="form-control form-control-solid mb-3 mb-lg-0" placeholder=""
-                                                value="" />
+                                                  />
                                             <!--end::Select2-->
                                             <!--begin::Description-->
                                             <div class="text-muted fs-7">Establezca el número del comprobante para procesar.
@@ -164,7 +187,7 @@
                                             <!--begin::Editor-->
                                             <input id="kt_ecommerce_edit_order_date" name="date"
                                                 placeholder="Seleccione una fecha" class="form-control form-control-solid"
-                                                value="" />
+                                                />
                                             <!--end::Editor-->
                                             <!--begin::Description-->
                                             <div class="text-muted fs-7">Establezca la fecha del comprobante para procesar.
@@ -205,7 +228,7 @@
                                         </div>
                                         <!--end::Search products-->
                                         <!--begin::Table-->
-                                        <table class="table align-middle table-row-dashed fs-6 gy-5"
+                                        <table class="table align-middle table-row-dashed fs-6 gy-5 "
                                             id="kt_ecommerce_edit_order_product_table">
                                             <thead>
                                                 <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
@@ -214,14 +237,14 @@
                                                     <th class="min-w-100px text-end pe-5">Cantidad restante</th>
                                                 </tr>
                                             </thead>
-                                            <tbody class="fw-semibold text-gray-600">
+                                            <tbody class="fw-semibold text-gray-600 fv-row">
                                                 @foreach ($products as $product)
                                                     <tr data-kt-ecommerce-edit-order-id="{{ $product->id_producto }}">
                                                         <td>
                                                             <div
-                                                                class="form-check form-check-sm form-check-custom form-check-solid">
+                                                                class="form-check form-check-sm form-check-custom form-check-solid ">
                                                                 <input class="form-check-input" type="checkbox"
-                                                                    value="" />
+                                                                    value="{{ $product->id_producto }}" />
                                                             </div>
                                                         </td>
                                                         <td>
@@ -279,76 +302,114 @@
                                     <!--begin::Billing address-->
                                     <div class="table-responsive">
 
-                                        <table id="selected_products_table"
-                                            class="table align-middle table-row-dashed fs-6 gy-5 mb-0">
+                                        <table id="selected_products_table" class="table align-middle fs-6 gy-5 mb-0">
                                             <thead>
-                                                <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
-                                                    <th class="min-w-175px">Producto</th>
-                                                    <th class="w-175px text-end">Cantidad</th>
-                                                    <th class="w-175px text-end">Precio unitario</th>
-                                                    <th class="min-w-100px text-end">Subtotal</th>
-                                                    <th class="min-w-100px text-end">Accion</th>
+                                                <tr
+                                                    class="text-start border-bottom border-bottom-dashed text-gray-500 fw-bold fs-7 text-uppercase gs-0">
+                                                    <th class="w-250px">Producto</th>
+                                                    <th class="w-175px text-center">Cantidad</th>
+                                                    <th class="w-175px text-center">Precio unitario (S/.)</th>
+                                                    <th class="w-100px text-center">Total (S/.)</th>
+                                                    <th class="w-100px text-end">Accion</th>
                                                 </tr>
                                             </thead>
                                             <tbody class="fw-semibold text-gray-600">
                                                 <!-- Aquí se agregarán las filas dinámicamente -->
                                                 <tr id="selected_products_empty">
                                                     <td colspan="5" class="text-center text-muted">No hay productos
-                                                        seleccionados</td>
+                                                        seleccionados
+                                                        <div class="fv-row">
+                                                            <input type="hidden" name="productsCheck"
+                                                                id="productsCheck" />
+                                                        </div>
+                                                    </td>
+
+
                                                 </tr>
 
                                             </tbody>
                                             <tfoot>
-                                                {{-- <tr class="fw-semibold text-gray-600">
-												<td colspan="3" class="text-end">
-													Subtotal
-												</td>
-												<td class="text-end" id="subtotal_td">
-													$0.00
-												</td>
-											</tr>
-											<tr class="fw-semibold text-gray-600">
-												<td colspan="3" class="text-end">
-													VAT (0%)
-												</td>
-												<td class="text-end" id="vat_td">
-													$0.00
-												</td>
-											</tr>
-											<tr class="fw-semibold text-gray-600">
-												<td colspan="3" class="text-end ">
-													Shipping Rate
-												</td>
-												<td class="text-end" id="shipping_td">
-													$5.00
-												</td>
-											</tr> --}}
+                                                <tr
+                                                    class="fw-semibold text-gray-600 border-top border-top-dashed align-top">
+                                                    <td colspan="4" class="text-end">
+                                                        Subtotal (S/.):
+                                                    </td>
+                                                    <td class="text-end" id="subtotal_td">
+                                                        0.00
+                                                    </td>
+                                                </tr>
+                                                <tr class="fw-semibold text-gray-600 border-top border-top-dashed">
+                                                    <td colspan="4" class="text-end">
+                                                        IGV (18%):
+                                                    </td>
+                                                    <td class="text-end ">
+                                                        <div class="">
+                                                            <input class="form-check-input " type="checkbox" name="igv_checkbox"
+                                                                value="1" id="flexCheckChecked" checked="checked" />
+                                                        </div>
+
+                                                    </td>
+                                                </tr>
+                                                <tr class="fw-semibold text-gray-600 border-top border-top-dashed">
+                                                    <td colspan="4" class="text-end">
+                                                        Importe de IGV (S/.):
+                                                        <input type="hidden"
+                                                            class="form-control form-control-solid input-igv"
+                                                            name="igv_porcentage" value="18" />
+                                                        <input type="hidden" name="igv_amount_input"
+                                                            id="igv_amount_input" class="form-control form-control-solid "
+                                                            value = "0.00" />
+                                                    </td>
+
+                                                    <td class="text-end igv" id="igv">
+                                                        0.00
+                                                    </td>
+                                                </tr>
+                                                <tr class="fw-semibold text-gray-600 border-top border-top-dashed">
+                                                    <td colspan="4" class="text-end">
+                                                        Importe de percepción (S/.)
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <input type="text"
+                                                            class="form-control form-control-solid input-perception text-end"
+                                                            placeholder="0.00" name="perception_amount" />
+
+
+                                                    </td>
+                                                </tr>
                                                 <tr class="border-top border-top-dashed align-top">
                                                     <td colspan="4" class="fs-3 text-gray-900 text-end">
-                                                        Total:
+                                                        Totals (S/.):
+                                                        <input type="hidden" name="grand_total" id="grand_total"
+                                                            class="form-control form-control-solid"
+                                                            value="0.00" />
                                                     </td>
                                                     <td class="text-gray-900 fs-3 fw-bolder text-end" id="grand_total_td">
-                                                        S/. 0.00
+                                                        0.00
                                                     </td>
+
                                                 </tr>
                                             </tfoot>
                                         </table>
                                         <!--end::Billing address-->
-                                        <div class="mb-0">
-                                            <label class="form-label fs-6 fw-bold text-gray-700">Observaciones</label>
-
-                                            <textarea name="notes" class="form-control form-control-solid" rows="3"
-                                                placeholder="" spellcheck="false" data-ms-editor="true"></textarea>
+                                        <div class="fv-row d-none">
+                                            <input type="hidden" name="productsChecks" id="productsChecks" />
                                         </div>
                                     </div>
+                                    <div class="mb-0">
+                                        <label class="form-label ">Observaciones</label>
 
+                                        <textarea name="notes" class="form-control form-control-solid" rows="3" placeholder="" spellcheck="false"
+                                            data-ms-editor="true"></textarea>
+                                    </div>
+                                    <!-- Campo oculto solo para la validación de productos -->
                                 </div>
                                 <!--end::Card body-->
                             </div>
                             <!--end::Order details-->
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a href="{{route('purchase.index')}}" id="kt_ecommerce_edit_order_cancel"
+                                <a href="{{ route('purchase.index') }}" id="kt_ecommerce_edit_order_cancel"
                                     class="btn btn-light-primary me-5">Cancelar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
@@ -432,16 +493,8 @@
 
         });
     </script>
-   
+
     <script>
-        $("#kt_datepicker_2").flatpickr({
-            dateFormat: "d/m/Y" // opcional, para usar formato europeo
-        });
+        const selectHtml = `{!! view('purchase_order.product-select', ['products' => $products])->render() !!}`;
     </script>
-    <script>
-        Inputmask({
-            "mask": "999 999 999"
-        }).mask("#kt_inputmask_2");
-    </script>
-    <!--end::Custom Javascript-->
 @endpush

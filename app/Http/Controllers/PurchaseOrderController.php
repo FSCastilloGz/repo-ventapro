@@ -26,7 +26,8 @@ class PurchaseOrderController extends Controller
         $providers = DB::select('CALL sp_proveedor_compra()');
         $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
         $products = DB::select('CALL sp_producto_compra()');
-        return view('purchase_order.create_purchase_order', compact('providers', 'paymentmethods', 'products'));
+        $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
+        return view('purchase_order.create_purchase_order', compact('providers', 'paymentmethods', 'products', 'typepayments'));
     }
 
     /**
@@ -38,63 +39,84 @@ class PurchaseOrderController extends Controller
      */
     public function store(Request $request)
     {
-        // try {
-        //     // // Validar la solicitud
-        //     // $request->validate([
-        //     //     'provider' => 'required|exists:proveedores,id_proveedor',
-        //     //     'payment_method' => 'required|exists:tipo_comprobantes,id_tipo_comprobante',
-        //     //     'purchase_order_number' => 'required|string|max:20|unique:ordenes_compra,numero_orden_compra',
-        //     //     'date_purchase_order' => 'required|date',
-        //     //     'notes' => 'nullable|string|max:255',
-        //     //     'products' => 'required|array|min:1',
-        //     //     'products.*.id' => 'required|exists:productos,id_producto',
-        //     //     'products.*.quantity' => 'required|numeric|min:1',
-        //     //     'products.*.price' => 'required|numeric|min:0',
-        //     // ]);
+        try {
+            // Validar la solicitud
+            $request->validate([
+                'provider' => 'required',
+                'payment_method' => 'required',
+                'type_payment' => 'required',
+                'serie' => 'nullable|string|max:10',
+                'numero' => 'nullable|integer',
+                'date' => 'required',
+                'notes' => 'nullable|string|max:256',
+                'igv_amount_input' => 'required|numeric|min:0',
+                'igv_porcentage' => 'required|numeric|min:0|max:100',
+                'perception_amount' => 'nullable|numeric|min:0',
+                'grand_total' => 'required|numeric|min:0',
+                'products' => 'required|array|min:1',
+                'products.*.id' => 'required',
+                'products.*.quantity' => 'required|numeric|min:1',
+                'products.*.price' => 'required|numeric|min:0',
+                'products.*.subtotal' => 'required|numeric|min:0',
+            ]);
 
-        //     // // Procesar los datos de la orden de compra
-        //     // $providerId = $request->input('provider');
-        //     // $paymentMethodId = $request->input('payment_method');
-        //     // $purchaseOrderNumber = $request->input('purchase_order_number');
-        //     // $datePurchaseOrder = Carbon::parse($request->input('date_purchase_order'))->format('Y-m-d');
-        //     // $notes = $request->input('notes', '');
-        //     // $products = $request->input('products');
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
-
-        //     // // Llamar al SP para insertar la orden de compra
-        //     // DB::insert('CALL sp_insert_orden_compra(?, ?, ?, ?, ?)', [
-        //     //     $providerId,
-        //     //     $paymentMethodId,
-        //     //     $purchaseOrderNumber,
-        //     //     $datePurchaseOrder,
-        //     //     $notes,
-        //     // ]);
-
-        //     // // Obtener el ID de la última orden de compra insertada
-        //     // $lastPurchaseOrderId = DB::getPdo()->lastInsertId();
-
-        //     // // Insertar los productos asociados a la orden de compra
-        //     // foreach ($products as $product) {
-        //     //     DB::insert('CALL sp_insert_producto_orden_compra(?, ?, ?, ?)', [
-        //     //         $lastPurchaseOrderId,
-        //     //         $product['id'],
-        //     //         $product['quantity'],
-        //     //         $product['price'],
-        //     //     ]);
-        //     // }
-
-        //     return redirect()->route('purchase.index')->with('Success', 'Orden de compra creada correctamente.');
-        // } catch (\Illuminate\Validation\ValidationException $e) {
-        //     return redirect()->back()->withErrors($e->validator)->withInput();
-        // } catch (\Exception $e) {
-        //     return redirect()->back()->with('Error', 'Ocurrió un error al crear la orden de compra: ' . $e->getMessage());
-        // }
+            // Procesar los datos de la orden de compra
+            $providerId = $request->input('provider');
+            $paymentMethodId = $request->input('payment_method');
+            $type_paymentId = $request->input('type_payment');
+            $serie = $request->input('serie');
+            $numero = $request->input('numero');
+            $date = Carbon::createFromFormat('d/m/Y', $request->input('date'))->format('Y-m-d');
+            $igv_amount = $request->input('igv_amount_input');
+            $perception_amount = $request->input('perception_amount');
+            $igv_checkbox = (int) $request->input('igv_checkbox');
+            $igv_porcentage = $request->input('igv_porcentage');
+            $grand_total = $request->input('grand_total');
+            $notes = $request->input('notes');
             $products = $request->input('products');
 
-                    echo "<pre>";
-            print_r("Datos de la orden de compra procesados:");
-            print_r($products);
-            echo "</pre>";
+            // Llamar al SP para insertar la orden de compra
+            $results = DB::select('CALL sp_insert_orden_compra(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $date,
+                $grand_total,
+                $igv_amount,
+                $perception_amount,
+                $igv_checkbox,
+                $igv_porcentage,
+                $type_paymentId,
+                $providerId,
+                $notes,
+                $numero,
+                $serie,
+                $id_actor,
+                $paymentMethodId,
+                null,
+                0,
+            ]);
+
+           $lastCompraId = $results[0]->last_compra_id;
+
+            // Insertar los productos asociados a la orden de compra
+            foreach ($products as $product) {
+                DB::insert('CALL sp_insert_producto_orden_compra(?, ?, ?, ?, ?, ?, ?)', [
+                    $lastCompraId,
+                    $product['id'],
+                    $product['provider_id_bonus'],
+                    $product['quantity_bonus'],
+                    $product['quantity'],
+                    $product['price'],
+                    $product['subtotal'],
+                ]);
+            }
+
+            return redirect()->route('purchase.index')->with('Success', 'Orden de compra creada correctamente.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()->withErrors($e->validator)->withInput();
+        } catch (\Exception $e) {
+            return redirect()->back()->with('Error', 'Ocurrió un error al crear la orden de compra: ' . $e->getMessage());
+        }
     }
 
 
@@ -104,56 +126,69 @@ class PurchaseOrderController extends Controller
     public function show(string $id)
     {
         try {
-            $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
-            if (empty($employees)) {
-                return redirect()->route('employee.index')->with('Error', 'empleado no encontrado.');
+            $purchases = DB::select('CALL sp_show_orden_compra(?)', [$id]);
+            if (empty($purchases)) {
+                return redirect()->route('purchase.index')->with('Error', 'Orden de compra no encontrada.');
             }
-            $employee = $employees[0];
-            $empleado_estado = $employee->estado;
-            $empleado_numero_documento = $employee->numero_documento;
-            $empleado_nombre_documento = $employee->nombre_documento;
-            $empleado_pena_imagen = $employee->pena_imagen;
-            $empleado_nombre = $employee->nombre;
-            $empleado_apellido_paterno = $employee->apellido_paterno;
-            $empleado_apellido_materno = $employee->apellido_materno;
-            $empleado_denominacion_sexo = $employee->denominacion_sexo;
-            $empleado_fecha_nacimiento = $employee->fecha_nacimiento;
-            $empleado_pena_correo_electronico = $employee->pena_correo_electronico;
-            $empleado_detalle_via = $employee->detalle_via;
-            $empleado_numero = $employee->numero;
-            $empleado_denominacion_via = $employee->denominacion_via;
-            $empleado_denominacion_zona = $employee->denominacion_zona;
-            $empleado_ubigeo = $employee->ubigeo;
-            $empleado_departamento = $employee->departamento;
-            $empleado_provincia = $employee->provincia;
-            $empleado_distrito = $employee->distrito;
-            $empleado_numero_telefono = $employee->numero_telefono;
-            $empleado_operador = $employee->operador;
+            $purchase = $purchases[0];
+            $purchase_fecha = $purchase->fecha;
+            $fechaFormateada = Carbon::parse($purchase_fecha)->format('d-m-Y');
 
-            return view('employee.show_employee', compact( 
-            'empleado_estado', 
-            'empleado_numero_documento', 
-            'empleado_nombre_documento', 
-            'empleado_pena_imagen', 
-            'empleado_nombre', 
-            'empleado_apellido_paterno', 
-            'empleado_apellido_materno', 
-            'empleado_denominacion_sexo', 
-            'empleado_fecha_nacimiento', 
-            'empleado_pena_correo_electronico', 
-            'empleado_detalle_via', 
-            'empleado_numero',
-            'empleado_denominacion_via', 
-            'empleado_denominacion_zona', 
-            'empleado_ubigeo',
-            'empleado_departamento', 
-            'empleado_provincia', 
-            'empleado_distrito', 
-            'empleado_numero_telefono', 
-            'empleado_operador', 
+            $purchase_monto_total = $purchase->monto_total;
+            $purchase_monto_igv = $purchase->monto_igv;
+            $purchase_monto_percepcion = $purchase->monto_percepcion;
+            $purchase_estado_igv = $purchase->estado_igv;
+
+            $purchase_porcentaje_igv = $purchase->porcentaje_igv;
+            $purchase_id_tipo_medio_pago = $purchase->id_tipo_medio_pago;
+            $purchase_id_proveedor = $purchase->id_proveedor;
+            $purchase_observaciones = $purchase->observaciones;
+            $purchase_numero_comprobante = $purchase->numero_comprobante;
+            $purchase_serie = $purchase->serie;
+            $purchase_id_usuario = $purchase->id_usuario;
+            $purchase_id_tipo_comprobante = $purchase->id_tipo_comprobante;
+            $purchase_archivo = $purchase->archivo;
+
+            $providers = DB::select('CALL sp_show_proveedor_compra(?)', [$purchase_id_proveedor]);
+            $provider = $providers[0];
+            $provider_nombre = $provider->nombre_visible;
+            $provider_imagen = $provider->imagen_visible;
+            
+            $type_vouchers = DB::select('CALL sp_show_tipo_comprobante(?)', [$purchase_id_tipo_comprobante]);
+            $type_voucher = $type_vouchers[0];
+            $type_voucher_nombre = $type_voucher->nombre_comprobante;
+
+            $type_payments = DB::select('CALL sp_show_tipo_medio_pago(?)', [$purchase_id_tipo_medio_pago]);
+            $type_payment = $type_payments[0];
+            $type_payment_nombre = $type_payment->nombre_medio;
+
+            $products = DB::select('CALL sp_show_producto_compra(?)', [$id]);
+
+
+            return view('purchase_order.show_purchase_order', compact( 
+            'fechaFormateada', 
+            'purchase_monto_total', 
+            'purchase_monto_igv', 
+            'purchase_monto_percepcion', 
+            'purchase_estado_igv', 
+            'purchase_porcentaje_igv', 
+            'purchase_id_tipo_medio_pago', 
+            'purchase_id_proveedor', 
+            'purchase_observaciones', 
+            'purchase_numero_comprobante', 
+            'purchase_serie', 
+            'purchase_id_usuario', 
+            'purchase_id_tipo_comprobante', 
+            'purchase_archivo',
+            'provider_nombre', 
+            'provider_imagen',
+            'type_voucher_nombre',
+            'type_payment_nombre',
+            'products',
+            
             ));
         } catch (\Exception $e) {
-            return redirect()->route('employee.index')->with('Error', 'Error al obtener el empleado: ' . $e->getMessage());
+            return redirect()->route('purchase.index')->with('Error', 'Error al obtener la orden de compra: ' . $e->getMessage());
         }
     }
 
@@ -163,80 +198,81 @@ class PurchaseOrderController extends Controller
     public function edit(string $id)
     {
         try {
-            $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
-            if (empty($employees)) {
-                return redirect()->route('employee.index')->with('Error', 'empleado no encontrado.');
+            $purchases = DB::select('CALL sp_show_orden_compra(?)', [$id]);
+            if (empty($purchases)) {
+                return redirect()->route('purchase.index')->with('Error', 'Orden de compra no encontrada.');
             }
+            $purchase = $purchases[0];
+            $purchase_fecha = $purchase->fecha;
+            $fechaFormateada = Carbon::parse($purchase_fecha)->format('d-m-Y');
 
-            $employee = $employees[0];
-            $empleado_estado = $employee->estado;
-            $empleado_numero_documento = $employee->numero_documento;
+            $purchase_monto_total = $purchase->monto_total;
+            $purchase_monto_igv = $purchase->monto_igv;
+            $purchase_monto_percepcion = $purchase->monto_percepcion;
+            $purchase_estado_igv = $purchase->estado_igv;
 
-            $empleado_id_nombre_documento = $employee->id_tipo_documento;
-            $empleado_nombre_documento = $employee->nombre_documento;
-            $empleado_pena_imagen = $employee->pena_imagen;
-            $empleado_nombre = $employee->nombre;
-            $empleado_apellido_paterno = $employee->apellido_paterno;
-            $empleado_apellido_materno = $employee->apellido_materno;
+            $purchase_porcentaje_igv = $purchase->porcentaje_igv;
+            $purchase_id_tipo_medio_pago = $purchase->id_tipo_medio_pago;
+            $purchase_id_proveedor = $purchase->id_proveedor;
+            $purchase_observaciones = $purchase->observaciones;
+            $purchase_numero_comprobante = $purchase->numero_comprobante;
+            $purchase_serie = $purchase->serie;
+            $purchase_id_usuario = $purchase->id_usuario;
+            $purchase_id_tipo_comprobante = $purchase->id_tipo_comprobante;
+            $purchase_archivo = $purchase->archivo;
 
-            $empleado_id_denominacion_sexo = $employee->id_sexo;
-            $empleado_denominacion_sexo = $employee->denominacion_sexo;
+            $providers = DB::select('CALL sp_show_proveedor_compra(?)', [$purchase_id_proveedor]);
+            $provider = $providers[0];
+            $provider_id = $provider->id_proveedor;
+            $provider_nombre = $provider->nombre_visible;
+            $provider_imagen = $provider->imagen_visible;
 
-            $empleado_fecha_nacimiento = Carbon::parse($employee->fecha_nacimiento)->format('d/m/Y');           
-            $empleado_pena_correo_electronico = $employee->pena_correo_electronico;
-            $empleado_detalle_via = $employee->detalle_via;
-            $empleado_numero = $employee->numero;
+            $proveedores = DB::select('CALL sp_proveedor_compra()');
+            $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
+            $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
 
-            $empleado_id_denominacion_via = $employee->id_tipo_via;
-            $empleado_denominacion_via = $employee->denominacion_via;
 
-            $empleado_id_denominacion_zona = $employee->id_tipo_zona;
-            $empleado_denominacion_zona = $employee->denominacion_zona;
-            $empleado_ubigeo = $employee->ubigeo;
-            $empleado_departamento = $employee->departamento;
-            $empleado_provincia = $employee->provincia;
-            $empleado_distrito = $employee->distrito;
-            $empleado_numero_telefono = $employee->numero_telefono;
-            $empleado_operador = $employee->operador;
-
-            $types_documents = DB::select('CALL sp_exception_tipo_documento(?)', [$empleado_id_nombre_documento]);
-            $types_vias = DB::select('CALL sp_exception_tipo_via(?)', [$empleado_id_denominacion_via]);
-            $types_zonas = DB::select('CALL sp_exception_tipo_zona(?)', [$empleado_id_denominacion_zona]);
-            $sexs = DB::select('CALL sp_exception_sexo(?)', [$empleado_id_denominacion_sexo]);
             
-            return view('employee.edit_employee', compact(
-            'id', 
-            'empleado_estado', 
-            'empleado_numero_documento',
-            'empleado_id_nombre_documento', 
-            'empleado_nombre_documento', 
-            'empleado_pena_imagen', 
-            'empleado_nombre', 
-            'empleado_apellido_paterno', 
-            'empleado_apellido_materno',
-            'empleado_id_denominacion_sexo', 
-            'empleado_denominacion_sexo', 
-            'empleado_fecha_nacimiento', 
-            'empleado_pena_correo_electronico', 
-            'empleado_detalle_via', 
-            'empleado_numero',
-            'empleado_id_denominacion_via',
-            'empleado_denominacion_via',
-            'empleado_id_denominacion_zona', 
-            'empleado_denominacion_zona', 
-            'empleado_ubigeo',
-            'empleado_departamento', 
-            'empleado_provincia', 
-            'empleado_distrito', 
-            'empleado_numero_telefono', 
-            'empleado_operador',
-            'types_documents', 
-            'types_vias', 
-            'types_zonas', 
-            'sexs', 
+            $type_vouchers = DB::select('CALL sp_show_tipo_comprobante(?)', [$purchase_id_tipo_comprobante]);
+            $type_voucher = $type_vouchers[0];
+            $type_voucher_id = $type_voucher->id_tipo_comprobante;
+
+            $type_payments = DB::select('CALL sp_show_tipo_medio_pago(?)', [$purchase_id_tipo_medio_pago]);
+            $type_payment = $type_payments[0];
+            $type_payment_id = $type_payment->id_tipo_medio_pago;
+
+            $products = DB::select('CALL sp_edit_producto_compra(?)', [$id]);
+
+
+            return view('purchase_order.edit_purchase_order', compact( 
+            'id',
+            'fechaFormateada', 
+            'purchase_monto_total', 
+            'purchase_monto_igv', 
+            'purchase_monto_percepcion', 
+            'purchase_estado_igv', 
+            'purchase_porcentaje_igv', 
+            'purchase_id_tipo_medio_pago', 
+            'purchase_id_proveedor', 
+            'purchase_observaciones', 
+            'purchase_numero_comprobante', 
+            'purchase_serie', 
+            'purchase_id_usuario', 
+            'purchase_id_tipo_comprobante', 
+            'purchase_archivo',
+            'provider_id',
+            'provider_nombre', 
+            'provider_imagen',
+            'type_voucher_id',
+            'type_payment_id',
+            'products',
+            'proveedores',
+            'paymentmethods',
+            'typepayments',
+            
             ));
         } catch (\Exception $e) {
-            return redirect()->back()->with('Error', 'Ocurrió un error inesperado: ' . $e->getMessage());
+            return redirect()->route('purchase.index')->with('Error', 'Error al obtener la orden de compra: ' . $e->getMessage());
         }
 
     }
@@ -248,131 +284,84 @@ class PurchaseOrderController extends Controller
     public function update(Request $request, string $id)
     {
     try {
-            $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
-            $employee = $employees[0];
-            $id_actor_employee = $employee->id_actor;
+        // Validar la solicitud
+        $request->validate([
+            'provider' => 'required',
+            'payment_method' => 'required',
+            'type_payment' => 'required',
+            'serie' => 'nullable|string|max:10',
+            'numero' => 'nullable|integer',
+            'date' => 'required',
+            'notes' => 'nullable|string|max:256',
+            'igv_amount_input' => 'required|numeric|min:0',
+            'igv_porcentage' => 'required|numeric|min:0|max:100',
+            'perception_amount' => 'nullable|numeric|min:0',
+            'grand_total' => 'required|numeric|min:0',
+            'products' => 'required|array|min:1',
+            'products.*.id' => 'required',
+            'products.*.quantity' => 'required|numeric|min:1',
+            'products.*.price' => 'required|numeric|min:0',
+            'products.*.subtotal' => 'required|numeric|min:0',
+        ]);
 
+        $id_actor = session('id_actor');
+        $providerId = $request->input('provider');
+        $paymentMethodId = $request->input('payment_method');
+        $type_paymentId = $request->input('type_payment');
+        $serie = $request->input('serie');
+        $numero = $request->input('numero');
+        $date = Carbon::createFromFormat('d/m/Y', $request->input('date'))->format('Y-m-d');
+        $igv_amount = $request->input('igv_amount_input');
+        $perception_amount = $request->input('perception_amount');
+        $igv_checkbox = (int) $request->input('igv_checkbox');
+        $igv_porcentage = $request->input('igv_porcentage');
+        $grand_total = $request->input('grand_total');
+        $notes = $request->input('notes');
+        $products = $request->input('products');
 
+        // Llamar al SP para actualizar la orden de compra
+        DB::statement('CALL sp_update_orden_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            $id,
+            $date,
+            $grand_total,
+            $igv_amount,
+            $perception_amount,
+            $igv_checkbox,
+            $igv_porcentage,
+            $type_paymentId,
+            $providerId,
+            $notes,
+            $numero,
+            $serie,
+            $id_actor,
+            $paymentMethodId,
+                            null,
+                0,
+        ]);
 
-            // Validar la solicitud
-            $request->validate([
-                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-                'employee_status' => 'required|boolean',
-                'name' => 'required|string|min:3|max:24',
-                'lastname_patern' => 'nullable|string|max:30',
-                'lastname_matern' => 'nullable|string|max:30',
-                'type_document' => 'nullable',
-                'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_employee . ',id_actor',
-                'email' => 'nullable|string|max:50',
-                'sex' => 'nullable',
-                'date_birthday'=> 'nullable',
-                'phone' => 'nullable',
-                'operator' => 'nullable',
-                'detail_via' => 'nullable',
-                'number' => 'nullable',
-                'ubigeo' => 'nullable',
-                'department' => 'nullable',
-                'province' => 'nullable',
-                'district' => 'nullable'
-            ],
-            [
-                'number_document.unique' => 'El numero de documento ya está en uso.',
+        // Eliminar productos actuales de esa compra para hacer una actualización limpia
+        DB::statement('CALL sp_delete_producto_por_compra(?)', [$id]);
 
-            ],
-
-        );
-
-            $imagen_employee = $request->file('avatar');
-            $status_employee = (int) $request->input('employee_status');
-            $name_employee = $request->input('name');
-            $last_name_patern_employee = $request->input('lastname_patern');
-            $last_name_matern_employee = $request->input('lastname_matern');
-            $type_document_employee = $request->input('type_document');
-            $number_document_employee = $request->input('number_document');
-            $email_employee = $request->input('email');
-            $sex_employee = $request->input('sex');
-            $date_birthday_raw = $request->input('date_birthday');
-            $date_birthday_employee = null;
-            if (!empty($date_birthday_raw)) {
-                $date_birthday_employee = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
-            }
-            $phone_employee = $request->input('phone');
-            $operator_employee = $request->input('operator');
-            $detail_via_employee = $request->input('detail_via');
-            $number_employee = $request->input('number');
-            $denomiation_via_employee = $request->input('denomination_via');
-            $denomination_area_employee = $request->input('denomination_area');
-            $ubigeo_employee = $request->input('ubigeo');
-            $department_employee = $request->input('department');
-            $province_employee = $request->input('province');
-            $district_employee = $request->input('district');
-
-            $imagen_empleado = $employee->pena_imagen;
-
-                       
-            if ($imagen_employee) {
-                // Validar la imagen
-                $request->validate([
-                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
-                ]);
-
-                if ($imagen_empleado) {
-                    if (Storage::disk('public')->exists($imagen_empleado)) {
-                        Storage::disk('public')->delete($imagen_empleado);
-                    }
-                }
-                // Guardar la nueva imagen
-                $imagen_employee = $imagen_employee->store('media/employees', 'public');
-
-            }else{
-                if ($imagen_empleado) {
-                    if (Storage::disk('public')->exists($imagen_empleado)) {
-                        Storage::disk('public')->delete($imagen_empleado);
-                    }
-                }
-            }
-
-
-
-            // Llamar al SP para insertar el empleado
-            DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+        // Insertar los productos actualizados
+        foreach ($products as $product) {
+            DB::insert('CALL sp_insert_producto_orden_compra(?, ?, ?, ?, ?, ?, ?)', [
                 $id,
-                $imagen_employee,
-                $name_employee,
-                $last_name_patern_employee,
-                $last_name_matern_employee,
-                $sex_employee,
-                $date_birthday_employee,
-                $email_employee,
-                $status_employee,
-                $type_document_employee,
-                $number_document_employee,
-                $phone_employee,
-                $operator_employee,
-                $detail_via_employee,
-                $number_employee,
-                $denomiation_via_employee,
-                $denomination_area_employee,
-                $ubigeo_employee,
-                $department_employee,
-                $province_employee,
-                $district_employee,
+                $product['id'],
+                $product['provider_id_bonus'],
+                $product['quantity_bonus'],
+                $product['quantity'],
+                $product['price'],
+                $product['subtotal'],
             ]);
+        }
 
-
-
-
-            return redirect()->route('employee.index')->with('Success', 'empleado editado correctamente.');
+        return redirect()->route('purchase.index')->with('Success', 'Orden de compra actualizada correctamente.');
+    } catch (\Illuminate\Validation\ValidationException $e) {
+        return redirect()->back()->withErrors($e->validator)->withInput();
+    } catch (\Exception $e) {
+        return redirect()->back()->with('Error', 'Ocurrió un error al actualizar la orden de compra: ' . $e->getMessage());
     }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('employee.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('employee.index')
-            ->with('Error', 'Ocurrió un error al editar el empleado: ' . $e->getMessage());
-    }
+
     }
 
 

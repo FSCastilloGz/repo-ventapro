@@ -50,7 +50,7 @@ License: For each use you must have a valid license purchased only from above li
     data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-hoverable="true" 
     data-kt-app-sidebar-push-header="true" data-kt-app-sidebar-push-toolbar="true"
     data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default"
-     data-kt-app-sidebar-minimize="on">
+    data-kt-app-page-loading-enabled="true" data-kt-app-page-loading="on" data-kt-app-sidebar-minimize="on">
     <!--begin::Page loading(append to body)-->
     <div class="page-loader flex-column">
         <span class="spinner-border text-primary" role="status"></span>
