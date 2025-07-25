@@ -201,7 +201,7 @@
                                 <!--end::Filter-->
 
                                 <!--begin::Add customer-->
-                                <a href="{{ route('purchase.create') }}" type="button" class="btn btn-light-success">
+                                <a href="{{ route('purchase.order.create') }}" type="button" class="btn btn-light-success">
                                     <i class="ki-duotone ki-plus fs-2"></i>
                                     Agregar orden de compra
                                 </a>
@@ -231,9 +231,11 @@
                                     <thead>
                                         <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
                                             <th class="min-w-175px">Proveedor</th>
+                                            <th class="text-end min-w-100px">Documento</th>
                                             <th class="text-end min-w-100px">Comprobante</th>
                                             <th class="text-end min-w-100px">Total</th>
                                             <th class="text-end min-w-100px">Fecha</th>
+                                            <th class="text-end min-w-100px">Estado</th>
                                             <th class="text-end min-w-100px">Comportamiento</th>
                                         </tr>
                                     </thead>
@@ -243,10 +245,13 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="symbol symbol-50px"> @if ($purchaseorder->imagen_visible != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen_visible) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_visible, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_visible }} </a>
+                                                        <a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}" class="symbol symbol-50px"> @if ($purchaseorder->imagen_visible != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen_visible) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_visible, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_visible }} </a>
                                                             <!--end::Title-->
                                                         </div>
                                                     </div>
+                                                </td>
+                                                <td class="text-end pe-0">
+                                                    <span class="fw-bold">{{$purchaseorder->serie}}-{{$purchaseorder->numero_comprobante}}</span>
                                                 </td>
                                                 <td class="text-end pe-0">
                                                     <span class="fw-bold">{{$purchaseorder->nombre_comprobante}}</span>
@@ -258,7 +263,14 @@
                                                 <td class="text-end" data-order="2024-06-15">
                                                     <span class="fw-bold">{{$purchaseorder->fecha}}</span>
                                                 </td>
-
+                                                <td data-filter="{{ $purchaseorder->estado_p_c == '1' ? 'Cancelado' : 'Pendiente' }}"
+                                                    class="text-end">
+                                                    <!--begin::Badges-->
+                                                    <div class="badge badge-light-{{ $purchaseorder->estado_p_c == '1' ? 'success' : 'primary' }} fw-bold"
+                                                        id="category_status_badge">
+                                                        {{ $purchaseorder->estado_p_c == '1' ? 'Cancelado' : 'Pendiente' }}</div>
+                                                    <!--end::Badges-->
+                                                </td>
 
                                                 <td class="text-end">
                                                     <a href="#"
@@ -271,21 +283,22 @@
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="{{ route('purchase.show', $purchaseorder->id_compra) }}"
+                                                            <a href="{{ route('purchase.order.show', $purchaseorder->id_compra) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="{{ route('purchase.edit', $purchaseorder->id_compra) }}"
+                                                            <a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
-                                                        <div class="menu-item px-3">
-                                                            <a href="#" class="menu-link px-3"
-                                                                data-kt-ecommerce-order-filter="delete_row">Eliminar</a>
-                                                        </div>
+                                                            <div class="menu-item px-3">
+                                                                <a onclick="showSwalModule('{{ $purchaseorder->id_compra }}')"
+                                                                    id="Id" class="menu-link px-3"
+                                                                    data-kt-filter="delete_row">Eliminar</a>
+                                                            </div>
                                                         <!--end::Menu item-->
                                                     </div>
                                                     <!--end::Menu-->
@@ -381,7 +394,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     // Replace 'author.destroy' with the actual route name for deletion
-                    const deleteUrl = `{{ route('purchase.delete', ['id' => ':id']) }}`.replace(
+                    const deleteUrl = `{{ route('purchase.order.delete', ['id' => ':id']) }}`.replace(
                         ':id', Id);
 
                     // Redirect to the delete URL

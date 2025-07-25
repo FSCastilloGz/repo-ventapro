@@ -224,10 +224,10 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="{{ request()->routeIs('purchase.index') ||
-                                            request()->routeIs('purchase.create') ||
-                                            request()->routeIs('purchase.edit') ||
-                                            request()->routeIs('purchase.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('purchase.index') }}">
+											<a class="{{ request()->routeIs('purchase.order.index') ||
+                                            request()->routeIs('purchase.order.create') ||
+                                            request()->routeIs('purchase.order.edit') ||
+                                            request()->routeIs('purchase.order.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('purchase.order.index') }}">
 												<span class="menu-icon">
 													<i class="ki-duotone ki-courier fs-2">
                                                         <span class="path1"></span>
@@ -243,7 +243,10 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('purchase.index') ||
+                                            request()->routeIs('purchase.create') ||
+                                            request()->routeIs('purchase.edit') ||
+                                            request()->routeIs('purchase.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('purchase.index') }}">
 												<span class="menu-icon">
 													<i class="ki-duotone ki-delivery-3 fs-2">
                                                         <span class="path1"></span>
@@ -291,7 +294,10 @@
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
 											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('sale.index') ||
+                                            request()->routeIs('sale.create') ||
+                                            request()->routeIs('sale.edit') ||
+                                            request()->routeIs('sale.show') ? 'menu-link active' : 'menu-link' }}" href="{{ route('sale.index') }}">
                                                 <span class="menu-icon">
                                                     <i class="ki-duotone ki-basket fs-2">
                                                         <span class="path1"></span>
@@ -316,23 +322,8 @@
 										<!--end:Menu item-->
                                         <!--begin:Menu item-->
                                         <div class="menu-item">
-											<!--begin:Menu link-->
-											<a class="menu-link" href="#">
-                                                <span class="menu-icon">
-                                                    <i class="ki-duotone ki-minus-square fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                </span>
-												<span class="menu-title">Ingreso de salida</span>
-											</a>
-											<!--end:Menu link-->
-										</div>
-										<!--end:Menu item-->
-                                        <!--begin:Menu item-->
-                                        <div class="menu-item">
                                             <!--begin:Menu link-->
-                                            <a class="menu-link" href="#">
+											<a class="{{ request()->routeIs('kardex.index') ? 'menu-link active' : 'menu-link' }}" href="{{ route('kardex.index') }}">
                                                 <span class="menu-icon">
                                                     <i class="ki-duotone ki-arrow-right-left fs-2">
                                                         <span class="path1"></span>

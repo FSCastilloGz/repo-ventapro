@@ -36,7 +36,7 @@
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted"><a href="{{ route('purchase.index') }}"
+                            <li class="breadcrumb-item text-muted"><a href="{{ route('purchase.order.index') }}"
                                     class="text-muted text-hover-primary">Orden de compra</a></li>
                             <!--end::Item-->
                         </ul>
@@ -57,7 +57,7 @@
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <!--begin::Form-->
                     <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row"
-                        action="{{ route('purchase.store') }}" method="POST" autocomplete="off"
+                        action="{{ route('purchase.order.store') }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
                         @csrf <!--begin::Aside column-->
                         <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
@@ -223,7 +223,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody class="fw-semibold text-gray-600 fv-row">
-                                                @foreach ($products as $product)
+                                                @foreach ($productos as $product)
                                                     <tr data-kt-ecommerce-edit-order-id="{{ $product->id_producto }}">
                                                         <td>
                                                             <div
@@ -415,7 +415,7 @@
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
                                 <a class="btn btn-light-primary"
-                                    href="{{ route('purchase.index') }}">Regresar</a>
+                                    href="{{ route('purchase.order.index') }}">Regresar</a>
                                 <!--end::Button-->
                             </div>
                         </div>

@@ -78,7 +78,7 @@ class PurchaseOrderController extends Controller
             $products = $request->input('products');
 
             // Llamar al SP para insertar la orden de compra
-            $results = DB::select('CALL sp_insert_orden_compra(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            $results = DB::select('CALL sp_insert_orden_compra(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $date,
                 $grand_total,
                 $igv_amount,
@@ -94,6 +94,7 @@ class PurchaseOrderController extends Controller
                 $paymentMethodId,
                 null,
                 0,
+                0
             ]);
 
            $lastCompraId = $results[0]->last_compra_id;
@@ -111,7 +112,7 @@ class PurchaseOrderController extends Controller
                 ]);
             }
 
-            return redirect()->route('purchase.index')->with('Success', 'Orden de compra creada correctamente.');
+            return redirect()->route('purchase.order.index')->with('Success', 'Orden de compra creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
         } catch (\Exception $e) {
@@ -128,7 +129,7 @@ class PurchaseOrderController extends Controller
         try {
             $purchases = DB::select('CALL sp_show_orden_compra(?)', [$id]);
             if (empty($purchases)) {
-                return redirect()->route('purchase.index')->with('Error', 'Orden de compra no encontrada.');
+                return redirect()->route('purchase.order.index')->with('Error', 'Orden de compra no encontrada.');
             }
             $purchase = $purchases[0];
             $purchase_fecha = $purchase->fecha;
@@ -162,7 +163,9 @@ class PurchaseOrderController extends Controller
             $type_payment = $type_payments[0];
             $type_payment_nombre = $type_payment->nombre_medio;
 
-            $products = DB::select('CALL sp_show_producto_compra(?)', [$id]);
+            $productos = DB::select('CALL sp_show_producto_compra(?)', [$id]);
+            $products = DB::select('CALL sp_producto_compra()');
+
 
 
             return view('purchase_order.show_purchase_order', compact( 
@@ -185,10 +188,11 @@ class PurchaseOrderController extends Controller
             'type_voucher_nombre',
             'type_payment_nombre',
             'products',
+            'productos'
             
             ));
         } catch (\Exception $e) {
-            return redirect()->route('purchase.index')->with('Error', 'Error al obtener la orden de compra: ' . $e->getMessage());
+            return redirect()->route('purchase.order.index')->with('Error', 'Error al obtener la orden de compra: ' . $e->getMessage());
         }
     }
 
@@ -200,7 +204,7 @@ class PurchaseOrderController extends Controller
         try {
             $purchases = DB::select('CALL sp_show_orden_compra(?)', [$id]);
             if (empty($purchases)) {
-                return redirect()->route('purchase.index')->with('Error', 'Orden de compra no encontrada.');
+                return redirect()->route('purchase.order.index')->with('Error', 'Orden de compra no encontrada.');
             }
             $purchase = $purchases[0];
             $purchase_fecha = $purchase->fecha;
@@ -272,7 +276,7 @@ class PurchaseOrderController extends Controller
             
             ));
         } catch (\Exception $e) {
-            return redirect()->route('purchase.index')->with('Error', 'Error al obtener la orden de compra: ' . $e->getMessage());
+            return redirect()->route('purchase.order.index')->with('Error', 'Error al obtener la orden de compra: ' . $e->getMessage());
         }
 
     }
@@ -320,7 +324,7 @@ class PurchaseOrderController extends Controller
         $products = $request->input('products');
 
         // Llamar al SP para actualizar la orden de compra
-        DB::statement('CALL sp_update_orden_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+        DB::statement('CALL sp_update_orden_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
             $id,
             $date,
             $grand_total,
@@ -335,8 +339,9 @@ class PurchaseOrderController extends Controller
             $serie,
             $id_actor,
             $paymentMethodId,
-                            null,
-                0,
+            null,
+            0,
+            0
         ]);
 
         // Eliminar productos actuales de esa compra para hacer una actualización limpia
@@ -355,7 +360,7 @@ class PurchaseOrderController extends Controller
             ]);
         }
 
-        return redirect()->route('purchase.index')->with('Success', 'Orden de compra actualizada correctamente.');
+        return redirect()->route('purchase.order.index')->with('Success', 'Orden de compra actualizada correctamente.');
     } catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->back()->withErrors($e->validator)->withInput();
     } catch (\Exception $e) {
@@ -371,40 +376,22 @@ class PurchaseOrderController extends Controller
     public function destroy(string $id)
     {
         try {
-            $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
-            $employee = $employees[0];
-            $imagen_employee = $employee->pena_imagen;
-            
-            if ($imagen_employee) {
-                if (Storage::disk('public')->exists($imagen_employee)) {
-                    Storage::disk('public')->delete($imagen_employee);
-                }
-            }
-            DB::delete('CALL sp_delete_empleado(?)', [$id]);
-            return redirect()->route('employee.index')->with('Success', 'empleado eliminado correctamente.');
+
+            DB::delete('CALL sp_delete_orden_compra(?)', [$id]);
+            return redirect()->route('purchase.order.index')->with('Success', 'orden de compra eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
             if ($e->getCode() == '23000') {
-                return redirect()->route('employee.index')
-                    ->with('Error', 'No se puede eliminar el empleado porque está relacionada con otras tablas');
+                return redirect()->route('purchase.order.index')
+                    ->with('Error', 'No se puede eliminar la orden de compra porque está relacionada con otras tablas');
             }
-            return redirect()->route('employee.index')
-                ->with('Error', 'Ocurrió un error al eliminar el empleado: ' . $e->getMessage());
+            return redirect()->route('purchase.order.index')
+                ->with('Error', 'Ocurrió un error al eliminar la orden de compra: ' . $e->getMessage());
         } catch (\Exception $e) {
-            return redirect()->route('employee.index')
-                ->with('Error', 'Ocurrió un error al eliminar el empleado: ' . $e->getMessage());
+            return redirect()->route('purchase.order.index')
+                ->with('Error', 'Ocurrió un error al eliminar la orden de compra: ' . $e->getMessage());
         }
     }
     
-    public function status(Request $request, string $id)
-    {
-        try {
-              // Llamar al SP para habilitar o deshabilitar la categoría
-            DB::update('CALL sp_status_empleado(?)', [$id]);
 
-            return redirect()->route('employee.index')->with('Success', 'empleado actualizado correctamente.');
-        } catch (\Exception $e) {
-            return redirect()->route('employee.index')->with('Error', 'Ocurrió un error al actualizar el empleado: ' . $e->getMessage());
-        }
-    }
 }

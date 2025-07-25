@@ -27,6 +27,7 @@ License: For each use you must have a valid license purchased only from above li
     <meta property="og:title" content="Metronic - The World's #1 Selling Bootstrap Admin Template by KeenThemes" />
     <meta property="og:url" content="https://keenthemes.com/metronic" />
     <meta property="og:site_name" content="Metronic by Keenthemes" />
+    @yield('meta')
     <link rel="canonical" href="http://preview.keenthemes.comdashboards/ecommerce.html" />
     <link rel="shortcut icon" href="{{ asset('media/logos/favicon.ico') }}" />
     <!--begin::Fonts(mandatory for all pages)-->
@@ -53,9 +54,14 @@ License: For each use you must have a valid license purchased only from above li
     data-kt-app-page-loading-enabled="true" data-kt-app-page-loading="on" data-kt-app-sidebar-minimize="on">
     <!--begin::Page loading(append to body)-->
     <div class="page-loader flex-column">
-        <span class="spinner-border text-primary" role="status"></span>
-        <span class="text-muted fs-6 fw-semibold mt-5">Cargando...</span>
-    </div>
+		<img alt="Logo" class="theme-light-show max-h-50px" src="{{asset('media/logos/ventapro_light.svg')}}">
+		<img alt="Logo" class="theme-dark-show max-h-50px" src="{{asset('media/logos/ventapro.svg')}}">
+
+		<div class="d-flex align-items-center mt-5">
+			<span class="spinner-border text-primary" role="status"></span>
+			<span class="text-muted fs-6 fw-semibold ms-5"> Cargando ...</span>
+		</div>
+	</div>
     <!--end::Page loading-->
     <!--begin::Theme mode setup on page load-->
     <script>
@@ -115,6 +121,7 @@ License: For each use you must have a valid license purchased only from above li
     <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/fslightbox/fslightbox.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/formrepeater/formrepeater.bundle.js') }}"></script>
+    
     <!--end::Global Javascript Bundle-->
     @stack('scripts')
     <!--end::Javascript-->

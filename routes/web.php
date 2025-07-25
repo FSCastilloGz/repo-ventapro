@@ -15,6 +15,9 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\KardexController;
 
 Route::middleware(['signin'])->group(function () {
     Route::get('/', [SignInController::class, 'index'])->name('signin.index');
@@ -112,15 +115,36 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/status-employee/{id}', [EmployeeController::class, 'status'])->name('employee.status');
 
         // Rutas para la gestion de orden de compra
-    Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.index');
-    Route::get('/create-purchase-order', [PurchaseOrderController::class, 'create'])->name('purchase.create');
-    Route::post('/store-purchase-order', [PurchaseOrderController::class, 'store'])->name('purchase.store');
-    Route::get('/edit-purchase-order/{id}', [PurchaseOrderController::class, 'edit'])->name('purchase.edit');
-    Route::post('/update-purchase-order/{id}', [PurchaseOrderController::class, 'update'])->name('purchase.update');
-    Route::get('/delete-purchase-order/{id}', [PurchaseOrderController::class, 'destroy'])->name('purchase.delete');
-    Route::get('/show-purchase-order/{id}', [PurchaseOrderController::class, 'show'])->name('purchase.show');
-    Route::get('/status-purchase-order/{id}', [PurchaseOrderController::class, 'status'])->name('purchase.status');
+    Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.order.index');
+    Route::get('/create-purchase-order', [PurchaseOrderController::class, 'create'])->name('purchase.order.create');
+    Route::post('/store-purchase-order', [PurchaseOrderController::class, 'store'])->name('purchase.order.store');
+    Route::get('/edit-purchase-order/{id}', [PurchaseOrderController::class, 'edit'])->name('purchase.order.edit');
+    Route::post('/update-purchase-order/{id}', [PurchaseOrderController::class, 'update'])->name('purchase.order.update');
+    Route::get('/delete-purchase-order/{id}', [PurchaseOrderController::class, 'destroy'])->name('purchase.order.delete');
+    Route::get('/show-purchase-order/{id}', [PurchaseOrderController::class, 'show'])->name('purchase.order.show');
 
+
+    // Rutas para la gestion de compra
+    Route::get('/purchase', [PurchaseController::class, 'index'])->name('purchase.index');
+    Route::get('/create-purchase', [PurchaseController::class, 'create'])->name('purchase.create');
+    Route::post('/store-purchase', [PurchaseController::class, 'store'])->name('purchase.store');
+    Route::get('/edit-purchase/{id}', [PurchaseController::class, 'edit'])->name('purchase.edit');
+    Route::post('/update-purchase/{id}', [PurchaseController::class, 'update'])->name('purchase.update');
+    Route::get('/delete-purchase/{id}', [PurchaseController::class, 'destroy'])->name('purchase.delete');
+    Route::get('/show-purchase/{id}', [PurchaseController::class, 'show'])->name('purchase.show');
+
+    // Rutas para la gestion de venta
+    Route::get('/sale', [SaleController::class, 'index'])->name('sale.index');
+    Route::get('/create-sale', [SaleController::class, 'create'])->name('sale.create');
+    Route::post('/store-sale', [SaleController::class, 'store'])->name('sale.store');
+    Route::get('/edit-sale/{id}', [SaleController::class, 'edit'])->name('sale.edit');
+    Route::post('/update-sale/{id}', [SaleController::class, 'update'])->name('sale.update');
+    Route::get('/delete-sale/{id}', [SaleController::class, 'destroy'])->name('sale.delete');
+    Route::get('/show-sale/{id}', [SaleController::class, 'show'])->name('sale.show');
+    Route::get('/sale/{id}/receipt-pdf', [SaleController::class, 'receiptPdf'])->name('sale.receipt');
+
+    // Rutas para la gestion de kardex
+    Route::get('/kardex', [KardexController::class, 'index'])->name('kardex.index');
 
 
 });

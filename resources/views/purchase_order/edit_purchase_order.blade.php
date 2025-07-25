@@ -36,7 +36,7 @@
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted"><a href="{{ route('purchase.index') }}"
+                            <li class="breadcrumb-item text-muted"><a href="{{ route('purchase.order.index') }}"
                                     class="text-muted text-hover-primary">Orden de compra</a></li>
                             <!--end::Item-->
                         </ul>
@@ -57,7 +57,7 @@
                 <div id="kt_app_content_container" class="app-container container-xxl">
                     <!--begin::Form-->
                     <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row"
-                        action="{{ route('purchase.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                        action="{{ route('purchase.order.update', ['id' => $id]) }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
                         @csrf <!--begin::Aside column-->
                         <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
@@ -443,10 +443,9 @@
                                     href="{{ route('purchase.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
-                                <button type="submit" id="kt_docs_formvalidation_text_submit"
-                                    class="btn btn-light-success">
+                                <button type="submit" id="kt_ecommerce_edit_order_submit" class="btn btn-light-success">
                                     <span class="indicator-label">Guardar cambios</span>
-                                    <span class="indicator-progress">Por favor espera...
+                                    <span class="indicator-progress">Espere por favor...
                                         <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
                                 </button>
                                 <!--end::Button-->
