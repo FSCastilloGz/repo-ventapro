@@ -5,7 +5,6 @@ use App\Http\Controllers\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ErrorController;
-use App\Http\Controllers\DasPosController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandController;
@@ -18,33 +17,49 @@ use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\KardexController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RolController;
+use App\Http\Controllers\UserController;
+
 
 Route::middleware(['signin'])->group(function () {
     Route::get('/', [SignInController::class, 'index'])->name('signin.index');
     Route::post('/authenticate', [SignInController::class, 'authentication'])->name('authentication.process');
 });
 
-Route::middleware(['administrator'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
-    Route::get('/pos', [DasPosController::class, 'index'])->name('daspos.index');
+Route::middleware(['user'])->group(function () {
+    //Ruta para el error
     Route::get('/error-404', [ErrorController::class, 'administrator'])->name('error');
-    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    
+    //Ruta para el panel principal
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+    
+    // Rutas para el POS
+    rutaConPermiso('ver_pos', '/pos', [PosController::class, 'index'], 'pos.index');
+    Route::post('/store-pos', [PosController::class, 'store'])->name('pos.store');
+    Route::get('/pos/{id}/receipt-pdf', [PosController::class, 'receiptPdf'])->name('pos.receipt');
+
+    // Rutas para el perfil
+    rutaConPermiso('ver_perfil', '/account/overview', [ProfileController::class, 'index'], 'profile.index');
+    Route::get('/account/setting', [ProfileController::class, 'setting'])->name('profile.setting');
+
 
     // Rutas para la gestión de categorías
-    Route::get('/categories', [CategoryController::class, 'index'])->name('category.index');
+    rutaConPermiso('ver_categoria', '/categories', [CategoryController::class, 'index'], 'category.index');
     Route::get('/show-category/{id}', [CategoryController::class, 'show'])->name('category.show');
-    Route::get('/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
+    // Route::get('/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
     Route::post('/update-category/{id}', [CategoryController::class, 'update'])->name('category.update');
-    Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
+    // Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
     Route::post('/store-category', [CategoryController::class, 'store'])->name('category.store');
     Route::get('/delete-category/{id}', [CategoryController::class, 'destroy'])->name('category.delete');
     Route::get('/status-category/{id}', [CategoryController::class, 'status'])->name('category.status');
+    rutaConPermiso('crear_categoria', '/create-category', [CategoryController::class, 'create'], 'category.create');
+    rutaConPermiso('Editar Categoría', '/edit-category/{id}', [CategoryController::class, 'edit'], 'category.edit');
 
-    // Rutas para la gestión de productos
-    Route::get('/products', [ProductController::class, 'index'])->name('product.index');
 
     // Rutas para la gestión de marcas
-    Route::get('/brands', [BrandController::class, 'index'])->name('brand.index');
+    rutaConPermiso('ver_marca', '/brands', [BrandController::class, 'index'], 'brand.index');
     Route::get('/create-brand', [BrandController::class, 'create'])->name('brand.create');
     Route::post('/store-brand', [BrandController::class, 'store'])->name('brand.store');
     Route::get('/edit-brand/{id}', [BrandController::class, 'edit'])->name('brand.edit');
@@ -54,7 +69,7 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/show-brand/{id}', [BrandController::class, 'show'])->name('brand.show');
 
     // Rutas para la gestión de presentaciones
-    Route::get('/presentations', [PresentationController::class, 'index'])->name('presentation.index');
+    rutaConPermiso('ver_presentacion', '/presentations', [PresentationController::class, 'index'], 'presentation.index');
     Route::get('/create-presentation', [PresentationController::class, 'create'])->name('presentation.create');
     Route::post('/store-presentation', [PresentationController::class, 'store'])->name('presentation.store');
     Route::get('/edit-presentation/{id}', [PresentationController::class, 'edit'])->name('presentation.edit');
@@ -64,7 +79,7 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/status-presentation/{id}', [PresentationController::class, 'status'])->name('presentation.status');
 
     // Rutas para la gestion de productos
-    Route::get('/products', [ProductController::class, 'index'])->name('product.index');
+    rutaConPermiso('ver_producto', '/products', [ProductController::class, 'index'], 'product.index');
     Route::get('/create-product', [ProductController::class, 'create'])->name('product.create');
     Route::post('/store-product', [ProductController::class, 'store'])->name('product.store');
     Route::get('/edit-product/{id}', [ProductController::class, 'edit'])->name('product.edit');
@@ -74,7 +89,7 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/status-product/{id}', [ProductController::class, 'status'])->name('product.status');
 
     // Rutas para la gestion de proveedores
-    Route::get('/providers', [ProviderController::class, 'index'])->name('provider.index');
+    rutaConPermiso('ver_proveedor', '/providers', [ProviderController::class, 'index'], 'provider.index');
     Route::get('/create-natural-provider', [ProviderController::class, 'create_natural'])->name('provider.natural.create');
     Route::get('/create-legal-provider', [ProviderController::class, 'create_legal'])->name('provider.legal.create');
     Route::post('/store-natural-provider', [ProviderController::class, 'store_natural'])->name('provider.natural.store');
@@ -89,7 +104,7 @@ Route::middleware(['administrator'])->group(function () {
 
 
     // Rutas para la gestion de clientes
-    Route::get('/customers', [CustomerController::class, 'index'])->name('customer.index');
+    rutaConPermiso('ver_cliente', '/customers', [CustomerController::class, 'index'], 'customer.index');
     Route::get('/create-natural-customer', [CustomerController::class, 'create_natural'])->name('customer.natural.create');
     Route::get('/create-legal-customer', [CustomerController::class, 'create_legal'])->name('customer.legal.create');
     Route::post('/store-natural-customer', [CustomerController::class, 'store_natural'])->name('customer.natural.store');
@@ -105,7 +120,7 @@ Route::middleware(['administrator'])->group(function () {
 
     
     // Rutas para la gestion de empleados
-    Route::get('/employees', [EmployeeController::class, 'index'])->name('employee.index');
+    rutaConPermiso('ver_empleado', '/employees', [EmployeeController::class, 'index'], 'employee.index');
     Route::get('/create-natural-employee', [EmployeeController::class, 'create'])->name('employee.create');
     Route::post('/store-natural-employee', [EmployeeController::class, 'store'])->name('employee.store');
     Route::get('/edit-natural-employee/{id}', [EmployeeController::class, 'edit'])->name('employee.edit');
@@ -114,8 +129,8 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/show-employee/{id}', [EmployeeController::class, 'show'])->name('employee.show');
     Route::get('/status-employee/{id}', [EmployeeController::class, 'status'])->name('employee.status');
 
-        // Rutas para la gestion de orden de compra
-    Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.order.index');
+    // Rutas para la gestion de orden de compra
+    rutaConPermiso('ver_orden_compra', '/purchase-orders', [PurchaseOrderController::class, 'index'], 'purchase.order.index');
     Route::get('/create-purchase-order', [PurchaseOrderController::class, 'create'])->name('purchase.order.create');
     Route::post('/store-purchase-order', [PurchaseOrderController::class, 'store'])->name('purchase.order.store');
     Route::get('/edit-purchase-order/{id}', [PurchaseOrderController::class, 'edit'])->name('purchase.order.edit');
@@ -125,7 +140,7 @@ Route::middleware(['administrator'])->group(function () {
 
 
     // Rutas para la gestion de compra
-    Route::get('/purchase', [PurchaseController::class, 'index'])->name('purchase.index');
+    rutaConPermiso('ver_compra', '/purchase', [PurchaseController::class, 'index'], 'purchase.index');
     Route::get('/create-purchase', [PurchaseController::class, 'create'])->name('purchase.create');
     Route::post('/store-purchase', [PurchaseController::class, 'store'])->name('purchase.store');
     Route::get('/edit-purchase/{id}', [PurchaseController::class, 'edit'])->name('purchase.edit');
@@ -134,7 +149,7 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/show-purchase/{id}', [PurchaseController::class, 'show'])->name('purchase.show');
 
     // Rutas para la gestion de venta
-    Route::get('/sale', [SaleController::class, 'index'])->name('sale.index');
+    rutaConPermiso('ver_venta', '/sale', [SaleController::class, 'index'], 'sale.index');
     Route::get('/create-sale', [SaleController::class, 'create'])->name('sale.create');
     Route::post('/store-sale', [SaleController::class, 'store'])->name('sale.store');
     Route::get('/edit-sale/{id}', [SaleController::class, 'edit'])->name('sale.edit');
@@ -144,15 +159,39 @@ Route::middleware(['administrator'])->group(function () {
     Route::get('/sale/{id}/receipt-pdf', [SaleController::class, 'receiptPdf'])->name('sale.receipt');
 
     // Rutas para la gestion de kardex
-    Route::get('/kardex', [KardexController::class, 'index'])->name('kardex.index');
+    rutaConPermiso('ver_kardex', '/kardex', [KardexController::class, 'index'], 'kardex.index');
+    Route::get('/kardex/{id}', [KardexController::class, 'show']);
+
+    // Rutas para la gestion de configuracion
+    rutaConPermiso('ver_ajuste', '/setting', [SettingController::class, 'index'], 'setting.index');
+    Route::post('/update-setting', [SettingController::class, 'update'])->name('setting.update');
+
+    // Rutas para la gestion de usuarios
+    rutaConPermiso('ver_usuario', '/user', [UserController::class, 'index'], 'user.index');
+    Route::get('/create-user', [UserController::class, 'create'])->name('user.create');
+    Route::post('/store-user', [UserController::class, 'store'])->name('user.store');
+    Route::get('/edit-user/{id}', [UserController::class, 'edit'])->name('user.edit');
+    Route::post('/update-user/{id}', [UserController::class, 'update'])->name('user.update');
+    Route::get('/delete-user/{id}', [UserController::class, 'destroy'])->name('user.delete');
+    Route::get('/show-user/{id}', [UserController::class, 'show'])->name('user.show');
+
+    // Rutas para la gestion de permisos
+    rutaConPermiso('ver_permiso', '/permission', [PermissionController::class, 'index'], 'permission.index');
+
+    // Rutas para la gestion de rol
+    rutaConPermiso('ver_rol', '/rol', [RolController::class, 'index'], 'rol.index');
+    Route::get('/create-rol', [RolController::class, 'create'])->name('rol.create');
+    Route::post('/store-rol', [RolController::class, 'store'])->name('rol.store');
+    Route::get('/edit-rol/{id}', [RolController::class, 'edit'])->name('rol.edit');
+    Route::post('/update-rol/{id}', [RolController::class, 'update'])->name('rol.update');
+    Route::get('/delete-rol/{id}', [RolController::class, 'destroy'])->name('rol.delete');
+    Route::get('/show-rol/{id}', [RolController::class, 'show'])->name('rol.show');
+    Route::get('/status-rol/{id}', [RolController::class, 'status'])->name('rol.status');
+
 
 
 });
 
-Route::middleware(['seller'])->group(function () {
-    Route::get('/seller/pos', [PosController::class, 'index'])->name('pos.index');
-    Route::get('/seller/error-404', [ErrorController::class, 'seller'])->name('seller.error');
-});
 
 // Ruta de cerrar sesión
 Route::get('/process/logout', [SignInController::class, 'logout'])->name('logout.process');
@@ -160,12 +199,7 @@ Route::get('/process/logout', [SignInController::class, 'logout'])->name('logout
 // Manejo de rutas mal escrito
 Route::fallback(function () {
     if (Session::has('rol')) {
-        $rol = Session::get('rol');
-        if ($rol === 'Administrador') {
-            return redirect()->route('error');
-        } elseif ($rol === 'Vendedor') {
-            return redirect()->route('seller.error');
-        }
+        return redirect()->route('error');
     } else {
         return redirect()->route('signin.index');
     }

@@ -82,7 +82,7 @@ class SaleController extends Controller
                                    // Validar la imagen
 
             // Llamar al SP para insertar venta
-            $results = DB::select('CALL sp_insert_venta(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)', [
+            $results = DB::select('CALL sp_insert_venta(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)', [
                 $date,
                 $grand_total,
                 $igv_amount,
@@ -98,10 +98,13 @@ class SaleController extends Controller
                 $paymentMethodId,
                 $file_comprobante,
                 1,
-                0
+                0,
+                1
             ]);
 
            $lastVentaId = $results[0]->last_venta_id;
+            $fecha = date('Y-m-d');
+
 
             // Insertar los productos asociados de venta
             foreach ($products as $product) {
@@ -112,6 +115,29 @@ class SaleController extends Controller
                     $product['price'],
                     $product['subtotal'],
                 ]);
+
+                    $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                    $producto = $productos[0];
+                    $producto_estante = $producto->stock_estante;
+                    $producto_almacen = $producto->stock_almacen;
+                    $total_stock =  $producto_estante - $product['quantity'];
+                    $subtotal = $product['quantity'] * $product['price'];
+
+                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                        $product['id'],
+                        'Venta',
+                        $fecha,
+                        'Venta de producto',
+                        null,
+                        $product['quantity'],
+                        $total_stock,
+                        $product['price'],
+                        $subtotal,
+                        $paymentMethodId,
+                        $id_actor,
+                        $lastVentaId,
+                        null,
+                    ]);
             }
 
             return redirect()->route('sale.index')->with('Success', 'Venta creada correctamente.');
@@ -365,6 +391,9 @@ class SaleController extends Controller
 
         // Eliminar productos actuales de esa venta para hacer una actualización limpia
         DB::statement('CALL sp_delete_producto_por_venta(?)', [$id]);
+        DB::statement('CALL sp_delete_venta_kardex(?)', [$id]);
+
+        $fecha = date('Y-m-d');
 
         // Insertar los productos actualizados
         foreach ($products as $product) {
@@ -375,6 +404,29 @@ class SaleController extends Controller
                 $product['price'],
                 $product['subtotal'],
             ]);
+
+                    $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                    $producto = $productos[0];
+                    $producto_estante = $producto->stock_estante;
+                    $producto_almacen = $producto->stock_almacen;
+                    $total_stock =  $producto_estante - $product['quantity'];
+                    $subtotal = $product['quantity'] * $product['price'];
+
+                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                        $product['id'],
+                        'Venta',
+                        $fecha,
+                        'Venta de producto',
+                        null,
+                        $product['quantity'],
+                        $total_stock,
+                        $product['price'],
+                        $subtotal,
+                        $paymentMethodId,
+                        $id_actor,
+                        $id,
+                        null,
+                    ]);
         }
 
         return redirect()->route('sale.index')->with('Success', 'Venta actualizada correctamente.');
@@ -425,6 +477,7 @@ class SaleController extends Controller
 
 
             DB::delete('CALL sp_delete_venta(?)', [$id]);
+            DB::delete('CALL sp_delete_venta_kardex(?)', [$id]);
             return redirect()->route('sale.index')->with('Success', 'Compra eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)

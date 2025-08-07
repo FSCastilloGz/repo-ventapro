@@ -63,6 +63,9 @@ class ProductController extends Controller
             ]
         );
 
+                    $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
+
+
             $imagen_product = $request->file('avatar');
             $nombre_product = $request->input('product_name');
             $descripcion_product = $request->input('product_description');
@@ -88,7 +91,7 @@ class ProductController extends Controller
 
             
             // Llamar al SP para insertar el producto
-            DB::insert('CALL sp_insert_producto(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            $results =DB::select('CALL sp_insert_producto(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $imagen_product,
                 $nombre_product,
                 $descripcion_product,
@@ -106,8 +109,28 @@ class ProductController extends Controller
                 $category_product,
                 $presentation_product,
             ]);
-            
 
+            $fecha = date('Y-m-d');
+            $lastProductoId = $results[0]->last_producto_id;
+            $total_stock = $shelf_product + $warehouse_product;
+            $subtotal = $total_stock * $price_product;
+
+            DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $lastProductoId,
+                'Apertura',
+                $fecha,
+                'Apertura de producto',
+                null,
+                null,
+                $total_stock,
+                $price_product,
+                $subtotal,
+                null,
+                $id_actor,
+                null,
+                null
+
+            ]);
 
             return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
     }
@@ -244,6 +267,9 @@ class ProductController extends Controller
             ]
         );
 
+                            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
+
+
             $imagen_product = $request->file('avatar');
             $nombre_product = $request->input('product_name');
             $descripcion_product = $request->input('product_description');
@@ -264,6 +290,8 @@ class ProductController extends Controller
             $products = DB::select('CALL sp_show_producto(?)', [$id]);
             $product = $products[0];
             $imagen_producto = $product->imagen;
+            $stock_total_product = $product->stock_total;
+            $precio_product = $product->precio;
 
             $removeImage = $request->input('avatar_remove');
             // Si el usuario marcó para eliminar la imagen existente
@@ -306,6 +334,32 @@ class ProductController extends Controller
                 $presentation_product,
             ]);
 
+            $fecha = date('Y-m-d');
+            $total_stock = $shelf_product + $warehouse_product;
+            
+            if ($stock_total_product != $total_stock || $precio_product != $price_product) {
+                $subtotal = $total_stock * $price_product;
+                # code...
+                DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $id,
+                    'Ajuste',
+                    $fecha,
+                    'Ajuste de producto',
+                    null,
+                    null,
+                    $total_stock,
+                    $price_product,
+                    $subtotal,
+                    null,
+                    $id_actor,
+                    null,
+                    null
+    
+                ]);
+            }
+
+
+
             return redirect()->route('product.index')->with('Success', 'Producto editado correctamente.');
     }
     catch (\Illuminate\Validation\ValidationException $e) {
@@ -334,6 +388,7 @@ class ProductController extends Controller
                 }
             }
             DB::delete('CALL sp_delete_producto(?)', [$id]);
+            DB::delete('CALL sp_delete_kardex(?)', [$id]);
 
             return redirect()->route('product.index')->with('Success', 'Producto eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {

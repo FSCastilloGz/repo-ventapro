@@ -302,6 +302,23 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
+                                                        <label class="required form-label">Cargo</label>
+                                                        <!--end::Label-->
+                                                        <!--begin::Input-->
+                                                        <input type="text" name="cargo"
+                                                            class="form-control form-control-solid mb-2"
+                                                            placeholder="Correo electronico del empleado"
+                                                            value="{{ $empleado_cargo }}" readonly />
+                                                        <!--end::Input-->
+                                                        <!--begin::Description-->
+                                                        {{-- <div class="text-muted fs-7">A product name is required and recommended
+                                                            to be unique.</div> --}}
+                                                        <!--end::Description-->
+                                                    </div>
+                                                    <!--end::Input group-->
+                                                    <!--begin::Input group-->
+                                                    <div class="mb-10 fv-row">
+                                                        <!--begin::Label-->
                                                         <label class="required form-label">Correo electronico del
                                                             empleado</label>
                                                         <!--end::Label-->

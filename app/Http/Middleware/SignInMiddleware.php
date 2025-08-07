@@ -16,13 +16,10 @@ class SignInMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Session::has('rol')) {
-            $rol = Session::get('rol');
-            if ($rol === 'Administrador') {
+        if (Session::has('estado')) {
+            $estado = Session::get('estado');
+            if ($estado === 1) {
                 return redirect()->route('dashboard.index')->with('notification', 'denied');
-            }
-            if ($rol === 'Vendedor') {
-                return redirect()->route('pos.index')->with('notification', 'denied');
             }
         }
         $response = $next($request);

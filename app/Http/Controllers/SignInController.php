@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use App\Models\UsuarioExtendido;
+use Illuminate\Support\Facades\Auth;
 
 class SignInController extends Controller
 {
@@ -45,6 +47,16 @@ class SignInController extends Controller
             // Verificar la contraseña usando Hash::check
             if (Hash::check($password, $datos[0]->contrasena)) {
                 // Login exitoso
+                    $idUsuario = $datos[0]->id_usuario;
+                    $permisos = DB::select('CALL sp_obtener_permisos_usuario(?)', [$idUsuario]);
+                    $permisos = collect($permisos)->pluck('nombre_permiso')->toArray();
+
+                    $usuario = new UsuarioExtendido();
+                    $usuario->id = $idUsuario;
+                    $usuario->setPermisos($permisos);
+                    
+
+
                 $sessionData = [
                     'id_actor' => $datos[0]->id_usuario,
                     'usuario' => $datos[0]->usuario,
@@ -52,16 +64,31 @@ class SignInController extends Controller
                     'rol' => $datos[0]->rol,
                     'nombre' => $datos[0]->nombre,
                     'apellido' => $datos[0]->apellido_paterno,
+                    'estado' => $datos[0]->estado,
+                    'permisos' => $permisos,
+                    'usu' => $usuario,
+
+
                 ];
                 $request->session()->put($sessionData);
-
+                $fecha = now();
+                $ipUsuario = $request->ip();
+                DB::insert('CALL sp_insert_sesion(?,?,?,?,?)',[
+                    $datos[0]->id_usuario,
+                    $fecha,
+                    null,
+                    $ipUsuario,
+                    null,
+                ]);
                 // Redirigir según el rol del usuario
-                switch ($datos[0]->rol) {
-                    case 'Administrador':
-                        return redirect()->route('dashboard.index')->with('notification', 'success');
-                    case 'Vendedor':
-                        return redirect()->route('pos.index')->with('notification', 'success');
-                }
+                // switch ($datos[0]->rol) {
+                //     case 'Administrador':
+                //         return redirect()->route('dashboard.index')->with('notification', 'success');
+                //     case 'Vendedor':
+                //         return redirect()->route('pos.index')->with('notification', 'success');
+                // }
+                return redirect()->route('dashboard.index');
+
             }
         }
 
@@ -74,6 +101,7 @@ class SignInController extends Controller
      */
     public function logout(Request $request)
     {
+        Auth::logout();
         $request->session()->flush();
         $request->session()->regenerateToken();
         return redirect()->route('signin.index');

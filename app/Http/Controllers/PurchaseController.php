@@ -85,7 +85,7 @@ class PurchaseController extends Controller
 
 
             // Llamar al SP para insertar compra
-            $results = DB::select('CALL sp_insert_compra(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)', [
+            $results = DB::select('CALL sp_insert_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $date,
                 $grand_total,
                 $igv_amount,
@@ -101,10 +101,13 @@ class PurchaseController extends Controller
                 $paymentMethodId,
                 $file_comprobante,
                 1,
-                0
+                0,
+                1
             ]);
 
-           $lastCompraId = $results[0]->last_compra_id;
+            $lastCompraId = $results[0]->last_compra_id;
+            $fecha = date('Y-m-d');
+
 
             // Insertar los productos asociados de compra
             foreach ($products as $product) {
@@ -117,6 +120,106 @@ class PurchaseController extends Controller
                     $product['price'],
                     $product['subtotal'],
                 ]);
+                if ($product['provider_id_bonus'] != null) {
+                    if ($product['id'] == $product['provider_id_bonus']) {
+                        $total_cantidad = $product['quantity_bonus'] + $product['quantity'];
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $total_cantidad + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto con ' . $product['quantity_bonus'] . ' bonus extra',
+                            $total_cantidad,
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+                    }else{
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity'] + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto',
+                            $product['quantity'],
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+
+
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['provider_id_bonus']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity_bonus'] + $producto_estante + $producto_almacen;
+
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['provider_id_bonus'],
+                            'Bonus',
+                            $fecha,
+                            $product['quantity_bonus'] . ' bonus de compra',
+                            $product['quantity_bonus'],
+                            null,
+                            $total_stock,
+                            null,
+                            null,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+                    }
+                }
+                else {
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity'] + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto',
+                            $product['quantity'],
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+                }
+
+
+
             }
 
             return redirect()->route('purchase.index')->with('Success', 'Compra creada correctamente.');
@@ -352,7 +455,7 @@ class PurchaseController extends Controller
 
         if ($estado_purchase === 1){
             // Llamar al SP para actualizar compra
-            DB::statement('CALL sp_update_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            DB::statement('CALL sp_update_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $id,
                 $date,
                 $grand_total,
@@ -369,12 +472,15 @@ class PurchaseController extends Controller
                 $paymentMethodId,
                 $file_comprobante,
                 1,
-                0
+                0,
+                1
             ]);
             
             // Eliminar productos actuales de esa compra para hacer una actualización limpia
             DB::statement('CALL sp_delete_producto_por_compra(?)', [$id]);
-    
+            DB::statement('CALL sp_delete_compra_kardex(?)', [$id]);
+            $fecha = date('Y-m-d');
+
             // Insertar los productos actualizados
             foreach ($products as $product) {
                 DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
@@ -386,12 +492,109 @@ class PurchaseController extends Controller
                     $product['price'],
                     $product['subtotal'],
                 ]);
+                                if ($product['provider_id_bonus'] != null) {
+                    if ($product['id'] == $product['provider_id_bonus']) {
+                        $total_cantidad = $product['quantity_bonus'] + $product['quantity'];
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $total_cantidad + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto con ' . $product['quantity_bonus'] . ' bonus extra',
+                            $total_cantidad,
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $id
+                        ]);
+                    }else{
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity'] + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto',
+                            $product['quantity'],
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $id
+                        ]);
+
+
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['provider_id_bonus']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity_bonus'] + $producto_estante + $producto_almacen;
+
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['provider_id_bonus'],
+                            'Bonus',
+                            $fecha,
+                            $product['quantity_bonus'] . ' bonus de compra',
+                            $product['quantity_bonus'],
+                            null,
+                            $total_stock,
+                            null,
+                            null,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $id
+                        ]);
+                    }
+                }
+                else {
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity'] + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto',
+                            $product['quantity'],
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $id
+                        ]);
+                }
             }
             
         }
         else{
             // Llamar al SP para insertar compra
-            $results = DB::select('CALL sp_insert_active_compra(?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)', [
+            $results = DB::select('CALL sp_insert_active_compra( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $id,
                 $date,
                 $grand_total,
@@ -408,10 +611,13 @@ class PurchaseController extends Controller
                 $paymentMethodId,
                 $file_comprobante,
                 1,
+                1,
                 1
             ]);
 
            $lastCompraId = $results[0]->last_compra_id;
+            $fecha = date('Y-m-d');
+
 
             // Insertar los productos asociados de compra
             foreach ($products as $product) {
@@ -424,6 +630,104 @@ class PurchaseController extends Controller
                     $product['price'],
                     $product['subtotal'],
                 ]);
+
+                                if ($product['provider_id_bonus'] != null) {
+                    if ($product['id'] == $product['provider_id_bonus']) {
+                        $total_cantidad = $product['quantity_bonus'] + $product['quantity'];
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $total_cantidad + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto con ' . $product['quantity_bonus'] . ' bonus extra',
+                            $total_cantidad,
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+                    }else{
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity'] + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto',
+                            $product['quantity'],
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+
+
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['provider_id_bonus']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity_bonus'] + $producto_estante + $producto_almacen;
+
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['provider_id_bonus'],
+                            'Bonus',
+                            $fecha,
+                            $product['quantity_bonus'] . ' bonus de compra',
+                            $product['quantity_bonus'],
+                            null,
+                            $total_stock,
+                            null,
+                            null,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+                    }
+                }
+                else {
+                        $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                        $producto = $productos[0];
+                        $producto_estante = $producto->stock_estante;
+                        $producto_almacen = $producto->stock_almacen;
+                        $total_stock = $product['quantity'] + $producto_estante + $producto_almacen;
+                        $subtotal = $product['quantity'] * $product['price'];
+    
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $product['id'],
+                            'Compra',
+                            $fecha,
+                            'Compra de producto',
+                            $product['quantity'],
+                            null,
+                            $total_stock,
+                            $product['price'],
+                            $subtotal,
+                            $paymentMethodId,
+                            $id_actor,
+                            null,
+                            $lastCompraId
+                        ]);
+                }
             }
         }
 
@@ -459,6 +763,8 @@ class PurchaseController extends Controller
 
 
             DB::delete('CALL sp_delete_compra(?)', [$id]);
+            DB::statement('CALL sp_delete_compra_kardex(?)', [$id]);
+
             return redirect()->route('purchase.index')->with('Success', 'Compra eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)

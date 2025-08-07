@@ -323,6 +323,22 @@
                                                 <!--begin::Input group-->
                                                 <div class="mb-10 fv-row">
                                                     <!--begin::Label-->
+                                                    <label class=" form-label">Cargo</label>
+                                                    <!--end::Label-->
+                                                    <!--begin::Input-->
+                                                    <input type="text" name="cargo"
+                                                        class="form-control form-control-solid mb-2"
+                                                        placeholder="Cargo" value="" />
+                                                    <!--end::Input-->
+                                                    <!--begin::Description-->
+                                                    {{-- <div class="text-muted fs-7">A product name is required and recommended
+                                                            to be unique.</div> --}}
+                                                    <!--end::Description-->
+                                                </div>
+                                                <!--end::Input group-->
+                                                <!--begin::Input group-->
+                                                <div class="mb-10 fv-row">
+                                                    <!--begin::Label-->
                                                     <label class=" form-label">Correo electronico</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
@@ -698,6 +714,19 @@
                                 min: 3,
                                 max: 24,
                                 message: 'El nombre  debe tener entre 3 y 24 caracteres'
+                            },
+
+                        }
+                    },
+                    'cargo': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+                            stringLength: {
+                                min: 3,
+                                max: 100,
+                                message: 'El cargo  debe tener entre 3 y 100 caracteres'
                             },
 
                         }

@@ -59,7 +59,8 @@
                     <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row"
                         action="{{ route('sale.update', ['id' => $id]) }}" method="POST" autocomplete="off"
                         enctype="multipart/form-data">
-                        @csrf <!--begin::Aside column-->
+                        @csrf 
+                        <!--begin::Aside column-->
                         <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
                             <!--begin::Order details-->
                             <div class="card card-flush py-4">

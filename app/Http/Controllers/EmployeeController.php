@@ -51,6 +51,7 @@ class EmployeeController extends Controller
                 'lastname_matern' => 'nullable|string|max:30',
                 'type_document' => 'nullable',
                 'number_document' => 'nullable|string|max:30|unique:actores,numero_documento',
+                'cargo' => 'required|string|max:100',
                 'email' => 'nullable|string|max:50',
                 'sex' => 'nullable',
                 'date_birthday'=> 'nullable',
@@ -77,6 +78,7 @@ class EmployeeController extends Controller
             $last_name_matern_employee = $request->input('lastname_matern');
             $type_document_employee = $request->input('type_document');
             $number_document_employee = $request->input('number_document');
+            $cargo_employee = $request->input('cargo');
             $email_employee = $request->input('email');
             $sex_employee = $request->input('sex');
             $date_birthday_raw = $request->input('date_birthday');
@@ -103,7 +105,7 @@ class EmployeeController extends Controller
 
 
             // Llamar al SP para insertar el empleado
-            DB::insert('CALL sp_insert_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            DB::insert('CALL sp_insert_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $imagen_employee,
                 $name_employee,
                 $last_name_patern_employee,
@@ -112,6 +114,7 @@ class EmployeeController extends Controller
                 $date_birthday_employee,
                 $email_employee,
                 $status_employee,
+                $cargo_employee,
                 $type_document_employee,
                 $number_document_employee,
                 $phone_employee,
@@ -162,6 +165,7 @@ class EmployeeController extends Controller
             $empleado_denominacion_sexo = $employee->denominacion_sexo;
             $empleado_fecha_nacimiento = $employee->fecha_nacimiento;
             $empleado_pena_correo_electronico = $employee->pena_correo_electronico;
+            $empleado_cargo = $employee->cargo;
             $empleado_detalle_via = $employee->detalle_via;
             $empleado_numero = $employee->numero;
             $empleado_denominacion_via = $employee->denominacion_via;
@@ -194,6 +198,7 @@ class EmployeeController extends Controller
             'empleado_distrito', 
             'empleado_numero_telefono', 
             'empleado_operador', 
+            'empleado_cargo',
             ));
         } catch (\Exception $e) {
             return redirect()->route('employee.index')->with('Error', 'Error al obtener el empleado: ' . $e->getMessage());
@@ -229,6 +234,7 @@ class EmployeeController extends Controller
             $empleado_pena_correo_electronico = $employee->pena_correo_electronico;
             $empleado_detalle_via = $employee->detalle_via;
             $empleado_numero = $employee->numero;
+            $empleado_cargo = $employee->cargo;
 
             $empleado_id_denominacion_via = $employee->id_tipo_via;
             $empleado_denominacion_via = $employee->denominacion_via;
@@ -277,6 +283,8 @@ class EmployeeController extends Controller
             'types_vias', 
             'types_zonas', 
             'sexs', 
+            'empleado_cargo',
+
             ));
         } catch (\Exception $e) {
             return redirect()->back()->with('Error', 'Ocurrió un error inesperado: ' . $e->getMessage());
@@ -306,6 +314,7 @@ class EmployeeController extends Controller
                 'lastname_matern' => 'nullable|string|max:30',
                 'type_document' => 'nullable',
                 'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_employee . ',id_actor',
+                'cargo' => 'required|string|max:100',
                 'email' => 'nullable|string|max:50',
                 'sex' => 'nullable',
                 'date_birthday'=> 'nullable',
@@ -332,6 +341,7 @@ class EmployeeController extends Controller
             $last_name_matern_employee = $request->input('lastname_matern');
             $type_document_employee = $request->input('type_document');
             $number_document_employee = $request->input('number_document');
+            $cargo_employee = $request->input('cargo');
             $email_employee = $request->input('email');
             $sex_employee = $request->input('sex');
             $date_birthday_raw = $request->input('date_birthday');
@@ -376,7 +386,7 @@ class EmployeeController extends Controller
 
 
             // Llamar al SP para insertar el empleado
-            DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $id,
                 $imagen_employee,
                 $name_employee,
@@ -386,6 +396,7 @@ class EmployeeController extends Controller
                 $date_birthday_employee,
                 $email_employee,
                 $status_employee,
+                $cargo_employee,
                 $type_document_employee,
                 $number_document_employee,
                 $phone_employee,

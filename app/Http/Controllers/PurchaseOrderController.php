@@ -78,7 +78,7 @@ class PurchaseOrderController extends Controller
             $products = $request->input('products');
 
             // Llamar al SP para insertar la orden de compra
-            $results = DB::select('CALL sp_insert_orden_compra(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            $results = DB::select('CALL sp_insert_orden_compra(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $date,
                 $grand_total,
                 $igv_amount,
@@ -94,7 +94,8 @@ class PurchaseOrderController extends Controller
                 $paymentMethodId,
                 null,
                 0,
-                0
+                0,
+                1
             ]);
 
            $lastCompraId = $results[0]->last_compra_id;
@@ -324,7 +325,7 @@ class PurchaseOrderController extends Controller
         $products = $request->input('products');
 
         // Llamar al SP para actualizar la orden de compra
-        DB::statement('CALL sp_update_orden_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+        DB::statement('CALL sp_update_orden_compra(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)', [
             $id,
             $date,
             $grand_total,
@@ -341,7 +342,8 @@ class PurchaseOrderController extends Controller
             $paymentMethodId,
             null,
             0,
-            0
+            0,
+            1
         ]);
 
         // Eliminar productos actuales de esa compra para hacer una actualización limpia

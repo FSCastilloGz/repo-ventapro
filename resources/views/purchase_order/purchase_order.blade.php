@@ -28,7 +28,7 @@
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted">Inventario</li>
+                            <li class="breadcrumb-item text-muted">Compras</li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->
@@ -36,55 +36,6 @@
                     <!--end::Page title-->
                     <!--begin::Actions-->
                     <div class="d-flex align-items-center gap-2 gap-lg-3">
-                        <!--begin::Secondary button-->
-                        <!--end::Secondary button-->
-                        <!--begin::Primary button-->
-                        <!--begin::Export dropdown-->
-                        <button type="button" class="btn btn-sm fw-bold btn-light-info" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i>
-                            Exportar
-                        </button>
-                        <!--begin::Menu-->
-                        <div id="kt_datatable_example_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <!--begin::Menu item-->
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">
-                                    Copiar al portapapeles
-                                </a>
-                            </div>
-                            <!--end::Menu item-->
-                            <!--begin::Menu item-->
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">
-                                    Exportar como Excel
-                                </a>
-                            </div>
-                            <!--end::Menu item-->
-                            <!--begin::Menu item-->
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">
-                                    Exportar como CSV
-                                </a>
-                            </div>
-                            <!--end::Menu item-->
-                            <!--begin::Menu item-->
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">
-                                    Exportar como PDF
-                                </a>
-                            </div>
-                            <!--end::Menu item-->
-                        </div>
-                        <!--end::Menu-->
-                        <!--end::Export dropdown-->
-                        <!--begin::Hide default export buttons-->
-                        <div id="kt_datatable_example_buttons" class="d-none"></div>
-                        <!--end::Hide default export buttons->
-                                                        <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
                 </div>
@@ -109,101 +60,155 @@
                                     </i>
                                     <input type="text" data-kt-filter="search"
                                         class="form-control form-control-solid w-250px ps-12"
-                                        placeholder="Buscar orden de compra" />
+                                        placeholder="Buscar" />
                                 </div>
                                 <!--end::Search-->
                             </div>
                             <!--end::Card title-->
                             <!--begin::Toolbar-->
                             <div class="d-flex justify-content-end" data-kt-docs-table-toolbar="base">
-                                <!--begin::Filter-->
-                                <button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-filter fs-2"><span class="path1"></span><span
-                                            class="path2"></span></i> Filtrar
-                                </button>
-                                <!--begin::Menu 1-->
-                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                    id="kt-toolbar-filter" style="">
-                                    <!--begin::Header-->
-                                    <div class="px-7 py-5">
-                                        <div class="fs-4 text-gray-900 fw-bold">Opciones de filtro</div>
-                                    </div>
-                                    <!--end::Header-->
+                                <div class="btn-dos">
+                                    <!--begin::Filter-->
+                                    <button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click"
+                                        data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-filter fs-2"><span class="path1"></span><span
+                                                class="path2"></span></i> Filtrar
+                                    </button>
+                                    <!--begin::Menu 1-->
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter" style="">
+                                        <!--begin::Header-->
+                                        <div class="px-7 py-5">
+                                            <div class="fs-4 text-gray-900 fw-bold">Opciones de filtro</div>
+                                        </div>
+                                        <!--end::Header-->
 
-                                    <!--begin::Separator-->
-                                    <div class="separator border-gray-200"></div>
-                                    <!--end::Separator-->
+                                        <!--begin::Separator-->
+                                        <div class="separator border-gray-200"></div>
+                                        <!--end::Separator-->
 
-                                    <!--begin::Content-->
-                                    <div class="px-7 py-5">
-                                        <!--begin::Input group-->
-                                        <div class="mb-10">
-                                            <!--begin::Label-->
-                                            <label class="form-label fs-5 fw-semibold mb-3">Tipo de estado:</label>
-                                            <!--end::Label-->
+                                        <!--begin::Content-->
+                                        <div class="px-7 py-5">
+                                            <!--begin::Input group-->
+                                            <div class="mb-10">
+                                                <!--begin::Label-->
+                                                <label class="form-label fs-5 fw-semibold mb-3">Tipo de estado:</label>
+                                                <!--end::Label-->
 
-                                            <!--begin::Options-->
-                                            <div class="d-flex flex-column flex-wrap fw-semibold"
-                                                data-kt-docs-table-filter="name_type">
-                                                <!--begin::Option-->
-                                                <label
-                                                    class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
-                                                    <input class="form-check-input" type="radio" name="name_type"
-                                                        value="all" checked="checked">
-                                                    <span class="form-check-label text-gray-600">
-                                                        Todo
-                                                    </span>
-                                                </label>
-                                                <!--end::Option-->
+                                                <!--begin::Options-->
+                                                <div class="d-flex flex-column flex-wrap fw-semibold"
+                                                    data-kt-docs-table-filter="name_type">
+                                                    <!--begin::Option-->
+                                                    <label
+                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
+                                                        <input class="form-check-input" type="radio" name="name_type"
+                                                            value="all" checked="checked">
+                                                        <span class="form-check-label text-gray-600">
+                                                            Todo
+                                                        </span>
+                                                    </label>
+                                                    <!--end::Option-->
 
-                                                <!--begin::Option-->
-                                                <label
-                                                    class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
-                                                    <input class="form-check-input" type="radio" name="name_type"
-                                                        value="Activo">
-                                                    <span class="form-check-label text-gray-600">
-                                                        Activo
-                                                    </span>
-                                                </label>
-                                                <!--end::Option-->
+                                                    <!--begin::Option-->
+                                                    <label
+                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
+                                                        <input class="form-check-input" type="radio" name="name_type"
+                                                            value="Pendiente">
+                                                        <span class="form-check-label text-gray-600">
+                                                            Pendiente
+                                                        </span>
+                                                    </label>
+                                                    <!--end::Option-->
 
-                                                <!--begin::Option-->
-                                                <label
-                                                    class="form-check form-check-sm form-check-custom form-check-solid mb-3">
-                                                    <input class="form-check-input" type="radio" name="name_type"
-                                                        value="Inactivo">
-                                                    <span class="form-check-label text-gray-600">
-                                                        Inactivo
-                                                    </span>
-                                                </label>
-                                                <!--end::Option-->
+                                                    <!--begin::Option-->
+                                                    <label
+                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3">
+                                                        <input class="form-check-input" type="radio" name="name_type"
+                                                            value="Cancelado">
+                                                        <span class="form-check-label text-gray-600">
+                                                            Cancelado
+                                                        </span>
+                                                    </label>
+                                                    <!--end::Option-->
+                                                </div>
+                                                <!--end::Options-->
                                             </div>
-                                            <!--end::Options-->
-                                        </div>
-                                        <!--end::Input group-->
+                                            <!--end::Input group-->
 
-                                        <!--begin::Actions-->
-                                        <div class="d-flex justify-content-end">
-                                            <button type="reset" class="btn btn-light btn-active-light-help me-2"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="reset">Reiniciar</button>
+                                            <!--begin::Actions-->
+                                            <div class="d-flex justify-content-end">
+                                                <button type="reset" class="btn btn-light btn-active-light-help me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reiniciar</button>
 
-                                            <button type="submit" class="btn btn-light-primary"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Aplicar</button>
+                                                <button type="submit" class="btn btn-light-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Aplicar</button>
+                                            </div>
+                                            <!--end::Actions-->
                                         </div>
-                                        <!--end::Actions-->
+                                        <!--end::Content-->
                                     </div>
-                                    <!--end::Content-->
-                                </div>
+                                    <!--end::Filter-->
 
-                                <!--end::Filter-->
+                                </div>
+                                <div class="btn-uno">
+                                    <!--begin::Export dropdown-->
+                                    <button type="button" class="btn fw-bold btn-light-info me-3"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-exit-up fs-2"><span class="path1"></span><span
+                                                class="path2"></span></i>
+                                        Exportar
+                                    </button>
+                                    <!--begin::Menu-->
+                                    <div id="kt_datatable_example_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">
+                                                Copiar al portapapeles
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">
+                                                Exportar como Excel
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">
+                                                Exportar como CSV
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">
+                                                Exportar como PDF
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                    </div>
+                                    <!--end::Menu-->
+                                    <!--end::Export dropdown-->
+                                </div>
+                                <!--begin::Menu wrapper-->
+                                <!--begin::Hide default export buttons-->
+                                <div id="kt_datatable_example_buttons" class="d-none"></div>
+                                <!--end::Hide default export buttons-->
 
                                 <!--begin::Add customer-->
                                 <a href="{{ route('purchase.order.create') }}" type="button" class="btn btn-light-success">
-                                    <i class="ki-duotone ki-plus fs-2"></i>
-                                    Agregar orden de compra
+                                    <i class="ki-duotone ki-add-item fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                        <span class="path3"></span>
+                                    </i>
+                                    Agregar
                                 </a>
                                 <!--end::Add customer-->
                             </div>
@@ -231,11 +236,11 @@
                                     <thead>
                                         <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
                                             <th class="min-w-175px">Proveedor</th>
-                                            <th class="text-end min-w-100px">Documento</th>
-                                            <th class="text-end min-w-100px">Comprobante</th>
-                                            <th class="text-end min-w-100px">Total</th>
-                                            <th class="text-end min-w-100px">Fecha</th>
-                                            <th class="text-end min-w-100px">Estado</th>
+                                            <th class="text-center min-w-100px">Documento</th>
+                                            <th class="text-center min-w-100px">Comprobante</th>
+                                            <th class="text-center min-w-100px">Total</th>
+                                            <th class="text-center min-w-100px">Fecha</th>
+                                            <th class="text-center min-w-100px">Estado</th>
                                             <th class="text-end min-w-100px">Comportamiento</th>
                                         </tr>
                                     </thead>
@@ -250,21 +255,21 @@
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td class="text-end pe-0">
+                                                <td class="text-center pe-0">
                                                     <span class="fw-bold">{{$purchaseorder->serie}}-{{$purchaseorder->numero_comprobante}}</span>
                                                 </td>
-                                                <td class="text-end pe-0">
+                                                <td class="text-center pe-0">
                                                     <span class="fw-bold">{{$purchaseorder->nombre_comprobante}}</span>
                                                 </td>
 
-                                                <td class="text-end pe-0">
+                                                <td class="text-center pe-0">
                                                     <span class="fw-bold">{{$purchaseorder->monto_total}}</span>
                                                 </td>
-                                                <td class="text-end" data-order="2024-06-15">
+                                                <td class="text-center" data-order="2024-06-15">
                                                     <span class="fw-bold">{{$purchaseorder->fecha}}</span>
                                                 </td>
                                                 <td data-filter="{{ $purchaseorder->estado_p_c == '1' ? 'Cancelado' : 'Pendiente' }}"
-                                                    class="text-end">
+                                                    class="text-center">
                                                     <!--begin::Badges-->
                                                     <div class="badge badge-light-{{ $purchaseorder->estado_p_c == '1' ? 'success' : 'primary' }} fw-bold"
                                                         id="category_status_badge">
@@ -377,7 +382,7 @@
     <!--begin::Vendors Javascript(used for this page only)-->
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
-    <script src="{{ asset('js/custom/ventapro/datatable.js') }}"></script>
+    <script src="{{ asset('js/purchase_order/purchase_order.js') }}"></script>
     <script>
         function showSwalModule(Id) {
             Swal.fire({

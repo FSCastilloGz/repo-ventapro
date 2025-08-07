@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'signin' => \App\Http\Middleware\SignInMiddleware::class,
             'administrator' => \App\Http\Middleware\AdministratorMiddleware::class,
             'seller' => \App\Http\Middleware\SellerMiddleware::class,
+            'permiso' => \App\Http\Middleware\PermissionMiddleware::class,
+            'user' => \App\Http\Middleware\UserMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

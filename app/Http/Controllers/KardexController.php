@@ -3,15 +3,23 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
 class KardexController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('kardex.kardex');
+        $product_id = $request->get('product');
+
+        $kardexs = DB::select('CALL sp_producto_kardex()');
+        $movimientos = DB::select('CALL sp_show_producto_kardex(?)', [$product_id]);
+
+        return view('kardex.kardex', compact('kardexs', 'movimientos', 'product_id'));
     }
 
     /**
@@ -19,7 +27,7 @@ class KardexController extends Controller
      */
     public function create()
     {
-        //
+        
     }
 
     /**
@@ -34,7 +42,7 @@ class KardexController extends Controller
      * Display the specified resource.
      */
     public function show(string $id)
-    {
+    {  
         //
     }
 

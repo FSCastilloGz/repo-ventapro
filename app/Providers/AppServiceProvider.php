@@ -3,6 +3,11 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Session;
+use Carbon\Carbon;
+
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +24,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+                Carbon::setlocale('es');
+
+        Blade::if('permiso', function ($permiso) {
+        $usuario = Session::get('usu');
+        return $usuario->hasPermiso($permiso);
+    });
     }
 }

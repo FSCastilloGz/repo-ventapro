@@ -3,15 +3,26 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
-class DasPosController extends Controller
+class PermissionController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return view('dashboard.pos');
+        $permissions = DB::select('CALL sp_view_permiso()');
+        // Obtener los roles asociados por permiso
+        $rolesPorPermiso = DB::table('permisos_roles as pero')
+            ->join('roles_usuarios as rous', 'pero.id_rol_usuario', '=', 'rous.id_rol_usuario')
+            ->select('pero.id_permiso', 'rous.nombre_rol_usuario')
+            ->get()
+            ->groupBy('id_permiso');
+
+        return view('permission.permission', compact('permissions', 'rolesPorPermiso'));
     }
 
     /**
