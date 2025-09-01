@@ -38,6 +38,7 @@ class PresentationController extends Controller
             ], [
                 'presentation_name.unique' => 'El nombre de la unidad de medida ya está en uso.',
             ]);
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             $nombre_presentacion = $request->input('presentation_name');
             $acronimo_presentacion = $request->input('acronym_name');
@@ -49,6 +50,14 @@ class PresentationController extends Controller
                 $acronimo_presentacion,
                 $descripcion_presentacion,
                 $estado_presentacion,
+            ]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Creacion de ' . $nombre_presentacion,
+            'Presentacion',
+            'ki-add-item',
+            3,
             ]);
 
             return redirect()->route('presentation.index')->with('Success', 'Presentación creada correctamente.');
@@ -129,7 +138,7 @@ class PresentationController extends Controller
             ], [
                 'presentation_name.unique' => 'El nombre de la unidad de medida ya está en uso.',
             ]);
-
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
             $nombre_presentacion = $request->input('presentation_name');
             $acronimo_presentacion = $request->input('acronym_name');
             $descripcion_presentacion = $request->input('presentation_description');
@@ -143,6 +152,13 @@ class PresentationController extends Controller
                 $estado_presentacion,
             ]);
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $nombre_presentacion,
+                'Presentacion',
+                'ki-pencil',
+                2,
+            ]);
             return redirect()->route('presentation.index')->with('Success', 'Presentación actualizada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('presentation.index')
@@ -160,7 +176,25 @@ class PresentationController extends Controller
     public function destroy(string $id)
     {
         try {
+            $id_actor = session('id_actor'); 
+            $presentations = DB::select('CALL sp_show_unidad_medida(?)', [$id]);
+            if (empty($presentations)) {
+                return redirect()->route('presentation.index')
+                    ->with('Error', 'Presentación no encontrada.');
+            }
+            $presentation = $presentations[0];
+            $nombre_presentacion = $presentation->unidad_medida;
+
             DB::delete('CALL sp_delete_unidad_medida(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Eliminacion de ' . $nombre_presentacion,
+                'Presentacion',
+                'ki-trash',
+                5,
+            ]);
+
             return redirect()->route('presentation.index')->with('Success', 'Presentación eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
@@ -179,7 +213,22 @@ class PresentationController extends Controller
     public function status(string $id)
     {
         try {
+            $presentations = DB::select('CALL sp_show_unidad_medida(?)', [$id]);
+            if (empty($presentations)) {
+                return redirect()->route('presentation.index')
+                    ->with('Error', 'Presentación no encontrada.');
+            }
+            $presentation = $presentations[0];
+            $nombre_presentacion = $presentation->unidad_medida;
+            
             DB::update('CALL sp_status_unidad_medida(?)', [$id]);
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $nombre_presentacion,
+                'Presentacion',
+                'ki-pencil',
+                2,
+            ]);
             return redirect()->route('presentation.index')->with('Success', 'Estado de la presentación actualizado correctamente.');
         } catch (\Exception $e) {
             return redirect()->route('presentation.index')

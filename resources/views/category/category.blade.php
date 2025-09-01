@@ -204,7 +204,7 @@
 
 
                                 <!--end::Filter-->
-                                @permiso('crear_categoria')
+                                {{-- @permiso('crear_categoria') --}}
                                 <!--begin::Add customer-->
                                 <a href="{{ route('category.create') }}" type="button" class="btn btn-light-success">
                                         <i class="ki-duotone ki-add-item fs-2">
@@ -214,7 +214,7 @@
                                         </i> 
                                         Agregar categoría
                                 </a>
-                                @endpermiso
+                                {{-- @endpermiso --}}
                                 <!--end::Add customer-->
                             </div>
                             <!--end::Toolbar-->
@@ -305,11 +305,13 @@
                                                                 <a href="{{ route('category.status', $category->id_categoria) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $category->id_categoria }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
+                                                            @if ($category->cantidad_productos == 0)
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $category->id_categoria }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

@@ -1,0 +1,267 @@
+@extends('dashboard.app')
+@section('title', 'Registros de actividades')
+
+@section('content')
+    <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+        <!--begin::Content wrapper-->
+        <div class="d-flex flex-column flex-column-fluid">
+            <!--begin::Toolbar-->
+            <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+                <!--begin::Toolbar container-->
+                <div id="kt_app_toolbar_container" class="app-container container-xxl d-flex flex-stack">
+                    <!--begin::Page title-->
+                    <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+                        <!--begin::Title-->
+                        <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
+                            Registros de actividades</h1>
+                        <!--end::Title-->
+                        <!--begin::Breadcrumb-->
+                        <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                            <!--begin::Item-->
+                            <li class="breadcrumb-item text-muted">
+                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
+                            </li>
+                            <!--end::Item-->
+                            <!--begin::Item-->
+                            <li class="breadcrumb-item">
+                                <span class="bullet bg-gray-500 w-5px h-2px"></span>
+                            </li>
+                            <!--end::Item-->
+                            <!--begin::Item-->
+                            <li class="breadcrumb-item text-muted">Otros</li>
+                            <!--end::Item-->
+                        </ul>
+                        <!--end::Breadcrumb-->
+                    </div>
+                    <!--end::Page title-->
+                    <!--begin::Actions-->
+                    <div class="d-flex align-items-center gap-2 gap-lg-3">
+                    </div>
+                    <!--end::Actions-->
+                </div>
+                <!--end::Toolbar container-->
+            </div>
+            <!--end::Toolbar-->
+            <!--begin::Content-->
+            <div id="kt_app_content" class="app-content flex-column-fluid">
+                <!--begin::Content container-->
+                <div id="kt_app_content_container" class="app-container container-xxl">
+                    <!--begin::log-->
+                    <div class="card card-flush">
+                        <!--begin::Card header-->
+                        <div class="card-header align-items-center py-5 gap-2 gap-md-5">
+                            <!--begin::Card title-->
+                            <div class="card-title">
+                                <!--begin::Search-->
+                                <div class="d-flex align-items-center position-relative my-1">
+                                    <i class="ki-duotone ki-magnifier fs-3 position-absolute ms-4">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    <input type="text" data-kt-filter="search"
+                                        class="form-control form-control-solid w-250px ps-12"
+                                        placeholder="Buscar" />
+                                </div>
+                                <!--end::Search-->
+                            </div>
+                            <!--end::Card title-->
+                            <!--begin::Toolbar-->
+                            <div class="d-flex justify-content-end" data-kt-docs-table-toolbar="base">
+                                <div class="btn-uno">
+                                    <!--begin::Export dropdown-->
+                                    <button type="button" class="btn fw-bold btn-light-info me-3"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-exit-up fs-2"><span class="path1"></span><span
+                                                class="path2"></span></i>
+                                        Exportar
+                                    </button>
+                                    <!--begin::Menu-->
+                                    <div id="kt_datatable_example_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">
+                                                Copiar al portapapeles
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">
+                                                Exportar como Excel
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">
+                                                Exportar como CSV
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">
+                                                Exportar como PDF
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                    </div>
+                                    <!--end::Menu-->
+                                    <!--end::Export dropdown-->
+                                </div>
+                                <!--begin::Menu wrapper-->
+                                <!--begin::Hide default export buttons-->
+                                <div id="kt_datatable_example_buttons" class="d-none"></div>
+                                <!--end::Hide default export buttons-->
+
+
+
+                                <!--end::Filter-->
+                                <!--end::Add customer-->
+                            </div>
+                            <!--end::Toolbar-->
+
+                            <!--begin::Group actions-->
+                            <div class="d-flex justify-content-end align-items-center d-none"
+                                data-kt-docs-table-toolbar="selected">
+                                <div class="fw-bold me-5">
+                                    <span class="me-2" data-kt-docs-table-select="selected_count"></span> Seleccionado
+                                </div>
+
+                                <button type="button" class="btn btn-danger"
+                                    data-kt-docs-table-select="delete_selected">
+                                    Acción de selección
+                                </button>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Table-->
+                            <div class="table-responsive">
+                                <table class="table align-middle table-row-dashed fs-6 gy-5" id="kt_datatable_example">
+                                    <thead>
+                                        <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
+                                            <th class="min-w-250px">Usuario</th>
+                                            <th class="min-w-150px text-center">Accion</th>
+                                            <th class="min-w-150px text-center">Modulo</th>
+                                            <th class="text-end min-w-70px">Ejecutado el</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="fw-semibold text-gray-600">
+                                        @foreach ($logs as $log)
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <!--begin::Thumbnail-->
+                                                        <a  class="symbol symbol-50px"> @if ($log->imagen != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $log->imagen) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($log->nombre, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a  class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-log-filter="log_name" id="log_name">{{ $log->nombre }} </a>
+                                                            <!--end::Title-->
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
+                                                    @if ($log->accion == null)
+                                                        <div class="text-muted fs-7 fw-bold">No disponible</div>
+                                                    @else
+                                                        <div class="text-muted fs-7 fw-bold" id="log_description">
+                                                            {{ $log->accion }}</div>
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    @if ($log->modulo == null)
+                                                        <div class="text-muted fs-7 fw-bold">No disponible</div>
+                                                    @else
+                                                        <div class="text-muted fs-7 fw-bold" id="log_description">
+                                                            {{ $log->modulo }}</div>
+                                                    @endif
+                                                </td>
+                                                <td class="text-end">
+                                                    @if ($log->creado_en == null)
+                                                        <div class="text-muted fs-7 fw-bold">No disponible</div>
+                                                    @else
+                                                        <div class="text-muted fs-7 fw-bold" id="log_description">
+                                                            {{ $log->creado_en }}</div>
+                                                    @endif
+                                                </td>
+
+
+                                            </tr>
+                                        @endforeach
+
+                                    </tbody>
+                                    <!--end::Table body-->
+                                </table>
+
+                            </div>
+                            <!--end::Table-->
+                        </div>
+                        <!--end::Card body-->
+                    </div>
+                    <!--end::log-->
+                </div>
+                <!--end::Content container-->
+                @if ($errors->any())
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: `{!! implode('<br>', $errors->all()) !!}`,
+                                icon: "error",
+                                buttonsStyling: true,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+
+                @if (session('Error'))
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: "{{ session('Error') }}",
+                                icon: "error",
+                                buttonsStyling: true,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+
+                @if (session('Success'))
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: "{{ session('Success') }}",
+                                icon: "success",
+                                buttonsStyling: false,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+            </div>
+            <!--end::Content-->
+        </div>
+        <!--end::Content wrapper-->
+        <!--begin::Footer-->
+        @include('layouts.administrator_footer')
+        <!--end::Footer-->
+    </div>
+@endsection
+@push('scripts')
+    <!--begin::Vendors Javascript(used for this page only)-->
+    <!--end::Vendors Javascript-->
+    <!--begin::Custom Javascript(used for this page only)-->
+    <script src="{{ asset('js/log/log.js') }}"></script>
+    <!--end::Custom Javascript-->
+@endpush

@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted"><a href="{{ route('sale.index') }}"
-                                    class="text-muted text-hover-primary">venta</a></li>
+                                    class="text-muted text-hover-primary">Ventas</a></li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->
@@ -67,7 +67,7 @@
                                 <!--begin::Card header-->
                                 <div class="card-header">
                                     <div class="card-title">
-                                        <h2>Datos generales</h2>
+                                        <h2>General</h2>
                                     </div>
                                 </div>
                                 <!--end::Card header-->
@@ -78,7 +78,7 @@
                                         <!--begin::Input group-->
                                         <div class="fv-row">
                                             <!--begin::Label-->
-                                            <label class="required form-label">cliente</label>
+                                            <label class="required form-label">Cliente</label>
                                             <!--end::Label-->
                                             <!--begin::Select2-->
                                             <div class="border rounded">
@@ -89,7 +89,12 @@
                                                     <option value=""></option>
                                                     @foreach ($clientes as $cliente)
                                                         <option value="{{ $cliente->id_cliente }}"
-                                                            data-kt-rich-content-subcontent="..."
+                                                            @if ($cliente->numero_documento)
+                                                                data-kt-rich-content-subcontent="{{$cliente->numero_documento}}"
+                                                            @else
+                                                            data-kt-rich-content-subcontent="No disponible"
+                                                            @endif
+                                                             data-kt-rich-content-icon-symbol="{{ substr($cliente->nombre_visible, 0, 1) }}"
                                                             data-kt-rich-content-icon="{{ asset('storage/' . $cliente->imagen_visible) }}"
                                                             {{ $cliente->id_cliente == $customer_id ? 'selected' : '' }}>
                                                             {{ $cliente->nombre_visible }}
@@ -124,7 +129,7 @@
                                             </select>
                                             <!--end::Select2-->
                                             <!--begin::Description-->
-                                            {{-- <div class="text-muted fs-7">Establezca el tipo de comprobante para procesar.
+                                            {{-- <div class="text-muted fs-7">Establezca el tipo de comprobante.
                                             </div> --}}
                                             <!--end::Description-->
                                         </div>
@@ -148,7 +153,7 @@
                                             </select>
                                             <!--end::Select2-->
                                             <!--begin::Description-->
-                                            {{-- <div class="text-muted fs-7">Establezca el tipo de comprobante para procesar.
+                                            {{-- <div class="text-muted fs-7">Establezca el tipo de comprobante.
                                             </div> --}}
                                             <!--end::Description-->
                                         </div>
@@ -164,7 +169,7 @@
                                                 value="{{ $sale_serie }}" />
                                             <!--end::Select2-->
                                             <!--begin::Description-->
-                                            {{-- <div class="text-muted fs-7">Establezca la serie del comprobante para procesar.
+                                            {{-- <div class="text-muted fs-7">Establezca la serie.
                                             </div> --}}
                                             <!--end::Description-->
                                         </div>
@@ -180,7 +185,7 @@
                                                 value="{{ $sale_numero_comprobante }}" />
                                             <!--end::Select2-->
                                             <!--begin::Description-->
-                                            {{-- <div class="text-muted fs-7">Establezca el número del comprobante para procesar.
+                                            {{-- <div class="text-muted fs-7">Establezca el número.
                                             </div> --}}
                                             <!--end::Description-->
                                         </div>
@@ -196,7 +201,7 @@
                                                 value="{{ $fechaFormateada }}" />
                                             <!--end::Editor-->
                                             <!--begin::Description-->
-                                            {{-- <div class="text-muted fs-7">Establezca la fecha del comprobante para procesar.
+                                            {{-- <div class="text-muted fs-7">Establezca la fecha.
                                             </div> --}}
                                             <!--end::Description-->
                                         </div>
@@ -272,7 +277,7 @@
                                             </i>
                                             <input type="text" data-kt-ecommerce-edit-order-filter="search"
                                                 class="form-control form-control-solid w-100 w-lg-50 ps-12"
-                                                placeholder="Búsqueda de productos" />
+                                                placeholder="Buscar" />
                                         </div>
                                         <!--end::Search products-->
                                         <!--begin::Table-->
@@ -282,7 +287,7 @@
                                                 <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
                                                     <th class="w-25px pe-2"></th>
                                                     <th class="min-w-200px">Producto</th>
-                                                    <th class="min-w-100px text-end pe-5">Cantidad de estante</th>
+                                                    <th class="min-w-100px text-end pe-5">total anterior</th>
                                                 </tr>
                                             </thead>
                                             <tbody class="fw-semibold text-gray-600 fv-row">
@@ -300,17 +305,22 @@
 
                                                             <div class="d-flex align-items-center">
                                                                 <!--begin::Thumbnail-->
-                                                                <a href="apps/ecommerce/catalog/edit-product.html"
+                                                                <a 
                                                                     class="symbol symbol-50px">
-                                                                    <span class="symbol-label"
-                                                                        data-kt-ecommerce-edit-order-filter="image"
-                                                                        data-kt-ecommerce-edit-image-filter="{{ asset('storage/' . $product->imagen) }}"
-                                                                        style="background-image:url({{ asset('storage/' . $product->imagen) }});"></span>
-                                                                </a>
+                                                                    @if ($product->imagen)
+                                                                        <span class="symbol-label" data-kt-ecommerce-edit-image-filter="{{ asset('storage/' . $product->imagen) }}"  data-kt-ecommerce-edit-order-filter="image"
+                                                                            style="background-image:url({{ asset('storage/' . $product->imagen) }});"></span>
+                                                                    @else
+                                                                        <div class="symbol symbol-50px">
+                                                                            <div data-kt-ecommerce-edit-image-filter="{{ asset('storage/' . $product->imagen) }}"  data-kt-ecommerce-edit-order-filter="image"
+                                                                                class="symbol-label fs-2 fw-semibold bg-light-primary text-primary" data-kt-ecommerce-edit-image-symbol="{{ substr($product->nombre_producto, 0, 1) }}">
+                                                                                {{ substr($product->nombre_producto, 0, 1) }}</div>
+                                                                        </div>
+                                                                    @endif                                                                  </a>
                                                                 <!--end::Thumbnail-->
                                                                 <div class="ms-5">
                                                                     <!--begin::Title-->
-                                                                    <a href="apps/ecommerce/catalog/edit-product.html"
+                                                                    <a 
                                                                         class="text-gray-800 text-hover-primary fs-5 fw-bold"
                                                                         data-kt-ecommerce-edit-order-filter="product">{{ $product->nombre_producto }}</a>
                                                                     <!--end::Title-->
@@ -335,7 +345,11 @@
                                                             </div>
                                                         </td>
                                                         <td class="text-end fw-bold ms-3 pe-5" data-order="27" data-kt-ecommerce-edit-order-filter="stock_estante">
-                                                            {{ $product->stock_estante }}
+                                                            @if ($sale_estado_a_i == 1)
+                                                                {{ $product->stock_estante - $product->cantidad }}
+                                                            @else
+                                                                {{ $product->stock_estante }}
+                                                            @endif
                                                         </td>
                                                     </tr>
                                                 @endforeach
@@ -549,7 +563,7 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
 
-    <script src="{{ asset('js/custom/apps/ecommerce/sales/save-sale.js') }}"></script>
+    <script src="{{ asset('js/sale/save_sale.js') }}"></script>
     <script>
         // Format options
         const optionFormat = (item) => {
@@ -564,7 +578,7 @@
 
                 template += '<div class="d-flex align-items-center">';
                 template += '<div class="symbol symbol-40px">';
-                template += '<span class="symbol-label bg-light-danger text-danger fs-6 me-3 fw-bolder">0</span>';
+                template += '<span class="symbol-label bg-light-primary text-primary fs-6 me-3 fw-bolder">' + item.element.getAttribute('data-kt-rich-content-icon-symbol') + '</span>';
                 template += '</div>';
                 template += '<div class="d-flex flex-column">';
                 template += '<span class="fs-4 fw-bold lh-1">' + item.text + '</span>';

@@ -303,11 +303,13 @@
                                                                 <a href="{{ route('brand.status', $brand->id_marca) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $brand->id_marca }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
+                                                            @if ($brand->cantidad_productos == 0)
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $brand->id_marca }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

@@ -78,7 +78,13 @@
                                             <option></option>
                                             @foreach ($kardexs as $kardex)
                                                 <option value="{{ $kardex->id_producto }}"
-                                                    data-kt-rich-content-subcontent="..."
+                                                    @if ($kardex->sku)
+                                                        data-kt-rich-content-subcontent="{{$kardex->sku}}"
+                                                    @else
+                                                    data-kt-rich-content-subcontent="No disponible"
+                                                    @endif
+                                                    data-kt-rich-content-icon-symbol="{{ substr($kardex->nombre_producto, 0, 1) }}"
+
                                                     data-kt-rich-content-icon="{{ asset('storage/' . $kardex->imagen) }}"
                                                     {{ $kardex->id_producto == $product_id ? 'selected' : '' }}>
                                                     {{ $kardex->nombre_producto }}</option>
@@ -212,7 +218,7 @@
 
                 template += '<div class="d-flex align-items-center">';
                 template += '<div class="symbol symbol-40px">';
-                template += '<span class="symbol-label bg-light-danger text-danger fs-6 me-3 fw-bolder">0</span>';
+                template += '<span class="symbol-label bg-light-primary text-primary fs-6 me-3 fw-bolder">' + item.element.getAttribute('data-kt-rich-content-icon-symbol') + '</span>';
                 template += '</div>';
                 template += '<div class="d-flex flex-column">';
                 template += '<span class="fs-4 fw-bold lh-1">' + item.text + '</span>';

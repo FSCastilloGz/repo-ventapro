@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted"><a href="{{ route('provider.index') }}"
-                                    class="text-muted text-hover-primary">Proveedor</a></li>
+                                    class="text-muted text-hover-primary">Proveedores</a></li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->
@@ -160,7 +160,7 @@
                                     <!--begin::Description-->
                                     {{-- <div class="text-muted fs-7">Establezca la imagen en miniatura del producto.Solo *.png,
                                         *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div> --}}
+                                        *. jpeg se aceptan archivos de imagen</div> --}}
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -225,12 +225,12 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Nombre del proveedor</label>
+                                                        <label class="required form-label">Nombre</label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="product_name"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Nombre del producto"
+                                                            placeholder="Nombre"
                                                             value="{{ $proveedor_nombre }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -245,13 +245,12 @@
                                                             <!--begin::Input group-->
                                                             <div class="mb-10 fv-row">
                                                                 <!--begin::Label-->
-                                                                <label class="required form-label">Apellido paterno del
-                                                                    proveedor</label>
+                                                                <label class="required form-label">Apellido paterno</label>
                                                                 <!--end::Label-->
                                                                 <!--begin::Input-->
                                                                 <input type="text" name="provider_lastname_paterno"
                                                                     class="form-control form-control-solid mb-2"
-                                                                    placeholder="apellido paterno del proveedor"
+                                                                    placeholder="Apellido paterno"
                                                                     value="{{ $proveedor_apellido_paterno }}" readonly />
                                                                 <!--end::Input-->
                                                                 <!--begin::Description-->
@@ -269,13 +268,12 @@
                                                             <!--begin::Input group-->
                                                             <div class="mb-10 fv-row">
                                                                 <!--begin::Label-->
-                                                                <label class="required form-label">Apellido materno del
-                                                                    proveedor</label>
+                                                                <label class="required form-label">Apellido materno</label>
                                                                 <!--end::Label-->
                                                                 <!--begin::Input-->
                                                                 <input type="text" name="provider_lastname_materno"
                                                                     class="form-control form-control-solid mb-2"
-                                                                    placeholder="Apellido materno del proveedor"
+                                                                    placeholder="Apellido materno"
                                                                     value="{{ $proveedor_apellido_materno }}" readonly />
                                                                 <!--end::Input-->
                                                                 <!--begin::Description-->
@@ -340,13 +338,12 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Correo electronico del
-                                                            proveedor</label>
+                                                        <label class="required form-label">Correo electronico</label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="pena_correo_electronico"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Correo electronico del proveedor"
+                                                            placeholder="Correo electronico"
                                                             value="{{ $proveedor_pena_correo_electronico }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -389,13 +386,12 @@
                                                             <!--begin::Input group-->
                                                             <div class="mb-10 fv-row">
                                                                 <!--begin::Label-->
-                                                                <label class="required form-label">Fecha de nacimiento del
-                                                                    proveedor</label>
+                                                                <label class="required form-label">Fecha de nacimiento</label>
                                                                 <!--end::Label-->
                                                                 <!--begin::Input-->
                                                                 <input type="text" name="pena_correo_electronico"
                                                                     class="form-control form-control-solid mb-2"
-                                                                    placeholder="Fecha de nacimiento del proveedor"
+                                                                    placeholder="Fecha de nacimiento"
                                                                     value="{{ $proveedor_fecha_nacimiento }}" readonly />
                                                                 <!--end::Input-->
                                                                 <!--begin::Description-->
@@ -412,13 +408,12 @@
                                                                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Nombre comercial del
-                                                            proveedor</label>
+                                                        <label class="required form-label">Nombre comercial</label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="nombre_comercial"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Nombre comercial del proveedor"
+                                                            placeholder="Nombre comercial"
                                                             value="{{ $proveedor_nombre_comercial }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -436,7 +431,7 @@
                                                         <!--begin::Input-->
                                                         <input type="text" name="razon_social"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Razon social del proveedor"
+                                                            placeholder="Razon social"
                                                             value="{{ $proveedor_razon_social }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -499,12 +494,12 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Sitio web del proveedor</label>
+                                                        <label class="required form-label">Sitio web</label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="sitio_web"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Sitio web del proveedor"
+                                                            placeholder="Sitio web"
                                                             value="{{ $proveedor_sitio_web }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -516,13 +511,12 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Correo electronico del
-                                                            proveedor</label>
+                                                        <label class="required form-label">Correo electronico</label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="peju_correo_electronico"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Correo electronico del proveedor"
+                                                            placeholder="Correo electronico"
                                                             value="{{ $proveedor_peju_correo_electronico }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -558,7 +552,7 @@
                                                             <!--begin::Input-->
                                                             <input type="text" name="price"
                                                                 class="form-control form-control-solid mb-2"
-                                                                placeholder="telefono del proveedor"
+                                                                placeholder="Telefono"
                                                                 value="{{ $proveedor_numero_telefono }}" readonly />
                                                             <!--end::Input-->
                                                             <!--begin::Description-->
@@ -580,7 +574,7 @@
                                                             <!--begin::Input-->
                                                             <input type="text" name="price"
                                                                 class="form-control form-control-solid mb-2"
-                                                                placeholder="Operador del telefono"
+                                                                placeholder="Operador"
                                                                 value="{{ $proveedor_operador }}" readonly />
                                                             <!--end::Input-->
                                                             <!--begin::Description-->

@@ -402,11 +402,13 @@
                                                                 <a href="{{ route('provider.status', $provider->id_proveedor) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $provider->id_proveedor }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
+                                                            @if ($provider->cantidad_compras == 0)
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $provider->id_proveedor }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

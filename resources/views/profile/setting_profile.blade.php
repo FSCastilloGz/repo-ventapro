@@ -109,12 +109,6 @@
                                         href="{{ route('profile.setting') }}">Ajustes</a>
                                 </li>
                                 <!--end::Nav item-->
-                                <!--begin::Nav item-->
-                                <li class="nav-item mt-2">
-                                    <a class="nav-link text-active-primary ms-0 me-10 py-5"
-                                        href="account/activity.html">Registro de actividades</a>
-                                </li>
-                                <!--end::Nav item-->
                             </ul>
                             <!--begin::Navs-->
                         </div>
@@ -136,9 +130,12 @@
                         <!--begin::Content-->
                         <div id="kt_account_settings_profile_details" class="collapse show">
                             <!--begin::Form-->
-                            <form id="kt_account_profile_details_form" class="form">
+                        <form id="kt_docs_formvalidation_text" class="form"
+                            action="{{ route('profile.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                            enctype="multipart/form-data">
+                            @csrf                        <!--begin::Aside column-->
                                 <!--begin::Card body-->
-                                <div class="card-body border-top p-9">
+                                <div class="card-body border-top p-9 fv-row">
                                     <!--begin::Image input placeholder-->
                                     <style>
                                         .image-input-placeholder {
@@ -169,7 +166,7 @@
                                                     <label
                                                         class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                         data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                        title="Change avatar">
+                                                        title="Cambiar avatar">
                                                         <!--begin::Icon-->
                                                         <i class="ki-duotone ki-pencil fs-7">
                                                             <span class="path1"></span>
@@ -186,7 +183,7 @@
                                                     <span
                                                         class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                         data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                        title="Cancel avatar">
+                                                        title="cancelar avatar">
                                                         <i class="ki-duotone ki-cross fs-2">
                                                             <span class="path1"></span>
                                                             <span class="path2"></span>
@@ -197,7 +194,7 @@
                                                     <span
                                                         class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                         data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                        title="Remove avatar">
+                                                        title="Eliminar avatar">
                                                         <i class="ki-duotone ki-cross fs-2">
                                                             <span class="path1"></span>
                                                             <span class="path2"></span>
@@ -217,7 +214,7 @@
                                                     <label
                                                         class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                         data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                        title="Change avatar">
+                                                        title="Cambiar avatar">
                                                         <!--begin::Icon-->
                                                         <i class="ki-duotone ki-pencil fs-7">
                                                             <span class="path1"></span>
@@ -235,7 +232,7 @@
                                                     <span
                                                         class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                         data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                        title="Cancel avatar">
+                                                        title="cancelar avatar">
                                                         <i class="ki-duotone ki-cross fs-2">
                                                             <span class="path1"></span>
                                                             <span class="path2"></span>
@@ -246,7 +243,7 @@
                                                     <span
                                                         class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                         data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                        title="Remove avatar">
+                                                        title="Eliminar avatar">
                                                         <i class="ki-duotone ki-cross fs-2">
                                                             <span class="path1"></span>
                                                             <span class="path2"></span>
@@ -257,7 +254,7 @@
                                             @endif
                                             <!--begin::Hint-->
                                             <div class="form-text">Solo
-                                                *.png, *.jpg y *. JPEG se aceptan archivos de imagen</div>
+                                                *.png, *.jpg y *. jpeg se aceptan archivos de imagen</div>
                                             <!--end::Hint-->
                                         </div>
                                         <!--end::Col-->
@@ -275,21 +272,21 @@
                                             <div class="row">
                                                 <!--begin::Col-->
                                                 <div class="col-lg-4 fv-row">
-                                                    <input type="text" name="fname"
+                                                    <input type="text" name="name"
                                                         class="form-control form-control-lg form-control-solid mb-3 mb-lg-0"
                                                         placeholder="First name" value="{{ $nombre }}" />
                                                 </div>
                                                 <!--end::Col-->
                                                 <!--begin::Col-->
                                                 <div class="col-lg-4 fv-row">
-                                                    <input type="text" name="lname"
+                                                    <input type="text" name="lastname_patern"
                                                         class="form-control form-control-lg mb-3 form-control-solid"
                                                         placeholder="Last name" value="{{ $apellido_paterno }}" />
                                                 </div>
                                                 <!--end::Col-->
                                                 <!--begin::Col-->
                                                 <div class="col-lg-4 fv-row">
-                                                    <input type="text" name="lname"
+                                                    <input type="text" name="lastname_matern"
                                                         class="form-control form-control-lg form-control-solid"
                                                         placeholder="Last name" value="{{ $apellido_materno }}" />
                                                 </div>
@@ -308,10 +305,18 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="company"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="Company name" value="{{$nombre_documento}}" />
+                                            <select class="form-select form-select-solid" name="type_document"
+                                                data-control="select2" data-placeholder="Seleccione una opción"
+                                                data-allow-clear="true">
+                                                <option></option>
+                                                @foreach ($types_documents as $type_document)
+                                                    <option value="{{ $type_document->id_tipo_documento }}" {{ $type_document->id_tipo_documento == $id_tipo_documento ? 'selected' : '' }}>
+                                                        {{ $type_document->nombre_documento }}</option>
+                                                @endforeach
+                                            </select>
+
                                         </div>
+
                                         <!--end::Col-->
                                     </div>
                                     <!--end::Input group-->
@@ -332,9 +337,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="tel" name="phone"
+                                            <input type="tel" name="number_document"
                                                 class="form-control form-control-lg form-control-solid"
-                                                placeholder="Phone number" value="{{$numero_documento}}" />
+                                                placeholder="Phone number" value="{{ $numero_documento }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -346,9 +351,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$cargo}}" />
+                                            <input type="text" name="cargo"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $cargo }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -369,9 +374,38 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$pena_correo_electronico}}" />
+                                            <input type="text" name="email"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $pena_correo_electronico }}" />
+                                        </div>
+                                        <!--end::Col-->
+                                    </div>
+                                    <!--end::Input group-->
+                                    <!--begin::Input group-->
+                                    <div class="row mb-6">
+                                        <!--begin::Label-->
+                                        <label class="col-lg-4 col-form-label fw-semibold fs-6">
+                                            <span class="required">Denominacion de sexo</span>
+                                            <span class="ms-1" data-bs-toggle="tooltip" title="Country of origination">
+                                                <i class="ki-duotone ki-information-5 text-gray-500 fs-6">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                    <span class="path3"></span>
+                                                </i>
+                                            </span>
+                                        </label>
+                                        <!--end::Label-->
+                                        <!--begin::Col-->
+                                        <div class="col-lg-8 fv-row">
+                                            <select class="form-select form-select-solid" name="sex"
+                                                data-control="select2" data-placeholder="Seleccione una opción"
+                                                data-allow-clear="true">
+                                                <option value=""></option>
+                                                @foreach ($sexs as $sex)
+                                                    <option value="{{ $sex->id_sexo }}" {{ $sex->id_sexo == $id_sexo ? 'selected' : '' }}>
+                                                        {{ $sex->denominacion_sexo }} </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -384,9 +418,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$fecha_nacimiento}}" />
+                                            <input type="text" name="date_birthday" id="kt_datepicker_2"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $fecha_nacimiento }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -398,9 +432,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$numero_telefono}}" />
+                                            <input type="text" name="telefono" id="kt_inputmask_2"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $numero_telefono }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -412,9 +446,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$operador}}" />
+                                            <input type="text" name="operator"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $operador }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -426,9 +460,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$detalle_via}}" />
+                                            <input type="text" name="detail_via"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $detalle_via }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -440,9 +474,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$numero}}" />
+                                            <input type="text" name="number"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $numero }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -454,9 +488,16 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$denominacion_via}}" />
+                                            <select class="form-select form-select-solid" name="denomination_via"
+                                                data-control="select2" data-placeholder="Seleccione una opción"
+                                                data-allow-clear="true">
+                                                <option></option>
+                                                @foreach ($types_vias as $type_via)
+                                                    <option value="{{ $type_via->id_tipo_via }}" {{ $type_via->id_tipo_via == $id_tipo_via ? 'selected' : '' }}>
+                                                        {{ $type_via->denominacion_via }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -468,9 +509,16 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$denominacion_zona}}" />
+                                            <select class="form-select form-select-solid" name="denomination_area"
+                                                data-control="select2" data-placeholder="Seleccione una opción"
+                                                data-allow-clear="true">
+                                                <option></option>
+                                                @foreach ($types_zonas as $type_zona)
+                                                    <option value="{{ $type_zona->id_tipo_zona }}" {{ $type_zona->id_tipo_zona == $id_tipo_zona ? 'selected' : '' }}>
+                                                        {{ $type_zona->denominacion_zona }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -482,9 +530,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$ubigeo}}" />
+                                            <input type="text" name="ubigeo"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $ubigeo }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -496,9 +544,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$departamento}}" />
+                                            <input type="text" name="department"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $departamento }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -510,9 +558,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$provincia}}" />
+                                            <input type="text" name="province"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $provincia }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -524,9 +572,9 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="website"
-                                                class="form-control form-control-lg form-control-solid"
-                                                placeholder="" value="{{$distrito}}" />
+                                            <input type="text" name="district"
+                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                value="{{ $distrito }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -535,11 +583,12 @@
                                 <!--end::Card body-->
                                 <!--begin::Actions-->
                                 <div class="card-footer d-flex justify-content-end py-6 px-9">
-                                    <button type="reset"
-                                        class="btn btn-light btn-active-light-primary me-2">Descartar</button>
-                                    <button type="submit" class="btn btn-primary"
-                                        id="kt_account_profile_details_submit">Guardar</button>
-                                </div>
+                                <button type="submit" id="kt_docs_formvalidation_text_submit"
+                                    class="btn btn-light-success">
+                                    <span class="indicator-label">Guardar cambios</span>
+                                    <span class="indicator-progress">Por favor espera...
+                                        <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                                </button>                                </div>
                                 <!--end::Actions-->
                             </form>
                             <!--end::Form-->
@@ -566,29 +615,33 @@
                                     <!--begin::Label-->
                                     <div id="kt_signin_email">
                                         <div class="fs-6 fw-bold mb-1">Usuario</div>
-                                        <div class="fw-semibold text-gray-600">{{session('usuario')}}</div>
+                                        <div class="fw-semibold text-gray-600">{{ session('usuario') }}</div>
                                     </div>
                                     <!--end::Label-->
                                     <!--begin::Edit-->
                                     <div id="kt_signin_email_edit" class="flex-row-fluid d-none">
                                         <!--begin::Form-->
-                                        <form id="kt_signin_change_email" class="form" novalidate="novalidate">
+                                        <form id="kt_signin_change_email" class="form"
+                                            action="{{ route('profileuser.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                                            enctype="multipart/form-data">
+                                            @csrf                        <!--begin::Aside column-->
                                             <div class="row mb-6">
                                                 <div class="col-lg-6 mb-4 mb-lg-0">
                                                     <div class="fv-row mb-0">
                                                         <label for="emailaddress"
-                                                            class="form-label fs-6 fw-bold mb-3">Enter New Email
-                                                            Address</label>
+                                                            class="form-label fs-6 fw-bold mb-3">Ingrese nuevo nombre
+                                                            usuario</label>
                                                         <input type="email"
                                                             class="form-control form-control-lg form-control-solid"
-                                                            id="emailaddress" placeholder="Email Address"
-                                                            name="emailaddress" value="support@keenthemes.com" />
+                                                            id="emailaddress" placeholder="Usuario" name="emailaddress"
+                                                            value="{{ session('usuario') }}" />
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="fv-row mb-0">
                                                         <label for="confirmemailpassword"
-                                                            class="form-label fs-6 fw-bold mb-3">Confirm Password</label>
+                                                            class="form-label fs-6 fw-bold mb-3">confirmar
+                                                            Contraseña</label>
                                                         <input type="password"
                                                             class="form-control form-control-lg form-control-solid"
                                                             name="confirmemailpassword" id="confirmemailpassword" />
@@ -596,10 +649,10 @@
                                                 </div>
                                             </div>
                                             <div class="d-flex">
-                                                <button id="kt_signin_submit" type="button"
-                                                    class="btn btn-primary me-2 px-6">Update Email</button>
+                                                <button id="kt_signin_submit" type="submit"
+                                                    class="btn btn-primary me-2 px-6">Actualizar nombre de usuario</button>
                                                 <button id="kt_signin_cancel" type="button"
-                                                    class="btn btn-color-gray-500 btn-active-light-primary px-6">Cancel</button>
+                                                    class="btn btn-color-gray-500 btn-active-light-primary px-6">Cancelar</button>
                                             </div>
                                         </form>
                                         <!--end::Form-->
@@ -607,7 +660,8 @@
                                     <!--end::Edit-->
                                     <!--begin::Action-->
                                     <div id="kt_signin_email_button" class="ms-auto">
-                                        <button class="btn btn-light btn-active-light-primary">Change Email</button>
+                                        <button class="btn btn-light btn-active-light-primary">Cambiar correo
+                                            electrónico</button>
                                     </div>
                                     <!--end::Action-->
                                 </div>
@@ -626,12 +680,15 @@
                                     <!--begin::Edit-->
                                     <div id="kt_signin_password_edit" class="flex-row-fluid d-none">
                                         <!--begin::Form-->
-                                        <form id="kt_signin_change_password" class="form" novalidate="novalidate">
+                                        <form id="kt_signin_change_password" class="form"
+                                            action="{{ route('profilepassword.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                                            enctype="multipart/form-data">
+                                            @csrf                        <!--begin::Aside column-->
                                             <div class="row mb-1">
                                                 <div class="col-lg-4">
                                                     <div class="fv-row mb-0">
                                                         <label for="currentpassword"
-                                                            class="form-label fs-6 fw-bold mb-3">Current Password</label>
+                                                            class="form-label fs-6 fw-bold mb-3">Contraseña actual</label>
                                                         <input type="password"
                                                             class="form-control form-control-lg form-control-solid"
                                                             name="currentpassword" id="currentpassword" />
@@ -640,7 +697,7 @@
                                                 <div class="col-lg-4">
                                                     <div class="fv-row mb-0">
                                                         <label for="newpassword"
-                                                            class="form-label fs-6 fw-bold mb-3">New Password</label>
+                                                            class="form-label fs-6 fw-bold mb-3">Nueva contraseña</label>
                                                         <input type="password"
                                                             class="form-control form-control-lg form-control-solid"
                                                             name="newpassword" id="newpassword" />
@@ -649,21 +706,20 @@
                                                 <div class="col-lg-4">
                                                     <div class="fv-row mb-0">
                                                         <label for="confirmpassword"
-                                                            class="form-label fs-6 fw-bold mb-3">Confirm New
-                                                            Password</label>
+                                                            class="form-label fs-6 fw-bold mb-3">Confirmar nuevo
+                                                            Contraseña</label>
                                                         <input type="password"
                                                             class="form-control form-control-lg form-control-solid"
                                                             name="confirmpassword" id="confirmpassword" />
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="form-text mb-5">Password must be at least 8 character and contain
-                                                symbols</div>
+                                            <div class="form-text mb-5">La contraseña debe tener al menos 8 caracteres y
+                                                contener
+                                                símbolo</div>
                                             <div class="d-flex">
-                                                <button id="kt_password_submit" type="button"
-                                                    class="btn btn-primary me-2 px-6">Update Password</button>
-                                                <button id="kt_password_cancel" type="button"
-                                                    class="btn btn-color-gray-500 btn-active-light-primary px-6">Cancel</button>
+                                                <button id="kt_password_submit" type="submit"
+                                                    class="btn btn-primary me-2 px-6">Actualizar contraseña</button>
                                             </div>
                                         </form>
                                         <!--end::Form-->
@@ -671,39 +727,12 @@
                                     <!--end::Edit-->
                                     <!--begin::Action-->
                                     <div id="kt_signin_password_button" class="ms-auto">
-                                        <button class="btn btn-light btn-active-light-primary">Reset Password</button>
+                                        <button class="btn btn-light btn-active-light-primary">Restablecer
+                                            contraseña</button>
                                     </div>
                                     <!--end::Action-->
                                 </div>
                                 <!--end::Password-->
-                                <!--begin::Notice-->
-                                <div
-                                    class="notice d-flex bg-light-primary rounded border-primary border border-dashed p-6">
-                                    <!--begin::Icon-->
-                                    <i class="ki-duotone ki-shield-tick fs-2tx text-primary me-4">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    <!--end::Icon-->
-                                    <!--begin::Wrapper-->
-                                    <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap">
-                                        <!--begin::Content-->
-                                        <div class="mb-3 mb-md-0 fw-semibold">
-                                            <h4 class="text-gray-900 fw-bold">Secure Your Account</h4>
-                                            <div class="fs-6 text-gray-700 pe-7">Two-factor authentication adds an extra
-                                                layer of security to your account. To log in, in addition you'll need to
-                                                provide a 6 digit code</div>
-                                        </div>
-                                        <!--end::Content-->
-                                        <!--begin::Action-->
-                                        <a href="#" class="btn btn-primary px-6 align-self-center text-nowrap"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#kt_modal_two_factor_authentication">Enable</a>
-                                        <!--end::Action-->
-                                    </div>
-                                    <!--end::Wrapper-->
-                                </div>
-                                <!--end::Notice-->
                             </div>
                             <!--end::Card body-->
                         </div>
@@ -727,5 +756,370 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <!--end::Custom Javascript-->
+    <script>
+        $("#kt_datepicker_2").flatpickr({
+            dateFormat: "d/m/Y" // opcional, para usar formato europeo
+        });
+    </script>
+    <script>
+        Inputmask({
+            "mask": "999 999 999"
+        }).mask("#kt_inputmask_2");
+    </script>
+    <script>
+        // Define form element
+        const form = document.getElementById('kt_docs_formvalidation_text');
+
+        // Init form validation rules. For more info check the FormValidation plugin's official documentation:https://formvalidation.io/
+        var validator = FormValidation.formValidation(
+            form, {
+                fields: {
+                    'name': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+                            stringLength: {
+                                min: 3,
+                                max: 24,
+                                message: 'El nombre  debe tener entre 3 y 24 caracteres'
+                            },
+
+                        }
+                    },
+                    'lastname_patern': {
+                        validators: {
+                            stringLength: {
+                                min: 3,
+                                max: 30,
+                                message: 'El apellido paterno debe tener entre 3 y 30 caracteres'
+                            },
+
+                        }
+                    },
+                    'lastname_matern': {
+                        validators: {
+                            stringLength: {
+                                min: 3,
+                                max: 30,
+                                message: 'El apellido materno debe tener entre 3 y 30 caracteres'
+                            },
+
+                        }
+                    },
+                    'number_document': {
+                        validators: {
+                            stringLength: {
+                                max: 30,
+                                message: 'El numero de documento no debe exceder los 30 caracteres'
+                            },
+                        }
+                    },
+                    'email': {
+                        validators: {
+                            stringLength: {
+                                max: 50,
+                                message: 'El correo electronico no debe exceder los 50 caracteres'
+                            },
+                        }
+                    },
+                    'sex': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la seleccion'
+                            }
+                        }
+                    },
+
+                    'phone': {
+                        validators: {
+                            stringLength: {
+                                max: 11,
+                                message: 'El numero de telefono no debe exceder los 11 caracteres'
+                            },
+                        }
+                    },
+                    'operator': {
+                        validators: {
+                            stringLength: {
+                                max: 20,
+                                message: 'El precio de la categoría no debe exceder los 20 caracteres'
+                            },
+                        }
+                    },
+                    'detail_via': {
+                        validators: {
+                            stringLength: {
+                                max: 24,
+                                message: 'El detalle de via no debe exceder los 24 caracteres'
+                            },
+                        }
+                    },
+                    'number': {
+                        validators: {
+                            regexp: {
+                                regexp: /^[0-9]+$/,
+                                message: 'El numero de via solo puede contener números enteros'
+                            },
+                            stringLength: {
+                                max: 10,
+                                message: 'La cantidad del almacen no debe exceder los 10 caracteres'
+                            },
+                        }
+                    },
+                    'ubigeo': {
+                        validators: {
+                            stringLength: {
+                                min: 6,
+                                max: 6,
+                                message: 'El ubigeo tiene que tener 6 caracteres'
+                            },
+                        }
+                    },
+                    'province': {
+                        validators: {
+                            stringLength: {
+                                max: 30,
+                                message: 'La provincia no debe exceder los 30 caracteres'
+                            },
+                        }
+                    },
+                    'department': {
+                        validators: {
+                            stringLength: {
+                                max: 30,
+                                message: 'El departamento no debe exceder los 30 caracteres'
+                            },
+                        }
+                    },
+                    'district': {
+                        validators: {
+                            stringLength: {
+                                max: 30,
+                                message: 'El distrito no debe exceder los 30 caracteres'
+                            },
+                        }
+                    },
+                    'avatar': {
+                        validators: {
+                            file: {
+                                extension: 'jpg,jpeg,png',
+                                type: 'image/jpeg,image/png,image/jpg',
+                                message: 'El archivo seleccionado no es válido'
+                            },
+                        }
+                    },
+                },
+
+                plugins: {
+                    trigger: new FormValidation.plugins.Trigger(),
+                    bootstrap: new FormValidation.plugins.Bootstrap5({
+                        rowSelector: '.fv-row',
+                        eleInvalidClass: '',
+                        eleValidClass: ''
+                    })
+                }
+            }
+        );
+
+        // Submit button handler
+        const submitButton = document.getElementById('kt_docs_formvalidation_text_submit');
+        submitButton.addEventListener('click', function(e) {
+            // Prevent default button action
+            e.preventDefault();
+
+            // Validate form before submit
+            if (validator) {
+                validator.validate().then(function(status) {
+                    console.log('validated!');
+
+                    if (status == 'Valid') {
+                        // Show loading indication
+                        submitButton.setAttribute('data-kt-indicator', 'on');
+
+                        // Disable button to avoid multiple click
+                        submitButton.disabled = true;
+
+                        // Simulate form submission. For more info check the plugin's official documentation: https://sweetalert2.github.io/
+                        setTimeout(function() {
+                            // Remove loading indication
+                            submitButton.removeAttribute('data-kt-indicator');
+
+                            // Enable button
+                            submitButton.disabled = false;
+
+                            form.submit(); // Submit form
+                        }, 2000);
+                    } else {
+                        Swal.fire({
+                            text: "Lo siento, parece que hay algunos errores. Por favor, inténtalo de nuevo.",
+                            icon: "error",
+                            buttonsStyling: true,
+                            confirmButtonText: "¡Ok lo tengo!",
+                            customClass: {
+                                confirmButton: "btn btn-light-primary",
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        "use strict";
+        var KTAccountSettingsSigninMethods = function() {
+            var t, e, n, o, i, s, r, a, l, d = function() {
+                    e.classList.toggle("d-none"),
+                        s.classList.toggle("d-none"),
+                        n.classList.toggle("d-none")
+                },
+                c = function() {
+                    o.classList.toggle("d-none"),
+                        a.classList.toggle("d-none"),
+                        i.classList.toggle("d-none")
+                };
+            return {
+                init: function() {
+                    var m;
+                    t = document.getElementById("kt_signin_change_email"),
+                        e = document.getElementById("kt_signin_email"),
+                        n = document.getElementById("kt_signin_email_edit"),
+                        o = document.getElementById("kt_signin_password"),
+                        i = document.getElementById("kt_signin_password_edit"),
+                        s = document.getElementById("kt_signin_email_button"),
+                        r = document.getElementById("kt_signin_cancel"),
+                        a = document.getElementById("kt_signin_password_button"),
+                        e && (s.querySelector("button").addEventListener("click", (function() {
+                                d()
+                            })),
+                            r.addEventListener("click", (function() {
+                                d()
+                            })),
+                            a.querySelector("button").addEventListener("click", (function() {
+                                c()
+                            }))),
+                        t && (m = FormValidation.formValidation(t, {
+                                fields: {
+                                    emailaddress: {
+                                        validators: {
+                                            notEmpty: {
+                                                message: "Se requiere nombre de usuario"
+                                            }
+                                        }
+                                    },
+                                    confirmemailpassword: {
+                                        validators: {
+                                            notEmpty: {
+                                                message: "Se requiere contraseña"
+                                            }
+                                        }
+                                    }
+                                },
+                                plugins: {
+                                    trigger: new FormValidation.plugins.Trigger,
+                                    bootstrap: new FormValidation.plugins.Bootstrap5({
+                                        rowSelector: ".fv-row"
+                                    })
+                                }
+                            }),
+                            t.querySelector("#kt_signin_submit").addEventListener("click", (function(e) {
+                                e.preventDefault(),
+                                    console.log("click"),
+                                    m.validate().then((function(e) {
+                                        "Valid" == e ? swal.fire({
+                                            text: "Restablecimiento de nombre de usuario.",
+                                            icon: "success",
+                                            buttonsStyling: !1,
+                                            confirmButtonText: "Proceder",
+                                            customClass: {
+                                                confirmButton: "btn font-weight-bold btn-light-primary"
+                                            }
+                                        }).then((function() {
+                                            t.submit();
+                                        })) : swal.fire({
+                                            text: "Lo siento, parece que hay algunos errores detectados, intente nuevamente.",
+                                            icon: "error",
+                                            buttonsStyling: !1,
+                                            confirmButtonText: "Ok, lo tengo!",
+                                            customClass: {
+                                                confirmButton: "btn font-weight-bold btn-light-primary"
+                                            }
+                                        })
+                                    }))
+                            }))),
+                        function(t) {
+                            var e, n = document.getElementById("kt_signin_change_password");
+                            n && (e = FormValidation.formValidation(n, {
+                                    fields: {
+                                        currentpassword: {
+                                            validators: {
+                                                notEmpty: {
+                                                    message: "Se requiere una contraseña actual"
+                                                }
+                                            }
+                                        },
+                                        newpassword: {
+                                            validators: {
+                                                notEmpty: {
+                                                    message: "Se requiere una nueva contraseña"
+                                                }
+                                            }
+                                        },
+                                        confirmpassword: {
+                                            validators: {
+                                                notEmpty: {
+                                                    message: "Confirmar que se requiere contraseña"
+                                                },
+                                                identical: {
+                                                    compare: function() {
+                                                        return n.querySelector('[name="newpassword"]')
+                                                            .value
+                                                    },
+                                                    message: "The password and its confirm are not the same"
+                                                }
+                                            }
+                                        }
+                                    },
+                                    plugins: {
+                                        trigger: new FormValidation.plugins.Trigger,
+                                        bootstrap: new FormValidation.plugins.Bootstrap5({
+                                            rowSelector: ".fv-row"
+                                        })
+                                    }
+                                }),
+                                n.querySelector("#kt_password_submit").addEventListener("click", (function(t) {
+                                    t.preventDefault(),
+                                        console.log("click"),
+                                        e.validate().then((function(t) {
+                                            "Valid" == t ? swal.fire({
+                                                text: "Restablecimiento de contraseña.",
+                                                icon: "success",
+                                                buttonsStyling: !1,
+                                                confirmButtonText: "Proceder",
+                                                customClass: {
+                                                    confirmButton: "btn font-weight-bold btn-light-primary"
+                                                }
+                                            }).then((function() {
+                                                n.submit();
+
+                                            })) : swal.fire({
+                                                text: "Lo siento, parece que hay algunos errores detectados, intente nuevamente.",
+                                                icon: "error",
+                                                buttonsStyling: !1,
+                                                confirmButtonText: "Ok, lo tengo!",
+                                                customClass: {
+                                                    confirmButton: "btn font-weight-bold btn-light-primary"
+                                                }
+                                            })
+                                        }))
+                                })))
+                        }()
+                }
+            }
+        }();
+        KTUtil.onDOMContentLoaded((function() {
+            KTAccountSettingsSigninMethods.init()
+        }));
+    </script>
     <!--end::Custom Javascript-->
 @endpush

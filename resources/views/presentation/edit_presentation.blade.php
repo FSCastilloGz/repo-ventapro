@@ -88,7 +88,7 @@
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado de la unidad de medida.</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -112,27 +112,26 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="required form-label">Nombre de la unidad de medida</label>
+                                        <label class="required form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="presentation_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la unidad de medida"
+                                            class="form-control form-control-solid mb-2" placeholder="Nombre"
                                             value="{{ $nombre_presentacion }}" />
                                         <!--end::Input-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Se requiere un nombre de unidad de medida y se recomienda ser
-                                            único.</div>
+                                        <div class="text-muted fs-7">Se requiere un nombre que sea unico.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de sigla</label>
+                                        <label class="form-label">Sigla</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="acronym_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la unidad de medida"
+                                            class="form-control form-control-solid mb-2" placeholder="Sigla"
                                             value="{{ $acronimo_presentacion }}" />
                                         <!--end::Input-->
                                     </div>
@@ -144,11 +143,10 @@
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="presentation_description" placeholder="Descripción de la unidad de medida" class="form-control form-control-solid mb-2">{{ $descripcion_presentacion }}</textarea>
+                                        <textarea name="presentation_description" placeholder="Descripción" class="form-control form-control-solid mb-2">{{ $descripcion_presentacion }}</textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Establezca una descripción para la unidad de medida para
-                                            mejorar la visibilidad.</div>
+                                        <div class="text-muted fs-7">Se requiere un nombre que sea unico.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
@@ -204,7 +202,7 @@
                             stringLength: {
                                 min: 3,
                                 max: 30,
-                                message: 'El nombre de la unidad de medida debe tener entre 3 y 30 caracteres'
+                                message: 'El nombre debe tener entre 3 y 30 caracteres'
                             },
 
                         }
@@ -214,7 +212,7 @@
                             stringLength: {
                                 min: 1,
                                 max: 10,
-                                message: 'El nombre de la sigla debe tener entre 1 y 10 caracteres'
+                                message: 'La sigla debe tener entre 1 y 10 caracteres'
                             },
                         }
                     },
@@ -222,7 +220,7 @@
                         validators: {
                             stringLength: {
                                 max: 256,
-                                message: 'La descripción de la unidad de medida no debe exceder los 256 caracteres'
+                                message: 'La descripción no debe exceder los 256 caracteres'
                             },
                         }
                     },

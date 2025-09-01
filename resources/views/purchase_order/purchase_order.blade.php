@@ -256,7 +256,7 @@
                                                     </div>
                                                 </td>
                                                 <td class="text-center pe-0">
-                                                    <span class="fw-bold">{{$purchaseorder->serie}}-{{$purchaseorder->numero_comprobante}}</span>
+                                                    <span class="fw-bold">{{$purchaseorder->serie}}-{{ str_pad($purchaseorder->numero_comprobante, 7, '0', STR_PAD_LEFT) }}</span>
                                                 </td>
                                                 <td class="text-center pe-0">
                                                     <span class="fw-bold">{{$purchaseorder->nombre_comprobante}}</span>
@@ -293,17 +293,20 @@
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
-                                                        <div class="menu-item px-3">
-                                                            <a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}"
-                                                                class="menu-link px-3">Editar</a>
-                                                        </div>
-                                                        <!--end::Menu item-->
-                                                        <!--begin::Menu item-->
+                                                        @if ($purchaseorder->estado_p_c == '0')
                                                             <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $purchaseorder->id_compra }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
+                                                                <a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}"
+                                                                    class="menu-link px-3">Editar</a>
                                                             </div>
+
+                                                            <!--begin::Menu item-->
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $purchaseorder->id_compra }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+                                                            <!--end::Menu item-->
+                                                        @endif
                                                         <!--end::Menu item-->
                                                     </div>
                                                     <!--end::Menu-->

@@ -79,6 +79,7 @@ class ProviderController extends Controller
             ],
 
         );
+        $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             $imagen_provider = $request->file('avatar');
             $status_provider = (int) $request->input('provider_status');
@@ -137,7 +138,13 @@ class ProviderController extends Controller
                 $district_provider,
             ]);
 
-
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $name_provider,
+                'Proveedor',
+                'ki-add-item',
+                3,
+            ]);
             return redirect()->route('provider.index')->with('Success', 'Proveedor natural creado correctamente.');
     }
     catch (\Illuminate\Validation\ValidationException $e) {
@@ -187,6 +194,7 @@ class ProviderController extends Controller
             ],
 
         );
+        $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             $imagen_provider = $request->file('avatar');
             $status_provider = (int) $request->input('provider_status');
@@ -235,8 +243,13 @@ class ProviderController extends Controller
                 $district_provider,
             ]);
 
-            // Validar la imagen
-
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $trade_name_provider,
+                'Proveedor',
+                'ki-add-item',
+                3,
+            ]);
 
             return redirect()->route('provider.index')->with('Success', 'Proveedor legal creado correctamente.');
     }
@@ -522,6 +535,7 @@ class ProviderController extends Controller
             ],
 
         );
+        $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             $imagen_provider = $request->file('avatar');
             $status_provider = (int) $request->input('provider_status');
@@ -556,13 +570,13 @@ class ProviderController extends Controller
                 if (Storage::disk('public')->exists($imagen_proveedor)) {
                     Storage::disk('public')->delete($imagen_proveedor);
                 }
-                $imagen_provider = null; // ya no guardamos nada
+                $imagen_proveedor = null;
             }
-            elseif ($imagen_provider) {
+            if ($imagen_provider) {
                 if ($imagen_proveedor && Storage::disk('public')->exists($imagen_proveedor)) {
                     Storage::disk('public')->delete($imagen_proveedor);
                 }
-                $imagen_provider = $imagen_provider->store('media/customers', 'public');
+                $imagen_provider = $imagen_provider->store('media/providers', 'public');
             }
             else {
                 $imagen_provider = $imagen_proveedor; // conservar si no hay cambios
@@ -596,6 +610,13 @@ class ProviderController extends Controller
             ]);
 
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $name_provider,
+                'Proveedor',
+                'ki-pencil',
+                2,
+            ]);
 
 
             return redirect()->route('provider.index')->with('Success', 'Proveedor natural editado correctamente.');
@@ -649,6 +670,7 @@ class ProviderController extends Controller
             ],
 
         );
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             $imagen_provider = $request->file('avatar');
             $status_provider = (int) $request->input('provider_status');
@@ -669,31 +691,25 @@ class ProviderController extends Controller
             $province_provider = $request->input('province');
             $district_provider = $request->input('district');
 
-            $providers = DB::select('CALL sp_show_proveedor(?)', [$id]);
-            $provider = $providers[0];
-            $imagen_proveedor = $provider->pena_imagen;
+            $imagen_proveedor = $provider->peju_imagen;
 
-                       
+            $removeImage = $request->input('avatar_remove');
+
+            // Si el usuario marcó para eliminar la imagen existente
+            if ($removeImage && $imagen_proveedor) {
+                if (Storage::disk('public')->exists($imagen_proveedor)) {
+                    Storage::disk('public')->delete($imagen_proveedor);
+                }
+                $imagen_proveedor = null;
+            }
             if ($imagen_provider) {
-                // Validar la imagen
-                $request->validate([
-                    'avatar' => 'image|mimes:jpg,jpeg,png|max:2048',
-                ]);
-
-                if ($imagen_proveedor) {
-                    if (Storage::disk('public')->exists($imagen_proveedor)) {
-                        Storage::disk('public')->delete($imagen_proveedor);
-                    }
+                if ($imagen_proveedor && Storage::disk('public')->exists($imagen_proveedor)) {
+                    Storage::disk('public')->delete($imagen_proveedor);
                 }
-                // Guardar la nueva imagen
                 $imagen_provider = $imagen_provider->store('media/providers', 'public');
-
-            }else{
-                if ($imagen_proveedor) {
-                    if (Storage::disk('public')->exists($imagen_proveedor)) {
-                        Storage::disk('public')->delete($imagen_proveedor);
-                    }
-                }
+            }
+            else {
+                $imagen_provider = $imagen_proveedor; // conservar si no hay cambios
             }
 
 
@@ -722,9 +738,13 @@ class ProviderController extends Controller
                 $district_provider,
             ]);
 
-
-
-
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $trade_name_provider,
+                'Proveedor',
+                'ki-pencil',
+                2,
+            ]);
             return redirect()->route('provider.index')->with('Success', 'Proveedor legal editado correctamente.');
     }
     catch (\Illuminate\Validation\ValidationException $e) {
@@ -745,15 +765,32 @@ class ProviderController extends Controller
     public function destroy(string $id)
     {
         try {
+            $id_actor = session('id_actor');
             $providers = DB::select('CALL sp_show_proveedor(?)', [$id]);
             $provider = $providers[0];
+            $trade_name_provider = $provider->nombre_comercial;
+            $name_provider = $provider->nombre;
             $tipo_provider = $provider->tipo_proveedor;
             if ($tipo_provider == 1){
                 $imagen_provider = $provider->pena_imagen;
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Eliminacion de ' . $name_provider,
+                    'Proveedor',
+                    'ki-trash',
+                    5,
+                 ]);
 
             }
             else {
                 $imagen_provider = $provider->peju_imagen;
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Eliminacion de ' . $trade_name_provider,
+                    'Proveedor',
+                    'ki-trash',
+                    5,
+                 ]);
 
             }
             
@@ -763,6 +800,8 @@ class ProviderController extends Controller
                 }
             }
             DB::delete('CALL sp_delete_proveedor(?)', [$id]);
+
+
             return redirect()->route('provider.index')->with('Success', 'Proveedor eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)

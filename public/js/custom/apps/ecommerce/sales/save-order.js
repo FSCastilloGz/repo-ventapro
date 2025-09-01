@@ -122,6 +122,13 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                 .getAttribute(
                                     "data-kt-ecommerce-edit-image-filter"
                                 );
+                            const imagensymbol = row
+                                .querySelector(
+                                    '[data-kt-ecommerce-edit-order-filter="image"]'
+                                )
+                                .getAttribute(
+                                    "data-kt-ecommerce-edit-image-symbol"
+                                );
                             // Extrae la URL de la imagen
                             const productName = row.querySelector(
                                 '[data-kt-ecommerce-edit-order-filter="product"]'
@@ -170,6 +177,15 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     productId
                                 );
                                 subTr.style.display = "none";
+                                
+                                let imagevisible = '';
+
+                                if (imagen !== "http://localhost/storage") {
+                                    imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
+                                } else {
+                                    imagevisible = `<span class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${imagensymbol}</span>`;
+                                }
+
 
                                 // Agrega un atributo para identificar la fila
                                 tr.innerHTML = `
@@ -177,7 +193,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
                                         <!-- Imagen -->
                                         <a class="symbol symbol-50px flex-shrink-0">
-                                            <span class="symbol-label" style="background-image:url(${imagen});"></span>
+                                            ${imagevisible}
                                         </a>
                                         <!-- Texto -->
                                         <div class="flex-grow-1 text-wrap">

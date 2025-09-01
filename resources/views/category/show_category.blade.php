@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('category.index') }}" class="text-muted text-hover-primary">Categoría</a>
+                                <a href="{{ route('category.index') }}" class="text-muted text-hover-primary">Categorías</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -178,7 +178,7 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de categoría</label>
+                                        <label class="form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="category_name"

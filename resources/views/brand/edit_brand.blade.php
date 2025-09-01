@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('brand.index') }}" class="text-muted text-hover-primary">Marca</a>
+                                <a href="{{ route('brand.index') }}" class="text-muted text-hover-primary">Marcas</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -88,7 +88,7 @@
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado de la categoría.</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -112,16 +112,15 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="required form-label">Nombre de la marca</label>
+                                        <label class="required form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="brand_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de la marca"
+                                            class="form-control form-control-solid mb-2" placeholder="Nombre"
                                             value="{{ $nombre_brand }}" />
                                         <!--end::Input-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Se requiere un nombre de marca y se recomienda ser
-                                            único.</div>
+                                        <div class="text-muted fs-7">Se requiere un nombre que sea unico.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
@@ -131,11 +130,10 @@
                                         <label class="form-label">Descripción</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <textarea name="brand_description" placeholder="Descripción de la marca" class="form-control form-control-solid mb-2">{{ $descripcion_brand }}</textarea>
+                                        <textarea name="brand_description" placeholder="Descripción" class="form-control form-control-solid mb-2">{{ $descripcion_brand }}</textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Establezca una descripción para la marca para
-                                            mejorar la visibilidad.</div>
+                                        <div class="text-muted fs-7">Establecer una descripción.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
@@ -191,7 +189,7 @@
                             stringLength: {
                                 min: 3,
                                 max: 30,
-                                message: 'El nombre de la marca debe tener entre 3 y 30 caracteres'
+                                message: 'El nombre debe tener entre 3 y 30 caracteres'
                             },
 
                         }
@@ -200,7 +198,7 @@
                         validators: {
                             stringLength: {
                                 max: 256,
-                                message: 'La descripción de la marca no debe exceder los 256 caracteres'
+                                message: 'La descripción no debe exceder los 256 caracteres'
                             },
                         }
                     },

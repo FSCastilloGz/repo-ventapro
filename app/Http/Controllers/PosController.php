@@ -22,8 +22,12 @@ class PosController extends Controller
             $productos = DB::select('CALL get_productos_por_categoria(?)', [$categoria->id_categoria]);
             $productosPorCategoria[$categoria->id_categoria] = $productos;
         }
+        $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $porcentaje = $setting->porcentaje;
+        $venta_igv = $setting->venta_igv;
 
-        return view('pos.pos', compact('categorias', 'productosPorCategoria', 'typepayments'));
+        return view('pos.pos', compact('categorias', 'productosPorCategoria', 'typepayments', 'porcentaje', 'venta_igv'));
     }
 
     /**
@@ -55,29 +59,38 @@ class PosController extends Controller
 
             $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
+            $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+            $setting = $settings[0];
+            $porcentaje = $setting->porcentaje;
+            $venta_igv = $setting->venta_igv;
+            $venta_serie = $setting->venta_serie;
+            $venta_numero = $setting->venta_numero;
+            $tipo_comprobante_id = $setting->tipo_comprobante_id;
+            $cliente_id = $setting->cliente_id;
+
+
+
             // Procesar los datos de venta
-            $CustomerId = 3;
-            $paymentMethodId = 1;
+            $CustomerId = $cliente_id;
+            $paymentMethodId = $tipo_comprobante_id;
             $type_paymentId = $request->input('type_payment');
-            $serie = 'fa';
-            $numero = 12;
+            $serie = $venta_serie;
+            $numero = $venta_numero;
             $date = date('Y-m-d');
             $igv_amount = $request->input('igv_amount_input');
             $perception_amount = 0;
-            $igv_checkbox = 1;
+            $igv_checkbox = $venta_igv;
             $igv_porcentage = $request->input('igv_porcentage');
             $grand_total = $request->input('grand_total');
-            $notes = 'no se';
+            $notes = '';
             $products = $request->input('products');
             $file_comprobante = null;
+            $comprobante_digital = $request->has('comprobante_digital');
 
             if ($file_comprobante) {
                 // Guardar la imagen en el storage
                 $file_comprobante = $file_comprobante->store('media/sales', 'public');
             }
-
-                                   // Validar la imagen
-
             // Llamar al SP para insertar venta
             $results = DB::select('CALL sp_insert_pos(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)', [
                 $date,
@@ -105,14 +118,6 @@ class PosController extends Controller
 
             // Insertar los productos asociados de venta
             foreach ($products as $product) {
-                DB::insert('CALL sp_insert_producto_pos(?, ?, ?, ?, ?)', [
-                    $lastVentaId,
-                    $product['id'],
-                    $product['quantity'],
-                    $product['price'],
-                    $product['subtotal'],
-                ]);
-
                     $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
                     $producto = $productos[0];
                     $producto_estante = $producto->stock_estante;
@@ -124,7 +129,7 @@ class PosController extends Controller
                         $product['id'],
                         'Venta',
                         $fecha,
-                        'Venta de producto',
+                        'Venta de producto, boleta: '. $serie. '-'. $numero,
                         null,
                         $product['quantity'],
                         $total_stock,
@@ -135,11 +140,38 @@ class PosController extends Controller
                         $lastVentaId,
                         null,
                     ]);
+
+
+                DB::insert('CALL sp_insert_producto_pos(?, ?, ?, ?, ?)', [
+                    $lastVentaId,
+                    $product['id'],
+                    $product['quantity'],
+                    $product['price'],
+                    $product['subtotal'],
+                ]);
+
+
             }
 
-            return redirect()->route('pos.index')->with([
-                'Success' => 'Venta creada correctamente.',
+            if ($comprobante_digital) {
+                return redirect()->route('pos.index')->with([
+                'Success' => false,
                 'lastVentaId' => $lastVentaId,
+            ]);
+            }
+            else {
+                return redirect()->route('pos.index')->with([
+                'Success' => 'Venta creada correctamente.',
+                'lastVentaId' => false,
+            ]);
+            }
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT) .
+                'POS',
+                'ki-add-item',
+                3,
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
@@ -153,6 +185,17 @@ class PosController extends Controller
         // Obtener los productos del comprobante
         $productos = DB::select("CALL sp_show_producto_venta(?)", [$id]);
 
+        $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $empresa = $setting->nombre_empresa;
+        $propietario = $setting->propietario;
+        $ruc = $setting->ruc;
+        $direccion = $setting->direccion;
+        $porcentaje = $setting->porcentaje;
+        $correo = $setting->correo;
+        $telefono = $setting->telefono;
+
+
         // Obtener la venta. Como sp_view_venta() devuelve muchas ventas,
         // aquí podrías filtrar la que necesitas, por ejemplo:
         $ventas = DB::select("CALL sp_view_venta()");
@@ -163,7 +206,14 @@ class PosController extends Controller
         // Filtramos la venta específica
         $venta = collect($ventas)->firstWhere('id_venta', $id);
 
-        $pdf = Pdf::loadView('pos.receipt_pos', compact('venta', 'productos', 'total_venta'));
+        $pdf = Pdf::loadView('pos.receipt_pos', compact('venta', 'productos', 'total_venta'
+        ,'empresa'
+,'propietario'
+,'ruc'
+,'direccion'
+,'porcentaje'
+,'correo'
+,'telefono'));
 
         return $pdf->stream('comprobante-'.$venta->id_venta.'.pdf');
     }

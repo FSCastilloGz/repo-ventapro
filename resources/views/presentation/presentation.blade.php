@@ -312,11 +312,13 @@
                                                                 <a href="{{ route('presentation.status', $presentation->id_unidad_medida) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $presentation->id_unidad_medida }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
+                                                            @if ($presentation->cantidad_productos == 0)
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $presentation->id_unidad_medida }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

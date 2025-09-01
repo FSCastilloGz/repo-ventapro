@@ -43,12 +43,21 @@ class BrandController extends Controller
             $nombre_brand = $request->input('brand_name');
             $descripcion_brand = $request->input('brand_description');
             $estado_brand = (int) $request->input('brand_status');
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
 
             DB::insert('CALL sp_insert_marca(?, ?, ?)', [
                 $nombre_brand,
                 $descripcion_brand,
                 $estado_brand,
+            ]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Creacion de ' . $nombre_brand,
+            'Marca',
+            'ki-add-item',
+            3,
             ]);
 
             return redirect()->route('brand.index')->with('Success', 'Marca creada correctamente.');
@@ -125,12 +134,21 @@ class BrandController extends Controller
             $nombre_brand = $request->input('brand_name');
             $descripcion_brand = $request->input('brand_description');
             $estado_brand = (int) $request->input('brand_status');
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             DB::update('CALL sp_update_marca(?, ?, ?, ?)', [
                 $id,
                 $nombre_brand,
                 $descripcion_brand,
                 $estado_brand,
+            ]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ' . $nombre_brand,
+            'Marca',
+            'ki-pencil',
+            2,
             ]);
 
             return redirect()->route('brand.index')->with('Success', 'Marca actualizada correctamente.');
@@ -150,7 +168,27 @@ class BrandController extends Controller
     public function destroy(string $id)
     {
         try {
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
+
+            $brands = DB::select('CALL sp_show_marca(?)', [$id]);
+
+
+            if (empty($brands)) {
+                return redirect()->route('brand.index')->with('Error', 'Marca no encontrada.');
+            }
+            $brand = $brands[0];
+            $nombre_brand = $brand->nombre_marca;
+
             DB::delete('CALL sp_delete_marca(?)', [$id]);
+            
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Eliminacion de ' . $nombre_brand,
+            'Marca',
+            'ki-trash',
+            5,
+            ]);
+
             return redirect()->route('brand.index')->with('Success', 'Marca eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
@@ -169,7 +207,22 @@ class BrandController extends Controller
     public function status(string $id)
     {
         try {
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
+
+            $brands = DB::select('CALL sp_show_marca(?)', [$id]);
+            if (empty($brands)) {
+                return redirect()->route('brand.index')->with('Error', 'Marca no encontrada.');
+            }
+            $brand = $brands[0];
+            $nombre_brand = $brand->nombre_marca;
             DB::update('CALL sp_status_marca(?)', [$id]);
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ' . $nombre_brand,
+            'Marca',
+            'ki-pencil',
+            2,
+            ]);
             return redirect()->route('brand.index')->with('Success', 'Estado de la marca actualizado correctamente.');
         } catch (\Exception $e) {
             return redirect()->route('brand.index')

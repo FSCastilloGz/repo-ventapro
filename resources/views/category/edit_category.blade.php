@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('category.index') }}" class="text-muted text-hover-primary">Categoría</a>
+                                <a href="{{ route('category.index') }}" class="text-muted text-hover-primary">Categorías</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -95,7 +95,7 @@
                                             <label
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                title="Change avatar">
+                                                title="Cambiar avatar">
                                                 <!--begin::Icon-->
                                                 <i class="ki-duotone ki-pencil fs-7">
                                                     <span class="path1"></span>
@@ -112,7 +112,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                title="Cancel avatar">
+                                                title="cancelar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -123,7 +123,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                title="Remove avatar">
+                                                title="Eliminar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -143,7 +143,7 @@
                                             <label
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                title="Change avatar">
+                                                title="Cambiar avatar">
                                                 <!--begin::Icon-->
                                                 <i class="ki-duotone ki-pencil fs-7">
                                                     <span class="path1"></span>
@@ -160,7 +160,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                title="Cancel avatar">
+                                                title="cancelar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -171,7 +171,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                title="Remove avatar">
+                                                title="Eliminar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -182,9 +182,7 @@
                                     @endif
                                     <!--end::Image input-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
-                                        *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div>
+                                    <div class="text-muted fs-7">Establezca la imagen. Solo se aceptan archivos de imagen *.png, *.jpg y *. jpeg.</div>
                                     <!--end::Description-->
                                 </div> <!--end::Card body-->
                             </div>
@@ -219,7 +217,7 @@
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado de la categoría.</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -243,7 +241,7 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="required form-label">Nombre de categoría</label>
+                                        <label class="required form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="category_name"
@@ -251,8 +249,7 @@
                                             value="{{ $nombre_category }}" />
                                         <!--end::Input-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Se requiere un nombre de categoría y se recomienda ser
-                                            único.</div>
+                                        <div class="text-muted fs-7">Se requiere un nombre que sea unico.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
@@ -265,8 +262,7 @@
                                         <textarea name="category_description" placeholder="Descripción de la categoría" class="form-control form-control-solid mb-2">{{ $descripcion_category }}</textarea>
                                         <!--end::Editor-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Establezca una descripción para la categoría para
-                                            mejorar la visibilidad.</div>
+                                        <div class="text-muted fs-7">Establezca una descripción para mejorar la visibilidad.</div>
                                         <!--end::Description-->
                                     </div>
                                     <!--end::Input group-->
@@ -331,7 +327,7 @@
                         validators: {
                             stringLength: {
                                 max: 256,
-                                message: 'La descripción de la categoría no debe exceder los 256 caracteres'
+                                message: 'La descripción no debe exceder los 256 caracteres'
                             },
                         }
                     },

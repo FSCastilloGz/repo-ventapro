@@ -23,11 +23,22 @@ class PurchaseOrderController extends Controller
      */
     public function create()
     {
+        $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $porcentaje = $setting->porcentaje;
+        $orden_compra_igv = $setting->orden_compra_igv;
+        $orden_compra_serie = $setting->orden_compra_serie;
+        $orden_compra_numero = $setting->orden_compra_numero;
+
+
         $providers = DB::select('CALL sp_proveedor_compra()');
         $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
         $products = DB::select('CALL sp_producto_compra()');
         $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
-        return view('purchase_order.create_purchase_order', compact('providers', 'paymentmethods', 'products', 'typepayments'));
+        return view('purchase_order.create_purchase_order', compact('providers', 'paymentmethods', 'products', 'typepayments', 'porcentaje',
+        'orden_compra_igv',
+        'orden_compra_serie',
+        'orden_compra_numero'));
     }
 
     /**
@@ -113,6 +124,14 @@ class PurchaseOrderController extends Controller
                 ]);
             }
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT),
+                'Orden de compra',
+                'ki-add-item',
+                3,
+            ]);
+
             return redirect()->route('purchase.order.index')->with('Success', 'Orden de compra creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
@@ -155,6 +174,7 @@ class PurchaseOrderController extends Controller
             $provider = $providers[0];
             $provider_nombre = $provider->nombre_visible;
             $provider_imagen = $provider->imagen_visible;
+            $provider_numero_documento = $provider->numero_documento;
             
             $type_vouchers = DB::select('CALL sp_show_tipo_comprobante(?)', [$purchase_id_tipo_comprobante]);
             $type_voucher = $type_vouchers[0];
@@ -186,6 +206,7 @@ class PurchaseOrderController extends Controller
             'purchase_archivo',
             'provider_nombre', 
             'provider_imagen',
+            'provider_numero_documento',
             'type_voucher_nombre',
             'type_payment_nombre',
             'products',
@@ -231,8 +252,9 @@ class PurchaseOrderController extends Controller
             $provider_id = $provider->id_proveedor;
             $provider_nombre = $provider->nombre_visible;
             $provider_imagen = $provider->imagen_visible;
+            $provider_numero = $provider->numero_documento;
 
-            $proveedores = DB::select('CALL sp_proveedor_compra()');
+            $proveedores = DB::select('CALL sp_edit_proveedor_compra(?)', [$provider_id]);
             $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
             $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
 
@@ -268,6 +290,7 @@ class PurchaseOrderController extends Controller
             'provider_id',
             'provider_nombre', 
             'provider_imagen',
+            'provider_numero',
             'type_voucher_id',
             'type_payment_id',
             'products',
@@ -362,6 +385,14 @@ class PurchaseOrderController extends Controller
             ]);
         }
 
+        DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT),
+            'Orden de compra',
+            'ki-pencil',
+            2,
+        ]);
+
         return redirect()->route('purchase.order.index')->with('Success', 'Orden de compra actualizada correctamente.');
     } catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->back()->withErrors($e->validator)->withInput();
@@ -378,8 +409,24 @@ class PurchaseOrderController extends Controller
     public function destroy(string $id)
     {
         try {
+            $id_actor = session('id_actor');
+            $purchases = DB::select('CALL sp_show_orden_compra(?)', [$id]);
+            if (empty($purchases)) {
+                return redirect()->route('purchase.order.index')->with('Error', 'Orden de compra no encontrada.');
+            }
+            $purchase = $purchases[0];
+            $purchase_numero_comprobante = $purchase->numero_comprobante;
+            $purchase_serie = $purchase->serie;
 
             DB::delete('CALL sp_delete_orden_compra(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Eliminacion de ' . $purchase_serie. '-' . str_pad($purchase_numero_comprobante, 7, '0', STR_PAD_LEFT),
+            'Orden de compra',
+            'ki-trash',
+            5,
+           ]);
             return redirect()->route('purchase.order.index')->with('Success', 'orden de compra eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)

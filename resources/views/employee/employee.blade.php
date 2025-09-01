@@ -323,11 +323,14 @@
                                                                 <a href="{{ route('employee.status', $employee->id_empleado) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $employee->id_empleado }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
+                                                            @if ($employee->cantidad_usuarios == 0)
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $employee->id_empleado }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

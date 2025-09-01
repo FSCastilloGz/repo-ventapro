@@ -220,8 +220,8 @@ License: For each use you must have a valid license purchased only from above li
                             user: {
                                 validators: {
                                     stringLength: {
-                                        max: 8,
-                                        message: 'El usuario no puede tener más de 8 caracteres',
+                                        max: 100,
+                                        message: 'El usuario no puede tener más de 100 caracteres',
                                     },
                                     notEmpty: {
                                         message: "Se requiere el usuario",
@@ -327,6 +327,21 @@ License: For each use you must have a valid license purchased only from above li
                 },
             };
         })();
+        var KTBajaGeneral = (function() {
+            return {
+                init: function() {
+                    Swal.fire({
+                        text: "Lo sentimos, Su cuenta esta desactivada.",
+                        icon: "error",
+                        buttonsStyling: true,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        },
+                    });
+                },
+            };
+        })();
         var KTNotRobot = (function() {
             return {
                 init: function() {
@@ -348,6 +363,9 @@ License: For each use you must have a valid license purchased only from above li
             }
             if(notification === "not-robot") {
                 KTNotRobot.init();
+            }
+            if(notification === "baja") {
+                KTBajaGeneral.init();
             }
         });
     </script>
@@ -386,7 +404,8 @@ License: For each use you must have a valid license purchased only from above li
                 `;
             }
         }
-    </script> <!--end::Custom Javascript-->
+    </script>
+     <!--end::Custom Javascript-->
     <!--end::Javascript-->
     <script src="https://www.google.com/recaptcha/api.js?render=6LeRUEwrAAAAAMpjuX7vS3EHJ2H_Tvoi41_2y1wm"></script>
 </body>

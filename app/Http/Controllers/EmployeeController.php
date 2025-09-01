@@ -14,7 +14,11 @@ class EmployeeController extends Controller
      */
     public function index()
     {
-        $employees = DB::select('CALL sp_view_empleado()');
+        $id_actor = session('id_actor');
+        $users = DB::select('CALL sp_show_usuario(?)', [$id_actor]);
+        $user = $users[0];
+        $user_id_empleado = $user->id_empleado;
+        $employees = DB::select('CALL sp_view_empleado(?)', [$user_id_empleado]);
         return view('employee.employee', compact('employees'));
     }
 
@@ -32,16 +36,11 @@ class EmployeeController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-    try {
-
+        try {
             // Validar la solicitud
             $request->validate([
                 'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -67,9 +66,8 @@ class EmployeeController extends Controller
             [
                 'number_document.unique' => 'El numero de documento ya está en uso.',
 
-            ],
-
-        );
+            ],);
+            $id_actor = session('id_actor');
 
             $imagen_employee = $request->file('avatar');
             $status_employee = (int) $request->input('employee_status');
@@ -97,15 +95,14 @@ class EmployeeController extends Controller
             $province_employee = $request->input('province');
             $district_employee = $request->input('district');
 
-                        // Validar la imagen
+            // Validar la imagen
             if ($imagen_employee) {
                 // Guardar la imagen en el storage
                 $imagen_employee = $imagen_employee->store('media/employees', 'public');
             }
 
-
             // Llamar al SP para insertar el empleado
-            DB::insert('CALL sp_insert_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+            DB::insert('CALL sp_insert_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
                 $imagen_employee,
                 $name_employee,
                 $last_name_patern_employee,
@@ -127,20 +124,28 @@ class EmployeeController extends Controller
                 $department_employee,
                 $province_employee,
                 $district_employee,
+                0
             ]);
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $name_employee,
+                'Empleado',
+                'ki-add-item',
+                3,
+            ]);
 
             return redirect()->route('employee.index')->with('Success', 'empleado creado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('employee.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('employee.index')
-            ->with('Error', 'Ocurrió un error al crear el empleado : ' . $e->getMessage());
-    }
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('employee.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        }
+        catch (\Exception $e) {
+            return redirect()->route('employee.index')
+                ->with('Error', 'Ocurrió un error al crear el empleado : ' . $e->getMessage());
+        }
     }
 
 
@@ -254,38 +259,41 @@ class EmployeeController extends Controller
             $sexs = DB::select('CALL sp_exception_sexo(?)', [$empleado_id_denominacion_sexo]);
             
             return view('employee.edit_employee', compact(
-            'id', 
-            'empleado_estado', 
-            'empleado_numero_documento',
-            'empleado_id_nombre_documento', 
-            'empleado_nombre_documento', 
-            'empleado_pena_imagen', 
-            'empleado_nombre', 
-            'empleado_apellido_paterno', 
-            'empleado_apellido_materno',
-            'empleado_id_denominacion_sexo', 
-            'empleado_denominacion_sexo', 
-            'empleado_fecha_nacimiento', 
-            'empleado_pena_correo_electronico', 
-            'empleado_detalle_via', 
-            'empleado_numero',
-            'empleado_id_denominacion_via',
-            'empleado_denominacion_via',
-            'empleado_id_denominacion_zona', 
-            'empleado_denominacion_zona', 
-            'empleado_ubigeo',
-            'empleado_departamento', 
-            'empleado_provincia', 
-            'empleado_distrito', 
-            'empleado_numero_telefono', 
-            'empleado_operador',
-            'types_documents', 
-            'types_vias', 
-            'types_zonas', 
-            'sexs', 
-            'empleado_cargo',
+                'id', 
+                'empleado_estado', 
+                'empleado_numero_documento',
+                'empleado_id_nombre_documento', 
+                'empleado_nombre_documento', 
+                'empleado_pena_imagen', 
+                'empleado_nombre', 
+                'empleado_apellido_paterno', 
+                'empleado_apellido_materno',
+                'empleado_id_denominacion_sexo', 
+                'empleado_denominacion_sexo', 
+                'empleado_fecha_nacimiento', 
+                'empleado_pena_correo_electronico', 
+                'empleado_detalle_via', 
+                'empleado_numero',
+                'empleado_id_denominacion_via',
+                'empleado_denominacion_via',
+                'empleado_id_denominacion_zona', 
+                'empleado_denominacion_zona', 
+                'empleado_ubigeo',
+                'empleado_departamento', 
+                'empleado_provincia', 
+                'empleado_distrito', 
+                'empleado_numero_telefono', 
+                'empleado_operador',
+                'types_documents', 
+                'types_vias', 
+                'types_zonas', 
+                'sexs', 
+                'empleado_cargo',
 
             ));
+
+
+
         } catch (\Exception $e) {
             return redirect()->back()->with('Error', 'Ocurrió un error inesperado: ' . $e->getMessage());
         }
@@ -299,11 +307,11 @@ class EmployeeController extends Controller
     public function update(Request $request, string $id)
     {
     try {
+            $id_actor = session('id_actor');
+
             $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
             $employee = $employees[0];
             $id_actor_employee = $employee->id_actor;
-
-
 
             // Validar la solicitud
             $request->validate([
@@ -330,9 +338,7 @@ class EmployeeController extends Controller
             [
                 'number_document.unique' => 'El numero de documento ya está en uso.',
 
-            ],
-
-        );
+            ],);
 
             $imagen_employee = $request->file('avatar');
             $status_employee = (int) $request->input('employee_status');
@@ -368,22 +374,17 @@ class EmployeeController extends Controller
                 if (Storage::disk('public')->exists($imagen_empleado)) {
                     Storage::disk('public')->delete($imagen_empleado);
                 }
-                $imagen_employee = null; // ya no guardamos nada
+                $imagen_empleado = null; // ya no guardamos nada
             }
-            elseif ($imagen_employee) {
+            if ($imagen_employee) {
                 if ($imagen_empleado && Storage::disk('public')->exists($imagen_empleado)) {
                     Storage::disk('public')->delete($imagen_empleado);
                 }
-                $imagen_employee = $imagen_employee->store('media/customers', 'public');
+                $imagen_employee = $imagen_employee->store('media/employees', 'public');
             }
             else {
                 $imagen_employee = $imagen_empleado; // conservar si no hay cambios
             }
-
-
-                       
-
-
 
             // Llamar al SP para insertar el empleado
             DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
@@ -411,8 +412,13 @@ class EmployeeController extends Controller
                 $district_employee,
             ]);
 
-
-
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $name_employee,
+                'Empleado',
+                'ki-pencil',
+                2,
+            ]);
 
             return redirect()->route('employee.index')->with('Success', 'empleado editado correctamente.');
     }
@@ -434,16 +440,28 @@ class EmployeeController extends Controller
     public function destroy(string $id)
     {
         try {
+            $id_actor = session('id_actor');
+
             $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
             $employee = $employees[0];
             $imagen_employee = $employee->pena_imagen;
-            
+            $empleado_nombre = $employee->nombre;
+
             if ($imagen_employee) {
                 if (Storage::disk('public')->exists($imagen_employee)) {
                     Storage::disk('public')->delete($imagen_employee);
                 }
             }
             DB::delete('CALL sp_delete_empleado(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Eliminacion de ' . $empleado_nombre,
+                'Empleado',
+                'ki-destroy',
+                5,
+            ]);
+
             return redirect()->route('employee.index')->with('Success', 'empleado eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
@@ -462,9 +480,21 @@ class EmployeeController extends Controller
     public function status(Request $request, string $id)
     {
         try {
-              // Llamar al SP para habilitar o deshabilitar la categoría
+            $id_actor = session('id_actor');
+            $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
+            if (empty($employees)) {
+                return redirect()->route('employee.index')->with('Error', 'empleado no encontrado.');
+            }
+            $employee = $employees[0];
+            $empleado_nombre = $employee->nombre;
             DB::update('CALL sp_status_empleado(?)', [$id]);
-
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $empleado_nombre,
+                'Empleado',
+                'ki-pencil',
+                2,
+            ]);
             return redirect()->route('employee.index')->with('Success', 'empleado actualizado correctamente.');
         } catch (\Exception $e) {
             return redirect()->route('employee.index')->with('Error', 'Ocurrió un error al actualizar el empleado: ' . $e->getMessage());

@@ -68,6 +68,8 @@
                                         <!--begin::Users-->
                                         <div class="fw-bold text-gray-600 mb-5">Usuarios totales con este rol:
                                             {{ $rol->cantidad_usuarios }}</div>
+                                        <div class="fw-bold text-gray-600 mb-5">Estado:
+                                            {{ $rol->estado == '1' ? 'Activo' : 'Inactivo' }}</div>
                                         <!--end::Users-->
                                         <!--begin::Permissions-->
                                         <div class="d-flex flex-column text-gray-600">
@@ -126,11 +128,14 @@
                                                     <a href="{{ route('rol.status', $rol->id_rol_usuario) }}"
                                                         class="menu-link px-3">Activar</a>
                                                 </div>
-                                                <div class="menu-item px-3">
-                                                    <a onclick="showSwalModule('{{ $rol->id_rol_usuario }}')"
-                                                        id="Id" class="menu-link px-3"
-                                                        data-kt-filter="delete_row">Eliminar</a>
-                                                </div>
+                                                @if ($rol->cantidad_usuarios == 0)
+                                                    <div class="menu-item px-3">
+                                                        <a onclick="showSwalModule('{{ $rol->id_rol_usuario }}')"
+                                                            id="Id" class="menu-link px-3"
+                                                            data-kt-filter="delete_row">Eliminar</a>
+                                                    </div>
+
+                                                @endif
                                             @endif
                                             <!--end::Menu item-->
                                         </div>
@@ -178,6 +183,53 @@
             <!--end::Content-->
         </div>
         <!--end::Content wrapper-->
+                        @if ($errors->any())
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: `{!! implode('<br>', $errors->all()) !!}`,
+                                icon: "error",
+                                buttonsStyling: true,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+
+                @if (session('Error'))
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: "{{ session('Error') }}",
+                                icon: "error",
+                                buttonsStyling: true,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
+
+                @if (session('Success'))
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            Swal.fire({
+                                text: "{{ session('Success') }}",
+                                icon: "success",
+                                buttonsStyling: false,
+                                confirmButtonText: "¡Ok lo tengo!",
+                                customClass: {
+                                    confirmButton: "btn btn-light-primary",
+                                }
+                            });
+                        });
+                    </script>
+                @endif
         <!--begin::Footer-->
         @include('layouts.administrator_footer')
 
@@ -205,7 +257,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     // Replace 'author.destroy' with the actual route name for deletion
-                    const deleteUrl = `{{ route('category.delete', ['id' => ':id']) }}`.replace(
+                    const deleteUrl = `{{ route('rol.delete', ['id' => ':id']) }}`.replace(
                         ':id', Id);
 
                     // Redirect to the delete URL

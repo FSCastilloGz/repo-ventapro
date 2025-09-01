@@ -58,7 +58,7 @@
                         <!--begin::Col-->
                         <div class="col-md-3 col-lg-6 col-xl-6 col-xxl-3 ">
                             <!--begin::Card widget 4-->
-                            <div class="card card-flush h-md-90 mb-5 mb-xl-10 bg-light-primary">
+                            <div class="card card-flush h-md-90 mb-xl-10 bg-light-primary">
                                 <!--begin::Header-->
                                 <div class="card-header pt-5">
                                     <!--begin::Title-->
@@ -113,7 +113,7 @@
                         <!--begin::Col-->
                         <div class="col-md-3 col-lg-6 col-xl-6 col-xxl-3 ">
                             <!--begin::Card widget 4-->
-                            <div class="card card-flush h-md-90 mb-5 mb-xl-10 bg-light-info">
+                            <div class="card card-flush h-md-90  mb-xl-10 bg-light-info">
                                 <!--begin::Header-->
                                 <div class="card-header pt-5">
                                     <!--begin::Title-->
@@ -285,7 +285,7 @@
                         <!--begin::Col-->
                         <div class="col-md-3 col-lg-6 col-xl-6 col-xxl-3 ">
                             <!--begin::Card widget 4-->
-                            <div class="card card-flush h-md-90 mb-5 mb-xl-10 bg-light-danger">
+                            <div class="card card-flush h-md-90  mb-xl-10 bg-light-danger">
                                 <!--begin::Header-->
                                 <div class="card-header pt-5">
                                     <!--begin::Title-->
@@ -342,7 +342,7 @@
                         <!--begin::Col-->
                         <div class="col-md-3 col-lg-6 col-xl-6 col-xxl-3 ">
                             <!--begin::Card widget 4-->
-                            <div class="card card-flush h-md-90 mb-5 mb-xl-10 bg-light-warning">
+                            <div class="card card-flush h-md-90  mb-xl-10 bg-light-warning">
                                 <!--begin::Header-->
                                 <div class="card-header pt-5">
                                     <!--begin::Title-->
@@ -514,7 +514,7 @@
                     <!--begin::Row-->
                     <div class="row gx-5 gx-xl-10 mb-xl-10">
                         <!--begin::Col-->
-                        <div class="col-md-6 col-lg-6 col-xl-6 col-xxl-3">
+                        <div class="col-md-6 col-lg-6 col-xl-6 col-xxl-3 mb-10">
                             <!--begin::Chart widget 5-->
                             <div class="card card-flush h-md-100">
                                 <!--begin::Header-->

@@ -116,11 +116,11 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de unidad de medida</label>
+                                        <label class="form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="presentation_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de unidad de medida"
+                                            class="form-control form-control-solid mb-2" placeholder="Nombre"
                                             value="{{ $nombre_presentacion }}" readonly />
                                         <!--end::Input-->
                                         <!--begin::Description-->
@@ -132,11 +132,11 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de sigla</label>
+                                        <label class="form-label">Sigla</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="presentation_acronym"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de sigla"
+                                            class="form-control form-control-solid mb-2" placeholder="Sigla"
                                             value="{{ $acronimo_presentacion }}" readonly />
                                         <!--end::Input-->
                                         <!--begin::Description-->

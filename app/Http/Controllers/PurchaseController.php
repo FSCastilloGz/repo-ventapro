@@ -26,11 +26,23 @@ class PurchaseController extends Controller
      */
     public function create()
     {
+        $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $porcentaje = $setting->porcentaje;
+        $compra_igv = $setting->compra_igv;
+        $compra_serie = $setting->compra_serie;
+        $compra_numero = $setting->compra_numero;
+
+
         $providers = DB::select('CALL sp_proveedor_compra()');
         $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
         $products = DB::select('CALL sp_producto_compra()');
         $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
-        return view('purchase.create_purchase', compact('providers', 'paymentmethods', 'products', 'typepayments'));
+        return view('purchase.create_purchase', compact('providers', 'paymentmethods', 'products', 'typepayments',
+            'porcentaje',
+        'compra_igv',
+        'compra_serie',
+        'compra_numero'));
     }
 
     /**
@@ -111,15 +123,6 @@ class PurchaseController extends Controller
 
             // Insertar los productos asociados de compra
             foreach ($products as $product) {
-                DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
-                    $lastCompraId,
-                    $product['id'],
-                    $product['provider_id_bonus'],
-                    $product['quantity_bonus'],
-                    $product['quantity'],
-                    $product['price'],
-                    $product['subtotal'],
-                ]);
                 if ($product['provider_id_bonus'] != null) {
                     if ($product['id'] == $product['provider_id_bonus']) {
                         $total_cantidad = $product['quantity_bonus'] + $product['quantity'];
@@ -134,7 +137,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto con ' . $product['quantity_bonus'] . ' bonus extra',
+                            'Compra de producto mas ' . $product['quantity_bonus'] . ' bonus extra. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $total_cantidad,
                             null,
                             $total_stock,
@@ -157,7 +160,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto',
+                            'Compra de producto. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity'],
                             null,
                             $total_stock,
@@ -180,7 +183,7 @@ class PurchaseController extends Controller
                             $product['provider_id_bonus'],
                             'Bonus',
                             $fecha,
-                            $product['quantity_bonus'] . ' bonus de compra',
+                            $product['quantity_bonus'] . ' bonus de compra. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity_bonus'],
                             null,
                             $total_stock,
@@ -205,7 +208,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto',
+                            'Compra de producto. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity'],
                             null,
                             $total_stock,
@@ -218,10 +221,24 @@ class PurchaseController extends Controller
                         ]);
                 }
 
-
-
+                DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                    $lastCompraId,
+                    $product['id'],
+                    $product['provider_id_bonus'],
+                    $product['quantity_bonus'],
+                    $product['quantity'],
+                    $product['price'],
+                    $product['subtotal'],
+                ]);
             }
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Creacion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT),
+            'Compra',
+            'ki-add-item',
+            3,
+           ]);
             return redirect()->route('purchase.index')->with('Success', 'Compra creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
@@ -258,11 +275,13 @@ class PurchaseController extends Controller
             $purchase_id_usuario = $purchase->id_usuario;
             $purchase_id_tipo_comprobante = $purchase->id_tipo_comprobante;
             $purchase_archivo = $purchase->archivo;
+            $purchase_estado_a_i = $purchase->estado_a_i;
 
             $providers = DB::select('CALL sp_show_proveedor_compra(?)', [$purchase_id_proveedor]);
             $provider = $providers[0];
             $provider_nombre = $provider->nombre_visible;
             $provider_imagen = $provider->imagen_visible;
+            $provider_numero_documento = $provider->numero_documento;
             
             $type_vouchers = DB::select('CALL sp_show_tipo_comprobante(?)', [$purchase_id_tipo_comprobante]);
             $type_voucher = $type_vouchers[0];
@@ -293,10 +312,12 @@ class PurchaseController extends Controller
             'purchase_archivo',
             'provider_nombre', 
             'provider_imagen',
+            'provider_numero_documento',
             'type_voucher_nombre',
             'type_payment_nombre',
             'products',
             'productos',
+            'purchase_estado_a_i'
             
             ));
         } catch (\Exception $e) {
@@ -332,6 +353,7 @@ class PurchaseController extends Controller
             $purchase_id_usuario = $purchase->id_usuario;
             $purchase_id_tipo_comprobante = $purchase->id_tipo_comprobante;
             $purchase_archivo = $purchase->archivo;
+            $purchase_estado_a_i = $purchase->estado_a_i;
 
             $providers = DB::select('CALL sp_show_proveedor_compra(?)', [$purchase_id_proveedor]);
             $provider = $providers[0];
@@ -339,7 +361,7 @@ class PurchaseController extends Controller
             $provider_nombre = $provider->nombre_visible;
             $provider_imagen = $provider->imagen_visible;
 
-            $proveedores = DB::select('CALL sp_proveedor_compra()');
+            $proveedores = DB::select('CALL sp_edit_proveedor_compra(?)', [$provider_id]);
             $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
             $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
 
@@ -381,7 +403,8 @@ class PurchaseController extends Controller
             'proveedores',
             'paymentmethods',
             'typepayments',
-            
+                        'purchase_estado_a_i'
+
             ));
         } catch (\Exception $e) {
             return redirect()->route('purchase.index')->with('Error', 'Error al obtener la compra: ' . $e->getMessage());
@@ -433,11 +456,11 @@ class PurchaseController extends Controller
         $notes = $request->input('notes');
         $products = $request->input('products');
 
-            $purchases = DB::select('CALL sp_show_compra(?)', [$id]);
-            $purchase = $purchases[0];
-            $archivo_purchase = $purchase->archivo;
-            $estado_purchase = $purchase->estado;
-                    // Si el usuario marcó para eliminar la imagen existente
+        $purchases = DB::select('CALL sp_show_compra(?)', [$id]);
+        $purchase = $purchases[0];
+        $archivo_purchase = $purchase->archivo;
+        $estado_purchase = $purchase->estado;
+                // Si el usuario marcó para eliminar la imagen existente
 
         if ($eliminarArchivo) {
             if ($archivo_purchase && Storage::disk('public')->exists($archivo_purchase)) {
@@ -452,6 +475,27 @@ class PurchaseController extends Controller
         } else {
             $file_comprobante = $archivo_purchase; // conservar si no hay cambios
         }
+
+        $productosActuales = DB::table('detalle_compra')
+            ->where('id_compra', $id)
+            ->get();
+
+        foreach ($productosActuales as $detalle) {
+            DB::table('productos')
+                ->where('id_producto', $detalle->id_producto)
+                ->decrement('stock_almacen', $detalle->cantidad);
+
+            if ($detalle->id_producto_bonus) {
+                if ($detalle->cantidad_bonus) {
+
+                    DB::table('productos')
+                    ->where('id_producto', $detalle->id_producto_bonus)
+                    ->decrement('stock_almacen', $detalle->cantidad_bonus);
+                }
+
+            }
+        }
+
 
         if ($estado_purchase === 1){
             // Llamar al SP para actualizar compra
@@ -478,21 +522,11 @@ class PurchaseController extends Controller
             
             // Eliminar productos actuales de esa compra para hacer una actualización limpia
             DB::statement('CALL sp_delete_producto_por_compra(?)', [$id]);
-            DB::statement('CALL sp_delete_compra_kardex(?)', [$id]);
             $fecha = date('Y-m-d');
 
             // Insertar los productos actualizados
             foreach ($products as $product) {
-                DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
-                    $id,
-                    $product['id'],
-                    $product['provider_id_bonus'],
-                    $product['quantity_bonus'],
-                    $product['quantity'],
-                    $product['price'],
-                    $product['subtotal'],
-                ]);
-                                if ($product['provider_id_bonus'] != null) {
+                if ($product['provider_id_bonus'] != null) {
                     if ($product['id'] == $product['provider_id_bonus']) {
                         $total_cantidad = $product['quantity_bonus'] + $product['quantity'];
                         $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
@@ -506,7 +540,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto con ' . $product['quantity_bonus'] . ' bonus extra',
+                            'Actualizacion de compra de producto mas ' . $product['quantity_bonus'] . ' bonus extra. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $total_cantidad,
                             null,
                             $total_stock,
@@ -517,6 +551,16 @@ class PurchaseController extends Controller
                             null,
                             $id
                         ]);
+                        DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                        $id,
+                        $product['id'],
+                        $product['provider_id_bonus'],
+                        $product['quantity_bonus'],
+                        $product['quantity'],
+                        $product['price'],
+                        $product['subtotal'],
+                         ]);
+                        
                     }else{
                         $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
                         $producto = $productos[0];
@@ -529,7 +573,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto',
+                            'Actualizacion de compra de producto. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity'],
                             null,
                             $total_stock,
@@ -552,7 +596,7 @@ class PurchaseController extends Controller
                             $product['provider_id_bonus'],
                             'Bonus',
                             $fecha,
-                            $product['quantity_bonus'] . ' bonus de compra',
+                            'Actualizacion: '. $product['quantity_bonus'] . ' bonus de compra. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity_bonus'],
                             null,
                             $total_stock,
@@ -563,6 +607,16 @@ class PurchaseController extends Controller
                             null,
                             $id
                         ]);
+
+                        DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                        $id,
+                        $product['id'],
+                        $product['provider_id_bonus'],
+                        $product['quantity_bonus'],
+                        $product['quantity'],
+                        $product['price'],
+                        $product['subtotal'],
+                         ]);
                     }
                 }
                 else {
@@ -577,7 +631,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto',
+                            'Actualizacion de compra de producto. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity'],
                             null,
                             $total_stock,
@@ -588,7 +642,21 @@ class PurchaseController extends Controller
                             null,
                             $id
                         ]);
+
+                        DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                        $id,
+                        $product['id'],
+                        $product['provider_id_bonus'],
+                        null,
+                        $product['quantity'],
+                        $product['price'],
+                        $product['subtotal'],
+                ]);
                 }
+
+
+
+
             }
             
         }
@@ -621,17 +689,8 @@ class PurchaseController extends Controller
 
             // Insertar los productos asociados de compra
             foreach ($products as $product) {
-                DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
-                    $lastCompraId,
-                    $product['id'],
-                    $product['provider_id_bonus'],
-                    $product['quantity_bonus'],
-                    $product['quantity'],
-                    $product['price'],
-                    $product['subtotal'],
-                ]);
 
-                                if ($product['provider_id_bonus'] != null) {
+                if ($product['provider_id_bonus'] != null) {
                     if ($product['id'] == $product['provider_id_bonus']) {
                         $total_cantidad = $product['quantity_bonus'] + $product['quantity'];
                         $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
@@ -645,7 +704,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto con ' . $product['quantity_bonus'] . ' bonus extra',
+                            'Compra de producto mas ' . $product['quantity_bonus'] . ' bonus extra. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $total_cantidad,
                             null,
                             $total_stock,
@@ -656,6 +715,15 @@ class PurchaseController extends Controller
                             null,
                             $lastCompraId
                         ]);
+                                        DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                    $lastCompraId,
+                    $product['id'],
+                    $product['provider_id_bonus'],
+                    $product['quantity_bonus'],
+                    $product['quantity'],
+                    $product['price'],
+                    $product['subtotal'],
+                ]);
                     }else{
                         $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
                         $producto = $productos[0];
@@ -668,7 +736,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto',
+                            'Compra de producto. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity'],
                             null,
                             $total_stock,
@@ -691,7 +759,7 @@ class PurchaseController extends Controller
                             $product['provider_id_bonus'],
                             'Bonus',
                             $fecha,
-                            $product['quantity_bonus'] . ' bonus de compra',
+                            $product['quantity_bonus'] . ' bonus de compra. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT),
                             $product['quantity_bonus'],
                             null,
                             $total_stock,
@@ -702,6 +770,16 @@ class PurchaseController extends Controller
                             null,
                             $lastCompraId
                         ]);
+
+                                        DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                    $lastCompraId,
+                    $product['id'],
+                    $product['provider_id_bonus'],
+                    $product['quantity_bonus'],
+                    $product['quantity'],
+                    $product['price'],
+                    $product['subtotal'],
+                ]);
                     }
                 }
                 else {
@@ -716,7 +794,7 @@ class PurchaseController extends Controller
                             $product['id'],
                             'Compra',
                             $fecha,
-                            'Compra de producto',
+                            'Compra de producto. Boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT) ,
                             $product['quantity'],
                             null,
                             $total_stock,
@@ -727,9 +805,32 @@ class PurchaseController extends Controller
                             null,
                             $lastCompraId
                         ]);
+
+                        DB::insert('CALL sp_insert_producto_compra(?, ?, ?, ?, ?, ?, ?)', [
+                        $lastCompraId,
+                        $product['id'],
+                        $product['provider_id_bonus'],
+                        null,
+                        $product['quantity'],
+                        $product['price'],
+                        $product['subtotal'],
+                ]);
                 }
+
+
+
+
+
             }
         }
+
+        DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT),
+            'Compra',
+            'ki-pencil',
+            2,
+        ]);
 
         return redirect()->route('purchase.index')->with('Success', 'Compra actualizada correctamente.');
     } catch (\Illuminate\Validation\ValidationException $e) {
@@ -751,9 +852,12 @@ class PurchaseController extends Controller
     public function destroy(string $id)
     {
         try {
-                        $purchases = DB::select('CALL sp_show_compra(?)', [$id]);
+            $purchases = DB::select('CALL sp_show_compra(?)', [$id]);
             $purchase = $purchases[0];
             $archivo_purchase = $purchase->archivo;
+            $purchase_numero_comprobante = $purchase->numero_comprobante;
+            $purchase_serie = $purchase->serie;
+             $id_actor = session('id_actor');
 
             if ($archivo_purchase) {
                 if (Storage::disk('public')->exists($archivo_purchase)) {
@@ -761,9 +865,33 @@ class PurchaseController extends Controller
                 }
             }
 
+        //             $productosActuales = DB::table('detalle_compra')
+        //     ->where('id_compra', $id)
+        //     ->get();
+
+        // foreach ($productosActuales as $detalle) {
+        //     DB::table('productos')
+        //         ->where('id_producto', $detalle->id_producto)
+        //         ->decrement('stock_almacen', $detalle->cantidad);
+
+        //     if ($detalle->id_producto_bonus != null) {
+        //             DB::table('productos')
+        //             ->where('id_producto', $detalle->id_producto_bonus)
+        //             ->decrement('stock_almacen', $detalle->cantidad_bonus);
+
+        //     }
+        // }
 
             DB::delete('CALL sp_delete_compra(?)', [$id]);
             DB::statement('CALL sp_delete_compra_kardex(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Eliminacion de ' . $purchase_serie. '-' . str_pad($purchase_numero_comprobante, 7, '0', STR_PAD_LEFT),
+            'Compra',
+            'ki-trash',
+            5,
+            ]);
 
             return redirect()->route('purchase.index')->with('Success', 'Compra eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
@@ -777,6 +905,194 @@ class PurchaseController extends Controller
         } catch (\Exception $e) {
             return redirect()->route('purchase.index')
                 ->with('Error', 'Ocurrió un error al eliminar la compra: ' . $e->getMessage());
+        }
+    }
+
+    public function status(Request $request, string $id)
+    {
+        try {
+            $id_actor = session('id_actor');
+
+            $purchases = DB::select('CALL sp_show_compra(?)', [$id]);
+            $purchase = $purchases[0];
+            $purchase_status = $purchase->estado_a_i;
+            $purchase_id_tipo_comprobante = $purchase->id_tipo_comprobante;
+            $purchase_id_comprobante = $purchase->id_comprobante;
+            $purchase_serie = $purchase->serie;
+            $purchase_numero = $purchase->numero_comprobante;
+
+            $fecha = date('Y-m-d');
+
+
+            if ($purchase_status == 1){
+                $productosActuales = DB::table('detalle_compra')
+                ->where('id_compra', $id)
+                ->get();
+                
+                foreach ($productosActuales as $detalle){
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    if ($producto_stock_almacen < $detalle->cantidad) {
+                        // Si el stock del producto es menor que la cantidad en detalle_compra, no se puede completar la compra
+                        return redirect()->route('purchase.index')->with('Error', 'No hay suficiente stock para completar la compra.');
+                    }
+                    if ($producto_stock_almacen < $detalle->cantidad_bonus) {
+                        // Si el stock del producto bono es menor que la cantidad en detalle_compra, no se puede completar la compra
+                        return redirect()->route('purchase.index')->with('Error', 'No hay suficiente stock para completar la compra.');
+                    }
+                }
+                foreach ($productosActuales as $detalle) {
+                    if ($detalle->id_producto_bonus != null) {
+                            $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto_bonus]);
+                            $producto = $products[0];
+                            $producto_stock_almacen = $producto->stock_almacen;
+                            $producto_estante = $producto->stock_estante;
+
+                            DB::table('productos')
+                            ->where('id_producto', $detalle->id_producto_bonus)
+                            ->decrement('stock_almacen', $detalle->cantidad_bonus);
+
+
+                           $total_stock = ($producto_estante + $producto_stock_almacen) - $detalle->cantidad_bonus;
+                            DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                                $detalle->id_producto_bonus,
+                                'Compra',
+                                $fecha,
+                                'Anular '.$detalle->cantidad_bonus.' bono de compra de producto. Boleta: '. $purchase_serie. '-'. str_pad($purchase_numero, 7, '0', STR_PAD_LEFT),
+                                $detalle->cantidad_bonus,
+                                null,
+                                $total_stock,
+                                null,
+                                null,
+                                $purchase_id_tipo_comprobante,
+                                $id_actor,
+                                null,
+                                $id
+                            ]);
+
+                    }
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    $producto_estante = $producto->stock_estante;
+                    
+                    DB::table('productos')
+                        ->where('id_producto', $detalle->id_producto)
+                        ->decrement('stock_almacen', $detalle->cantidad);
+
+
+                    
+                    $total_stock = ($producto_estante + $producto_stock_almacen) - $detalle->cantidad;
+                    $subtotal = $detalle->cantidad * $detalle->precio_total;
+
+
+                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                        $detalle->id_producto,
+                        'Compra',
+                        $fecha,
+                        'Anular compra de producto. Boleta: '. $purchase_serie. '-'. str_pad($purchase_numero, 7, '0', STR_PAD_LEFT),
+                        $detalle->cantidad,
+                        null,
+                        $total_stock,
+                        $detalle->precio_total,
+                        $subtotal,
+                        $purchase_id_comprobante,
+                        $id_actor,
+                        null,
+                        $id
+                    ]);
+
+                    
+                }
+                DB::update('CALL sp_status_compra(?)', [$purchase_id_comprobante]);
+                return redirect()->route('purchase.index')->with('Success', 'Compra actualizada correctamente.');
+
+            }
+            else {
+                
+                $productosActuales = DB::table('detalle_compra')
+                ->where('id_compra', $id)
+                ->get();
+                foreach ($productosActuales as $detalle) {
+                    if ($detalle->id_producto_bonus != null) {
+                            $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto_bonus]);
+                            $producto = $products[0];
+                            $producto_stock_almacen = $producto->stock_almacen;
+                            $producto_estante = $producto->stock_estante;
+
+                            DB::table('productos')
+                            ->where('id_producto', $detalle->id_producto_bonus)
+                            ->increment('stock_almacen', $detalle->cantidad_bonus);
+
+
+                           $total_stock = ($producto_estante + $producto_stock_almacen) + $detalle->cantidad_bonus;
+                            DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                                $detalle->id_producto_bonus,
+                                'Compra',
+                                $fecha,
+                                'Recuperar '.$detalle->cantidad_bonus.' bono de compra de producto. Boleta: '. $purchase_serie. '-'. str_pad($purchase_numero, 7, '0', STR_PAD_LEFT),
+                                $detalle->cantidad_bonus,
+                                null,
+                                $total_stock,
+                                null,
+                                null,
+                                $purchase_id_comprobante,
+                                $id_actor,
+                                null,
+                                $id
+                            ]);
+                    }
+
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    $producto_estante = $producto->stock_estante;
+
+                    DB::table('productos')
+                    ->where('id_producto', $detalle->id_producto)
+                    ->increment('stock_almacen', $detalle->cantidad);
+
+
+                    
+                        $total_stock = ($producto_estante + $producto_stock_almacen) + $detalle->cantidad;
+                        $subtotal = $detalle->cantidad * $detalle->precio_total;
+
+
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $detalle->id_producto,
+                            'Compra',
+                            $fecha,
+                            'Recuperar compra de producto. Boleta: '. $purchase_serie. '-'. str_pad($purchase_numero, 7, '0', STR_PAD_LEFT),
+                            $detalle->cantidad,
+                            null,
+                            $total_stock,
+                            $detalle->precio_total,
+                            $subtotal,
+                            $purchase_id_tipo_comprobante,
+                            $id_actor,
+                            null,
+                            $id
+                        ]);
+
+                    
+                }
+                DB::update('CALL sp_status_compra(?)', [$purchase_id_comprobante]);
+                return redirect()->route('purchase.index')->with('Success', 'Compra actualizada correctamente.');
+
+            }
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $purchase_serie. '-' . str_pad($purchase_numero_comprobante, 7, '0', STR_PAD_LEFT),
+                'Compra',
+                'ki-pencil',
+                2,
+            ]);
+            
+
+        } catch (\Exception $e) {
+            return redirect()->route('purchase.index')->with('Error', 'Ocurrió un error al actualizar la compra: ' . $e->getMessage());
         }
     }
 

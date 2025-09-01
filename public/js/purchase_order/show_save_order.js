@@ -120,6 +120,13 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                 .getAttribute(
                                     "data-kt-ecommerce-edit-image-filter"
                                 );
+                                                        const imagensymbol = row
+                                .querySelector(
+                                    '[data-kt-ecommerce-edit-order-filter="image"]'
+                                )
+                                .getAttribute(
+                                    "data-kt-ecommerce-edit-image-symbol"
+                                );
                             // Extrae la URL de la imagen
                             const productName = row.querySelector(
                                 '[data-kt-ecommerce-edit-order-filter="product"]'
@@ -143,6 +150,10 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                 row.querySelector(
                                     '[data-kt-ecommerce-edit-order-filter="cantidad_bonus"]'
                                 )?.value ?? null;
+                            const id_producto_bonus =
+                                row.querySelector(
+                                    '[data-kt-ecommerce-edit-order-filter="id_producto_bonus"]'
+                                )?.value ?? null;
 
                             if (event.target.checked) {
                                 // Agrega la fila a la tabla
@@ -153,10 +164,24 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     "product-row"
                                 );
                                 // Agrega un atributo para identificar la fila
+                                const subTr = document.createElement("tr");
+                                subTr.classList.add("subtable-row");
                                 tr.setAttribute(
                                     "data-product-id",
                                     productId
                                 );
+                                subTr.setAttribute(
+                                    "data-subtable-for",
+                                    productId
+                                );
+                                subTr.style.display = "none";
+
+                                let imagevisible = "";
+                                if (imagen !== "http://localhost/storage") {
+                                    imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
+                                } else {
+                                    imagevisible = `<span class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${imagensymbol}</span>`;
+                                }
 
                                 // Agrega un atributo para identificar la fila
                                 tr.innerHTML = `
@@ -164,7 +189,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
                                         <!-- Imagen -->
                                         <a class="symbol symbol-50px flex-shrink-0">
-                                            <span class="symbol-label" style="background-image:url(${imagen});"></span>
+                                            ${imagevisible}
                                         </a>
                                         <!-- Texto -->
                                         <div class="flex-grow-1 text-wrap">
@@ -186,19 +211,159 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                 </td>
                                 <td style="height: 100px;" class="text-end">
                                     <div class="d-flex flex-wrap justify-content-end gap-2">
+                                        <button type="button" class="btn btn-icon btn-active-light-primary toggle"
+                                            data-kt-docs-datatable-subtable="expand_row" title="Mostrar detalles">
+                                            <span class="svg-icon fs-3 m-0 toggle-off" style="display:inline-block;">
+                                                <i class="ki-duotone ki-plus-square fs-2hx">
+                                                    <span class="path1"></span><span class="path2"></span><span class="path3"></span>
+                                                </i>
+                                            </span>
+                                            <span class="svg-icon fs-3 m-0 toggle-on" style="display:none;">
+                                                <i class="ki-duotone ki-minus-square fs-2hx">
+                                                    <span class="path1"></span><span class="path2"></span>
+                                                </i>
+                                            </span>
+                                        </button>
 
                                     </div>
                                 </td>
 
                             `;
                                 const selectId = `kt_docs_select_rich_${productId}`;
-
+                                subTr.innerHTML = `
+                                <td style="height: 100px;">
+                                    <select id="${selectId}"
+                                        class="form-select form-select-solid"
+                                        data-placeholder="Seleccione una opción"
+                                        name="products[${productRowIndex}][provider_id_bonus]"
+                                        data-allow-clear="true" disabled>
+                                        <option value=""></option>
+                                        ${selectHtml}
+                                    </select>
+                                </td>
+                                <td style="height: 100px;">
+                                    <input type="text" class="form-control form-control-solid input-cantidad-bonus " name="products[${productRowIndex}][quantity_bonus]" value="[${cantidad_bonus}" placeholder="0" readonly/>
+                                </td>
+                                <td style="height: 100px;">
+                                </td>
+                                <td>
+                                </td style="height: 100px;">
+                                <td>
+                                </td style="height: 100px;">
+                            `;
                                 tableBody.appendChild(tr);
+                                tableBody.appendChild(subTr);
+
+                                if (
+                                    id_producto_bonus !== null &&
+                                    id_producto_bonus !== ""
+                                ) {
+                                    const selectElement =
+                                        subTr.querySelector(`#${selectId}`);
+                                    selectElement.innerHTML = `<option value=""></option>${selectHtml}`;
+
+                                    // Establece el valor si existe entre las opciones
+                                    selectElement.value = id_producto_bonus;
+
+                                    // Verificación extra opcional
+                                    if (
+                                        !selectElement.querySelector(
+                                            `option[value="${id_producto_bonus}"]`
+                                        )
+                                    ) {
+                                        console.warn(
+                                            `ID "${id_producto_bonus}" no encontrado en el select.`
+                                        );
+                                    }
+                                }
+
+                                function ajustarColspanParaMovil() {
+                                    const isMobile =
+                                        window.innerWidth <= 500; // Puedes ajustar el breakpoint
+                                    // Selecciona todos los selects que tengan el patrón de id
+                                    document
+                                        .querySelectorAll(
+                                            'select[id^="kt_docs_select_rich_"]'
+                                        )
+                                        .forEach((select) => {
+                                            const td = select.closest("td");
+                                            if (td) {
+                                                if (isMobile) {
+                                                    td.setAttribute(
+                                                        "colspan",
+                                                        "3"
+                                                    );
+                                                } else {
+                                                    td.removeAttribute(
+                                                        "colspan"
+                                                    );
+                                                }
+                                            }
+                                        });
+                                }
+
+                                // Ejecutar al cargar la página
+                                window.addEventListener(
+                                    "load",
+                                    ajustarColspanParaMovil
+                                );
+                                // Ejecutar al redimensionar pantalla
+                                window.addEventListener(
+                                    "resize",
+                                    ajustarColspanParaMovil
+                                );
+
+                                const select = subTr.querySelector(
+                                    "#" + selectId
+                                );
+                                if (select) {
+                                    $(select).select2({
+                                        placeholder:
+                                            "Seleccione una opción",
+                                        templateSelection: optionFormat,
+                                        templateResult: optionFormat,
+                                    });
+                                }
 
                                 // Después de tableBody.appendChild(tr);
+                                const toggleBtn = tr.querySelector(
+                                    '[data-kt-docs-datatable-subtable="expand_row"]'
+                                );
+                                toggleBtn.addEventListener("click", (e) => {
+                                    e.preventDefault();
+                                    const subtableRow =
+                                        tableBody.querySelector(
+                                            `tr[data-subtable-for="${productId}"]`
+                                        );
+
+                                    if (subtableRow) {
+                                        const isHidden =
+                                            subtableRow.style.display ===
+                                            "none";
+                                        subtableRow.style.display = isHidden
+                                            ? "table-row"
+                                            : "none";
+
+                                        // Cambia visibilidad de íconos
+                                        toggleBtn.querySelector(
+                                            ".toggle-off"
+                                        ).style.display = isHidden
+                                            ? "none"
+                                            : "inline-block";
+                                        toggleBtn.querySelector(
+                                            ".toggle-on"
+                                        ).style.display = isHidden
+                                            ? "inline-block"
+                                            : "none";
+                                    }
+                                });
 
                                 const inputCantidad =
                                     tr.querySelector(".input-cantidad");
+                                const inputCantidadBonus =
+                                    subTr.querySelector(
+                                        ".input-cantidad-bonus"
+                                    );
                                 const inputperception =
                                     document.querySelector(
                                         ".input-perception"
@@ -223,6 +388,11 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     rightAlignNumerics: false,
                                     placeholder: "",
                                 }).mask(inputCantidad);
+                                Inputmask({
+                                    alias: "integer",
+                                    rightAlignNumerics: false,
+                                    placeholder: "",
+                                }).mask(inputCantidadBonus);
                                 const celdaTotal =
                                     tr.querySelector(".total-celda");
                                 const inputTotal = tr.querySelector(
@@ -287,6 +457,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                                 checkbox.checked = false;
 
                                             tr.remove();
+                                            subTr.remove();
 
                                             actualizarMensajeVacioTablaSeleccionados();
                                             actualizarTotalesTabla();
@@ -325,6 +496,10 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     `tr[data-product-id="${productId}"]`
                                 );
                                 if (tr) tableBody.removeChild(tr);
+                                const subTr = tableBody.querySelector(
+                                    `tr.subtable-row[data-subtable-for="${productId}"]`
+                                );
+                                if (subTr) tableBody.removeChild(subTr);
                                 actualizarMensajeVacioTablaSeleccionados();
                             }
 
@@ -359,6 +534,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                             ee.revalidateField("type_payment");
                         }
                     );
+
 
                 })(),
                 (() => {})();

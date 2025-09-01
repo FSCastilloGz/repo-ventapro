@@ -47,21 +47,22 @@ License: For each use you must have a valid license purchased only from above li
 </head>
 <!--end::Head-->
 <!--begin::Body-->
+
 <body id="kt_app_body" data-kt-app-layout="dark-sidebar" data-kt-app-header-fixed="true"
-    data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-hoverable="true" 
+    data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-hoverable="true"
     data-kt-app-sidebar-push-header="true" data-kt-app-sidebar-push-toolbar="true"
     data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default"
     data-kt-app-page-loading-enabled="true" data-kt-app-page-loading="on" data-kt-app-sidebar-minimize="on">
     <!--begin::Page loading(append to body)-->
     <div class="page-loader flex-column">
-		<img alt="Logo" class="theme-light-show max-h-50px" src="{{asset('media/logos/ventapro_light.svg')}}">
-		<img alt="Logo" class="theme-dark-show max-h-50px" src="{{asset('media/logos/ventapro.svg')}}">
+        <img alt="Logo" class="theme-light-show max-h-50px" src="{{ asset('media/logos/ventapro_light.svg') }}">
+        <img alt="Logo" class="theme-dark-show max-h-50px" src="{{ asset('media/logos/ventapro.svg') }}">
 
-		<div class="d-flex align-items-center mt-5">
-			<span class="spinner-border text-primary" role="status"></span>
-			<span class="text-muted fs-6 fw-semibold ms-5"> Cargando ...</span>
-		</div>
-	</div>
+        <div class="d-flex align-items-center mt-5">
+            <span class="spinner-border text-primary" role="status"></span>
+            <span class="text-muted fs-6 fw-semibold ms-5"> Cargando ...</span>
+        </div>
+    </div>
     <!--end::Page loading-->
     <!--begin::Theme mode setup on page load-->
     <script>
@@ -106,6 +107,149 @@ License: For each use you must have a valid license purchased only from above li
         <!--end::Page-->
     </div>
     <!--end::App-->
+    @if ($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    text: `{!! implode('<br>', $errors->all()) !!}`,
+                    icon: "error",
+                    buttonsStyling: true,
+                    confirmButtonText: "¡Ok lo tengo!",
+                    customClass: {
+                        confirmButton: "btn btn-light-primary",
+                    }
+                });
+            });
+        </script>
+    @endif
+
+    @if (session('Error'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    text: "{{ session('Error') }}",
+                    icon: "error",
+                    buttonsStyling: true,
+                    confirmButtonText: "¡Ok lo tengo!",
+                    customClass: {
+                        confirmButton: "btn btn-light-primary",
+                    }
+                });
+            });
+        </script>
+    @endif
+
+    @if (session('Success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    text: "{{ session('Success') }}",
+                    icon: "success",
+                    buttonsStyling: false,
+                    confirmButtonText: "¡Ok lo tengo!",
+                    customClass: {
+                        confirmButton: "btn btn-light-primary",
+                    }
+                });
+            });
+        </script>
+    @endif
+    @php
+        use Illuminate\Support\Facades\DB;
+
+        $records = DB::select('CALL sp_view_registro()');
+
+    @endphp
+    <!--begin::Activities drawer-->
+    <div id="kt_activities" class="bg-body" data-kt-drawer="true" data-kt-drawer-name="activities"
+        data-kt-drawer-activate="true" data-kt-drawer-overlay="true"
+        data-kt-drawer-width="{default:'300px', 'lg': '400px'}" data-kt-drawer-direction="end"
+        data-kt-drawer-toggle="#kt_activities_toggle" data-kt-drawer-close="#kt_activities_close">
+        <div class="card shadow-none border-0 rounded-0">
+            <!--begin::Header-->
+            <div class="card-header" id="kt_activities_header">
+                <h3 class="card-title fw-bold text-gray-900">Registros de actividad</h3>
+                <div class="card-toolbar">
+                    <button type="button" class="btn btn-sm btn-icon btn-active-light-primary me-n5"
+                        id="kt_activities_close">
+                        <i class="ki-duotone ki-cross fs-1">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </button>
+                </div>
+            </div>
+            <!--end::Header-->
+            <!--begin::Body-->
+            <div class="card-body position-relative" id="kt_activities_body">
+                <!--begin::Content-->
+                <div id="kt_activities_scroll" class="position-relative scroll-y me-n5 pe-5" data-kt-scroll="true"
+                    data-kt-scroll-height="auto" data-kt-scroll-wrappers="#kt_activities_body"
+                    data-kt-scroll-dependencies="#kt_activities_header, #kt_activities_footer"
+                    data-kt-scroll-offset="5px">
+                    <!--begin::Timeline items-->
+                    <div class="timeline timeline-border-dashed">
+                        @foreach ($records as $record)
+                            <!--begin::Timeline item-->
+                            <div class="timeline-item">
+                                <!--begin::Timeline line-->
+                                <div class="timeline-line"></div>
+                                <!--end::Timeline line-->
+                                <!--begin::Timeline icon-->
+                                <div class="timeline-icon me-4">
+                                    <i class="ki-duotone {{ $record->icono }} fs-2 text-gray-500">
+                                        @for ($i = 1; $i <= $record->paths; $i++)
+                                            <span class="path{{ $i }}"></span>
+                                        @endfor
+                                    </i>
+                                </div>
+                                <!--end::Timeline icon-->
+                                <!--begin::Timeline content-->
+                                <div class="timeline-content mb-10 mt-n1">
+                                    <!--begin::Timeline heading-->
+                                    <div class="overflow-auto pe-3">
+                                        <!--begin::Title-->
+                                        <div class="fs-5 fw-semibold mb-2">{{$record->modulo}}: {{$record->accion}}</div>
+                                        <!--end::Title-->
+                                        <!--begin::Description-->
+                                        <div class="d-flex align-items-center mt-1 fs-6">
+                                            <!--begin::Info-->
+                                            <div class="text-muted me-2 fs-7">Hecho a las {{$record->creado_en}} por</div>
+                                            <!--end::Info-->
+                                            <!--begin::User-->
+                                            <div class="symbol symbol-circle symbol-25px" data-bs-toggle="tooltip"
+                                                data-bs-boundary="window" data-bs-placement="top"
+                                                title="{{$record->nombre}} {{$record->apellido_paterno}}">
+                                                <img src="{{ asset('storage/' . $record->imagen) }}" alt="img" />
+                                            </div>
+                                            <!--end::User-->
+                                        </div>
+                                        <!--end::Description-->
+                                    </div>
+                                    <!--end::Timeline heading-->
+                                </div>
+                                <!--end::Timeline content-->
+                            </div>
+                            <!--end::Timeline item-->
+                        @endforeach
+                    </div>
+                    <!--end::Timeline items-->
+                </div>
+                <!--end::Content-->
+            </div>
+            <!--end::Body-->
+            <!--begin::Footer-->
+            <div class="card-footer py-5 text-center" id="kt_activities_footer">
+                <a href="{{route('register.index')}}" class="btn btn-bg-body text-primary">Ver todas las actividades
+                    <i class="ki-duotone ki-arrow-right fs-3 text-primary">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i></a>
+            </div>
+            <!--end::Footer-->
+        </div>
+    </div>
+    <!--end::Activities drawer-->
     <!--begin::Scrolltop-->
     <div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">
         <i class="ki-duotone ki-arrow-up">
@@ -117,11 +261,468 @@ License: For each use you must have a valid license purchased only from above li
     <!--begin::Javascript-->
     <!--begin::Global Javascript Bundle(mandatory for all pages)-->
     <script src="{{ asset('plugins/global/plugins.bundle.js') }}"></script>
+
     <script src="{{ asset('js/scripts.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/fslightbox/fslightbox.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/formrepeater/formrepeater.bundle.js') }}"></script>
-    
+    <script>
+        var KTLayoutSearch_header = function() {
+            var searchWrapper, mainPanel, resultsPanel, emptyPanel;
+            var preferencesPanel, preferencesButton, preferencesClose;
+            var advancedPanel, advancedButton, advancedCancel;
+            var searchInstance;
+
+            // Ejemplo de datos a buscar (puedes reemplazar por tus datos reales)
+            const items = [{
+                    name: "Comercio",
+                    url: "{{ route('dashboard.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-element-11',
+                    paths: 4,
+                    category: 'Inicio',
+                    image: null
+                },
+                {
+                    name: "POS",
+                    url: "{{ route('pos.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-handcart',
+                    paths: 0,
+                    category: 'Inicio',
+                    image: null
+                },
+                {
+                    name: "Perfil",
+                    url: "{{ route('profile.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-address-book',
+                    paths: 3,
+                    category: 'Inicio',
+                    image: null
+                },
+                {
+                    name: "Editar perfil",
+                    url: "{{ route('profile.setting') }}",
+                    description: 'Editar',
+                    icon: 'ki-message-edit',
+                    paths: 2,
+                    category: 'Inicio',
+                    image: null
+                },
+                {
+                    name: "Categorias",
+                    url: "{{ route('category.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-price-tag',
+                    paths: 3,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Crear categorias",
+                    url: "{{ route('category.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Productos",
+                    url: "{{ route('product.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-package',
+                    paths: 3,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Crear productos",
+                    url: "{{ route('product.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Marcas",
+                    url: "{{ route('brand.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-barcode',
+                    paths: 8,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Crear marcas",
+                    url: "{{ route('brand.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Presentaciones",
+                    url: "{{ route('presentation.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-lots-shopping',
+                    paths: 8,
+                    category: 'Inventario',
+                    image: null
+                },
+
+                {
+                    name: "Crear presentaciones",
+                    url: "{{ route('presentation.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Inventario',
+                    image: null
+                },
+                {
+                    name: "Proveedores",
+                    url: "{{ route('provider.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-truck',
+                    paths: 5,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Crear proveedores natural",
+                    url: "{{ route('provider.natural.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Crear proveedores legal",
+                    url: "{{ route('provider.legal.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Ordenes de compras",
+                    url: "{{ route('purchase.order.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-courier',
+                    paths: 3,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Crear ordenes de compras",
+                    url: "{{ route('purchase.order.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Compras",
+                    url: "{{ route('purchase.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-delivery-3',
+                    paths: 3,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Crear compras",
+                    url: "{{ route('purchase.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Compras',
+                    image: null
+                },
+                {
+                    name: "Clientes",
+                    url: "{{ route('customer.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-people',
+                    paths: 5,
+                    category: 'Ventas',
+                    image: null
+                },
+                {
+                    name: "Crear clientes natural",
+                    url: "{{ route('customer.natural.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Ventas',
+                    image: null
+                },
+                {
+                    name: "Crear clientes legal",
+                    url: "{{ route('customer.legal.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Ventas',
+                    image: null
+                },
+                {
+                    name: "Ventas",
+                    url: "{{ route('sale.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-basket',
+                    paths: 4,
+                    category: 'Ventas',
+                    image: null
+                },
+                {
+                    name: "Crear ventas",
+                    url: "{{ route('sale.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Ventas',
+                    image: null
+                },
+
+                {
+                    name: "Cardex",
+                    url: "{{ route('kardex.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-arrow-right-left',
+                    paths: 2,
+                    category: 'Movimientos',
+                    image: null
+                },
+                {
+                    name: "Ajustes",
+                    url: "{{ route('setting.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-setting-2',
+                    paths: 2,
+                    category: 'Otros',
+                    image: null
+                },
+                {
+                    name: "Empleados",
+                    url: "{{ route('employee.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-profile-user',
+                    paths: 4,
+                    category: 'Otros',
+                    image: null
+                },
+
+                {
+                    name: "Crear empleados",
+                    url: "{{ route('employee.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Otros',
+                    image: null
+                },
+
+                {
+                    name: "Usuarios",
+                    url: "{{ route('user.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-user',
+                    paths: 2,
+                    category: 'Otros',
+                    image: null
+                },
+                {
+                    name: "Crear usuario",
+                    url: "{{ route('user.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Otros',
+                    image: null
+                },
+                {
+                    name: "Roles",
+                    url: "{{ route('rol.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-user-tick',
+                    paths: 3,
+                    category: 'Otros',
+                    image: null
+                },
+                {
+                    name: "Crear rol",
+                    url: "{{ route('rol.create') }}",
+                    description: 'Crear',
+                    icon: 'ki-add-item',
+                    paths: 3,
+                    category: 'Otros',
+                    image: null
+                },
+
+                {
+                    name: "Permisos",
+                    url: "{{ route('permission.index') }}",
+                    description: 'Ver',
+                    icon: 'ki-key',
+                    paths: 2,
+                    category: 'Otros',
+                    image: null
+                },
+
+            ];
+            var handleSearchProcess = function(event) {
+                const query = event.inputElement.value.trim().toLowerCase();
+                mainPanel.classList.add("d-none");
+
+                const filtered = items.filter(po =>
+                    po.name.toLowerCase().includes(query) ||
+                    po.description.toLowerCase().includes(query)
+                );
+
+                const resultsContainer = resultsPanel.querySelector('.scroll-y');
+                resultsContainer.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    resultsPanel.classList.add("d-none");
+                    emptyPanel.classList.remove("d-none");
+                } else {
+                    resultsPanel.classList.remove("d-none");
+                    emptyPanel.classList.add("d-none");
+
+                    // Agrupar por categoría
+                    const grouped = new Map();
+                    filtered.forEach(po => {
+                        if (!grouped.has(po.category)) {
+                            grouped.set(po.category, []);
+                        }
+                        grouped.get(po.category).push(po);
+                    });
+
+                    // Renderizar por grupo
+                    grouped.forEach((groupItems, category) => {
+                        const categoryTitle = document.createElement('h3');
+                        categoryTitle.className = 'fs-5 text-muted m-0 pb-5';
+                        categoryTitle.setAttribute('data-kt-search-element', 'category-title');
+                        categoryTitle.textContent = category;
+                        resultsContainer.appendChild(categoryTitle);
+
+                        groupItems.forEach(po => {
+                            const item = document.createElement('a');
+                            let pathsHTML = '';
+                            for (let i = 1; i <= po.paths; i++) {
+                                pathsHTML += `<span class="path${i}"></span>`;
+                            }
+
+                            let symbolContent = '';
+                            if (po.icon) {
+                                symbolContent = `
+                                <span class="symbol-label bg-light">
+                                    <i class="ki-duotone ${po.icon} fs-2 text-primary">
+                                        ${pathsHTML}
+                                    </i>
+                                </span>
+                            `;
+                            } else if (po.image) {
+                                symbolContent = `
+                                <span class="symbol-label bg-light">
+                                    <img src="${po.image}" alt="${po.name}" class="w-100 h-100 object-fit-cover" />
+                                </span>
+                            `;
+                            }
+
+                            item.className =
+                                'd-flex text-gray-900 text-hover-primary align-items-center mb-5';
+                            item.href = '#';
+                            item.innerHTML = `
+                                <div class="d-flex align-items-center mb-5">
+                                    <div class="symbol symbol-40px me-4">
+                                        ${symbolContent}
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <a href="${po.url}" class="fs-6 text-gray-800 text-hover-primary fw-semibold">${po.name}</a>
+                                        <span class="fs-7 text-muted fw-semibold">${po.description}</span>
+                                    </div>
+                                </div>
+                            `;
+                            resultsContainer.appendChild(item);
+                        });
+                    });
+                }
+
+                event.complete(); // Finaliza la búsqueda
+            };
+
+            var handleSearchClear = function() {
+                mainPanel.classList.remove("d-none");
+                resultsPanel.classList.add("d-none");
+                emptyPanel.classList.add("d-none");
+            };
+
+
+            return {
+                init: function() {
+                    var root = document.querySelector("#kt_header_search_header");
+
+                    if (root) {
+                        searchWrapper = root.querySelector('[data-kt-search-element="wrapper"]');
+                        mainPanel = root.querySelector('[data-kt-search-element="main"]');
+                        resultsPanel = root.querySelector('[data-kt-search-element="results"]');
+                        emptyPanel = root.querySelector('[data-kt-search-element="empty"]');
+                        preferencesPanel = root.querySelector('[data-kt-search-element="preferences"]');
+                        preferencesButton = root.querySelector('[data-kt-search-element="preferences-show"]');
+                        preferencesClose = root.querySelector('[data-kt-search-element="preferences-dismiss"]');
+                        advancedPanel = root.querySelector('[data-kt-search-element="advanced-options-form"]');
+                        advancedButton = root.querySelector(
+                            '[data-kt-search-element="advanced-options-form-show"]');
+                        advancedCancel = root.querySelector(
+                            '[data-kt-search-element="advanced-options-form-cancel"]');
+
+                        searchInstance = new KTSearch(root);
+                        searchInstance.on("kt.search.process", handleSearchProcess);
+                        searchInstance.on("kt.search.clear", handleSearchClear);
+
+                        // Preferencias
+                        if (preferencesPanel) {
+                            preferencesButton?.addEventListener("click", function() {
+                                searchWrapper.classList.add("d-none");
+                                preferencesPanel.classList.remove("d-none");
+                            });
+
+                            preferencesClose?.addEventListener("click", function() {
+                                searchWrapper.classList.remove("d-none");
+                                preferencesPanel.classList.add("d-none");
+                            });
+                        }
+
+                        // Opciones avanzadas
+                        if (advancedPanel) {
+                            advancedButton?.addEventListener("click", function() {
+                                searchWrapper.classList.add("d-none");
+                                advancedPanel.classList.remove("d-none");
+                            });
+
+                            advancedCancel?.addEventListener("click", function() {
+                                searchWrapper.classList.remove("d-none");
+                                advancedPanel.classList.add("d-none");
+                            });
+                        }
+                    }
+                }
+            };
+        }();
+
+        KTUtil.onDOMContentLoaded((function() {
+            KTLayoutSearch_header.init()
+        }));
+    </script>
     <!--end::Global Javascript Bundle-->
     @stack('scripts')
     <!--end::Javascript-->

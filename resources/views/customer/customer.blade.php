@@ -402,11 +402,14 @@
                                                                 <a href="{{ route('customer.status', $customer->id_cliente) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
+                                                            @if ($customer->cantidad_ventas == 0)
+
                                                             <div class="menu-item px-3">
                                                                 <a onclick="showSwalModule('{{ $customer->id_cliente }}')"
                                                                     id="Id" class="menu-link px-3"
                                                                     data-kt-filter="delete_row">Eliminar</a>
                                                             </div>
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

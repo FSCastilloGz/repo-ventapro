@@ -97,22 +97,21 @@
             <div class="column">
                 <div class="column bordered">
                     <div><strong>{{strtoupper($venta->nombre_comprobante)}} DE VENTA ELECTRÓNICA</strong></div>
-                    <div><strong>{{$venta->serie}} - {{$venta->numero_comprobante}}</strong></div>
+                    <div><strong>{{$venta->serie}} - {{ str_pad($venta->numero_comprobante, 7, '0', STR_PAD_LEFT) }}</strong></div>
                 </div>
-
-                {{-- <h1>{{$empresa->nombre}}</h1>
-                <div>RUC N°: {{$empresa->ruc}}</div>
-                <div>{{strtoupper($empresa->direccion)}} - {{strtoupper($empresa->ubicacion)}}</div>
-                <div>CEL: {{$empresa->telefono ?? ''}}</div>
-                <div>Correo: {{$empresa->correo ?? ''}}</div> --}}
+                <h1>{{$empresa}}</h1>
+                <div>RUC N°: {{$ruc}}</div>
+                <div>{{strtoupper($direccion)}}</div>
+                <div>CEL: {{$telefono ?? ''}}</div>
+                <div>Correo: {{$correo ?? ''}}</div>
             </div>
 
         </div>
 
         <div class="datos">
-            <div><strong>Nombre/Razón Social:</strong> {{strtoupper($venta->nombre_visible)}}</div>
+            <div><strong>Nombre/Razón Social:</strong> {{strtoupper($venta->nombre_apellidos_visible)}}</div>
             <div><strong>Dirección:</strong> {{strtoupper($venta->detalle_via)}} {{strtoupper($venta->numero)}}</div>
-            <div><strong>{{strtoupper($venta->nombre_documento)}}:</strong> {{$venta->numero_documento}}</div>
+            <div><strong>{{strtoupper($venta->nombre_documento ?? 'DNI')}}:</strong> {{$venta->numero_documento ?? 'No disponible'}}</div>
             <div><strong>Fecha:</strong> {{ \Carbon\Carbon::parse($venta->fecha)->format('d/m/Y H:i') }}</div>
             {{-- <div><strong>Hora:</strong> {{date("H:i", strtotime($venta->fecha_hora))}}</div> --}}
         </div>

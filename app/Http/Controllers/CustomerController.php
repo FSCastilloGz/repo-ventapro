@@ -78,6 +78,7 @@ class CustomerController extends Controller
             ],
 
         );
+            $id_actor = session('id_actor');
 
             $imagen_customer = $request->file('avatar');
             $status_customer = (int) $request->input('customer_status');
@@ -104,7 +105,7 @@ class CustomerController extends Controller
             $province_customer = $request->input('province');
             $district_customer = $request->input('district');
 
-                        // Validar la imagen
+            // Validar la imagen
             if ($imagen_customer) {
                 // Guardar la imagen en el storage
                 $imagen_customer = $imagen_customer->store('media/customers', 'public');
@@ -136,6 +137,13 @@ class CustomerController extends Controller
                 $district_customer,
             ]);
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Creacion de ' . $name_customer,
+            'Cliente',
+            'ki-add-item',
+            3,
+           ]);
 
             return redirect()->route('customer.index')->with('Success', 'Cliente natural creado correctamente.');
     }
@@ -187,6 +195,7 @@ class CustomerController extends Controller
 
         );
 
+            $id_actor = session('id_actor');
             $imagen_customer = $request->file('avatar');
             $status_customer = (int) $request->input('customer_status');
             $reason_social_customer = $request->input('reason_social');
@@ -236,6 +245,13 @@ class CustomerController extends Controller
                 $district_customer,
             ]);
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Creacion de ' . $trade_name_customer,
+            'Cliente',
+            'ki-add-item',
+            3,
+           ]);
 
             return redirect()->route('customer.index')->with('Success', 'Cliente legal creado correctamente.');
     }
@@ -487,253 +503,255 @@ class CustomerController extends Controller
      */
     public function update_natural(Request $request, string $id)
     {
-    try {
-            $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
-            $customer = $customers[0];
-            $id_actor_customer = $customer->id_actor;
+        try {
+                $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
+                $customer = $customers[0];
+                $id_actor_customer = $customer->id_actor;
 
 
 
-            // Validar la solicitud
-            $request->validate([
-                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-                'customer_status' => 'required|boolean',
-                'name' => 'required|string|min:3|max:24',
-                'lastname_patern' => 'nullable|string|max:30',
-                'lastname_matern' => 'nullable|string|max:30',
-                'type_document' => 'nullable',
-                'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_customer . ',id_actor',
-                'email' => 'nullable|string|max:50',
-                'sex' => 'nullable',
-                'date_birthday'=> 'nullable',
-                'phone' => 'nullable',
-                'operator' => 'nullable',
-                'detail_via' => 'nullable',
-                'number' => 'nullable',
-                'ubigeo' => 'nullable',
-                'department' => 'nullable',
-                'province' => 'nullable',
-                'district' => 'nullable'
-            ],
-            [
-                'number_document.unique' => 'El numero de documento ya está en uso.',
+                // Validar la solicitud
+                $request->validate([
+                    'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                    'customer_status' => 'required|boolean',
+                    'name' => 'required|string|min:3|max:24',
+                    'lastname_patern' => 'nullable|string|max:30',
+                    'lastname_matern' => 'nullable|string|max:30',
+                    'type_document' => 'nullable',
+                    'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_customer . ',id_actor',
+                    'email' => 'nullable|string|max:50',
+                    'sex' => 'nullable',
+                    'date_birthday'=> 'nullable',
+                    'phone' => 'nullable',
+                    'operator' => 'nullable',
+                    'detail_via' => 'nullable',
+                    'number' => 'nullable',
+                    'ubigeo' => 'nullable',
+                    'department' => 'nullable',
+                    'province' => 'nullable',
+                    'district' => 'nullable'
+                ],
+                [
+                    'number_document.unique' => 'El numero de documento ya está en uso.',
 
-            ],
+                ],
 
-        );
-
-            $imagen_customer = $request->file('avatar');
-            $status_customer = (int) $request->input('customer_status');
-            $name_customer = $request->input('name');
-            $last_name_patern_customer = $request->input('lastname_patern');
-            $last_name_matern_customer = $request->input('lastname_matern');
-            $type_document_customer = $request->input('type_document');
-            $number_document_customer = $request->input('number_document');
-            $email_customer = $request->input('email');
-            $sex_customer = $request->input('sex');
-            $date_birthday_raw = $request->input('date_birthday');
-            $date_birthday_customer = null;
-            if (!empty($date_birthday_raw)) {
-                $date_birthday_customer = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
-            }
-            $phone_customer = $request->input('phone');
-            $operator_customer = $request->input('operator');
-            $detail_via_customer = $request->input('detail_via');
-            $number_customer = $request->input('number');
-            $denomiation_via_customer = $request->input('denomination_via');
-            $denomination_area_customer = $request->input('denomination_area');
-            $ubigeo_customer = $request->input('ubigeo');
-            $department_customer = $request->input('department');
-            $province_customer = $request->input('province');
-            $district_customer = $request->input('district');
-
-            $imagen_cliente = $customer->pena_imagen;
-
-            $removeImage = $request->input('avatar_remove');
-
-            // Si el usuario marcó para eliminar la imagen existente
-            if ($removeImage && $imagen_cliente) {
-                if (Storage::disk('public')->exists($imagen_cliente)) {
-                    Storage::disk('public')->delete($imagen_cliente);
+            );
+                $id_actor = session('id_actor');
+                $imagen_customer = $request->file('avatar');
+                $status_customer = (int) $request->input('customer_status');
+                $name_customer = $request->input('name');
+                $last_name_patern_customer = $request->input('lastname_patern');
+                $last_name_matern_customer = $request->input('lastname_matern');
+                $type_document_customer = $request->input('type_document');
+                $number_document_customer = $request->input('number_document');
+                $email_customer = $request->input('email');
+                $sex_customer = $request->input('sex');
+                $date_birthday_raw = $request->input('date_birthday');
+                $date_birthday_customer = null;
+                if (!empty($date_birthday_raw)) {
+                    $date_birthday_customer = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
                 }
-                $imagen_customer = null; // ya no guardamos nada
-            }
-            elseif ($imagen_customer) {
-                if ($imagen_cliente && Storage::disk('public')->exists($imagen_cliente)) {
-                    Storage::disk('public')->delete($imagen_cliente);
+                $phone_customer = $request->input('phone');
+                $operator_customer = $request->input('operator');
+                $detail_via_customer = $request->input('detail_via');
+                $number_customer = $request->input('number');
+                $denomiation_via_customer = $request->input('denomination_via');
+                $denomination_area_customer = $request->input('denomination_area');
+                $ubigeo_customer = $request->input('ubigeo');
+                $department_customer = $request->input('department');
+                $province_customer = $request->input('province');
+                $district_customer = $request->input('district');
+
+                $imagen_cliente = $customer->pena_imagen;
+
+                $removeImage = $request->input('avatar_remove');
+
+                // Si el usuario marcó para eliminar la imagen existente
+                if ($removeImage && $imagen_cliente) {
+                    if (Storage::disk('public')->exists($imagen_cliente)) {
+                        Storage::disk('public')->delete($imagen_cliente);
+                    }
+                    $imagen_cliente = null; // ya no guardamos nada
                 }
-                $imagen_customer = $imagen_customer->store('media/customers', 'public');
-            }
-            else {
-                $imagen_customer = $imagen_cliente; // conservar si no hay cambios
-            }
+                if ($imagen_customer) {
+                    if ($imagen_cliente && Storage::disk('public')->exists($imagen_cliente)) {
+                        Storage::disk('public')->delete($imagen_cliente);
+                    }
+                    $imagen_customer = $imagen_customer->store('media/customers', 'public');
+                }
+                else {
+                    $imagen_customer = $imagen_cliente; // conservar si no hay cambios
+                }
 
 
 
-            // Llamar al SP para insertar el cliente
-            DB::insert('CALL sp_update_cliente_natural(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                $id,
-                $imagen_customer,
-                $name_customer,
-                $last_name_patern_customer,
-                $last_name_matern_customer,
-                $sex_customer,
-                $date_birthday_customer,
-                $email_customer,
-                1,
-                $status_customer,
-                $type_document_customer,
-                $number_document_customer,
-                $phone_customer,
-                $operator_customer,
-                $detail_via_customer,
-                $number_customer,
-                $denomiation_via_customer,
-                $denomination_area_customer,
-                $ubigeo_customer,
-                $department_customer,
-                $province_customer,
-                $district_customer,
+                // Llamar al SP para insertar el cliente
+                DB::insert('CALL sp_update_cliente_natural(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $id,
+                    $imagen_customer,
+                    $name_customer,
+                    $last_name_patern_customer,
+                    $last_name_matern_customer,
+                    $sex_customer,
+                    $date_birthday_customer,
+                    $email_customer,
+                    1,
+                    $status_customer,
+                    $type_document_customer,
+                    $number_document_customer,
+                    $phone_customer,
+                    $operator_customer,
+                    $detail_via_customer,
+                    $number_customer,
+                    $denomiation_via_customer,
+                    $denomination_area_customer,
+                    $ubigeo_customer,
+                    $department_customer,
+                    $province_customer,
+                    $district_customer,
+                ]);
+
+
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $name_customer,
+                'Cliente',
+                'ki-pencil',
+                2,
             ]);
 
-
-
-
-            return redirect()->route('customer.index')->with('Success', 'cliente natural editado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('customer.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('customer.index')
-            ->with('Error', 'Ocurrió un error al editar el cliente natural: ' . $e->getMessage());
-    }
+                return redirect()->route('customer.index')->with('Success', 'cliente natural editado correctamente.');
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('customer.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        }
+        catch (\Exception $e) {
+            return redirect()->route('customer.index')
+                ->with('Error', 'Ocurrió un error al editar el cliente natural: ' . $e->getMessage());
+        }
     }
 
     public function update_legal(Request $request, string $id)
     {
-    try {
-            $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
-            $customer = $customers[0];
-            $id_actor_customer = $customer->id_actor;
+        try {
+                $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
+                $customer = $customers[0];
+                $id_actor_customer = $customer->id_actor;
 
 
-            // Validar la solicitud
-            $request->validate([
-                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-                'customer_status' => 'required|boolean',
-                'reason_social' => 'nullable|string|min:3|max:24',
-                'trade_name' => 'required|string|max:30|unique:personas_juridicas,nombre_comercial,' . $id_actor_customer . ',id_actor',
-                'website' => 'nullable|string|max:60',
-                'type_document' => 'nullable',
-                'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_customer . ',id_actor',
-                'email' => 'nullable|string|max:50',
-                'date_birthday'=> 'nullable',
-                'phone' => 'nullable',
-                'operator' => 'nullable',
-                'detail_via' => 'nullable',
-                'number' => 'nullable',
-                'denomination_via' => 'nullable',
-                'denomination_area' => 'nullable',
-                'ubigeo' => 'nullable',
-                'department' => 'nullable',
-                'province' => 'nullable',
-                'district' => 'nullable'
-            ],
-            [
-                'number_document.unique' => 'El numero de documento ya está en uso.',
-                'trade_name.unique' => 'El nombre comercial ya está en uso.',
+                // Validar la solicitud
+                $request->validate([
+                    'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                    'customer_status' => 'required|boolean',
+                    'reason_social' => 'nullable|string|min:3|max:24',
+                    'trade_name' => 'required|string|max:30|unique:personas_juridicas,nombre_comercial,' . $id_actor_customer . ',id_actor',
+                    'website' => 'nullable|string|max:60',
+                    'type_document' => 'nullable',
+                    'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_customer . ',id_actor',
+                    'email' => 'nullable|string|max:50',
+                    'date_birthday'=> 'nullable',
+                    'phone' => 'nullable',
+                    'operator' => 'nullable',
+                    'detail_via' => 'nullable',
+                    'number' => 'nullable',
+                    'denomination_via' => 'nullable',
+                    'denomination_area' => 'nullable',
+                    'ubigeo' => 'nullable',
+                    'department' => 'nullable',
+                    'province' => 'nullable',
+                    'district' => 'nullable'
+                ],
+                [
+                    'number_document.unique' => 'El numero de documento ya está en uso.',
+                    'trade_name.unique' => 'El nombre comercial ya está en uso.',
 
 
-            ],
+                ],);
+                $id_actor = session('id_actor');
+                $imagen_customer = $request->file('avatar');
+                $status_customer = (int) $request->input('customer_status');
+                $reason_social_customer = $request->input('reason_social');
+                $trade_name_customer = $request->input('trade_name');
+                $website_customer = $request->input('website');
+                $type_document_customer = $request->input('type_document');
+                $number_document_customer = $request->input('number_document');
+                $email_customer = $request->input('email');
+                $phone_customer = $request->input('phone');
+                $operator_customer = $request->input('operator');
+                $detail_via_customer = $request->input('detail_via');
+                $number_customer = $request->input('number');
+                $denomiation_via_customer = $request->input('denomination_via');
+                $denomination_area_customer = $request->input('denomination_area');
+                $ubigeo_customer = $request->input('ubigeo');
+                $department_customer = $request->input('department');
+                $province_customer = $request->input('province');
+                $district_customer = $request->input('district');
 
-        );
+                $imagen_cliente = $customer->peju_imagen;
 
-            $imagen_customer = $request->file('avatar');
-            $status_customer = (int) $request->input('customer_status');
-            $reason_social_customer = $request->input('reason_social');
-            $trade_name_customer = $request->input('trade_name');
-            $website_customer = $request->input('website');
-            $type_document_customer = $request->input('type_document');
-            $number_document_customer = $request->input('number_document');
-            $email_customer = $request->input('email');
-            $phone_customer = $request->input('phone');
-            $operator_customer = $request->input('operator');
-            $detail_via_customer = $request->input('detail_via');
-            $number_customer = $request->input('number');
-            $denomiation_via_customer = $request->input('denomination_via');
-            $denomination_area_customer = $request->input('denomination_area');
-            $ubigeo_customer = $request->input('ubigeo');
-            $department_customer = $request->input('department');
-            $province_customer = $request->input('province');
-            $district_customer = $request->input('district');
-
-            $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
-            $customer = $customers[0];
-            $imagen_cliente = $customer->pena_imagen;
-
-            $removeImage = $request->input('avatar_remove');
-            // Si el usuario marcó para eliminar la imagen existente
-            if ($removeImage && $imagen_cliente) {
-                if (Storage::disk('public')->exists($imagen_cliente)) {
-                    Storage::disk('public')->delete($imagen_cliente);
+                $removeImage = $request->input('avatar_remove');
+                // Si el usuario marcó para eliminar la imagen existente
+                if ($removeImage && $imagen_cliente) {
+                    if (Storage::disk('public')->exists($imagen_cliente)) {
+                        Storage::disk('public')->delete($imagen_cliente);
+                    }
+                    $imagen_cliente = null; // ya no guardamos nada
                 }
-                $imagen_customer = null; // ya no guardamos nada
-            }
-            elseif ($imagen_customer) {
-                if ($imagen_cliente && Storage::disk('public')->exists($imagen_cliente)) {
-                    Storage::disk('public')->delete($imagen_cliente);
+                if ($imagen_customer) {
+                    if ($imagen_cliente && Storage::disk('public')->exists($imagen_cliente)) {
+                        Storage::disk('public')->delete($imagen_cliente);
+                    }
+                    $imagen_customer = $imagen_customer->store('media/customers', 'public');
                 }
-                $imagen_customer = $imagen_customer->store('media/customers', 'public');
-            }
-            else {
-                $imagen_customer = $imagen_cliente; // conservar si no hay cambios
-            }
+                else {
+                    $imagen_customer = $imagen_cliente; // conservar si no hay cambios
+                }
 
-
-
-
-
-            // Llamar al SP para insertar el cliente
-            DB::insert('CALL sp_update_cliente_legal(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                $id,
-                $imagen_customer,
-                $reason_social_customer,
-                $trade_name_customer,
-                $website_customer,
-                $email_customer,
-                0,
-                $status_customer,
-                $type_document_customer,
-                $number_document_customer,
-                $phone_customer,
-                $operator_customer,
-                $detail_via_customer,
-                $number_customer,
-                $denomiation_via_customer,
-                $denomination_area_customer,
-                $ubigeo_customer,
-                $department_customer,
-                $province_customer,
-                $district_customer,
+                // Llamar al SP para insertar el cliente
+                DB::insert('CALL sp_update_cliente_legal(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $id,
+                    $imagen_customer,
+                    $reason_social_customer,
+                    $trade_name_customer,
+                    $website_customer,
+                    $email_customer,
+                    0,
+                    $status_customer,
+                    $type_document_customer,
+                    $number_document_customer,
+                    $phone_customer,
+                    $operator_customer,
+                    $detail_via_customer,
+                    $number_customer,
+                    $denomiation_via_customer,
+                    $denomination_area_customer,
+                    $ubigeo_customer,
+                    $department_customer,
+                    $province_customer,
+                    $district_customer,
+                ]);
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $trade_name_customer,
+                'Cliente',
+                'ki-pencil',
+                2,
             ]);
 
-
-
-
-            return redirect()->route('customer.index')->with('Success', 'cliente legal editado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('customer.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('customer.index')
-            ->with('Error', 'Ocurrió un error al editar el cliente legal: ' . $e->getMessage());
-    }
+                return redirect()->route('customer.index')->with('Success', 'cliente legal editado correctamente.');
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('customer.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        }
+        catch (\Exception $e) {
+            return redirect()->route('customer.index')
+                ->with('Error', 'Ocurrió un error al editar el cliente legal: ' . $e->getMessage());
+        }
     }
 
 
@@ -746,15 +764,29 @@ class CustomerController extends Controller
             $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
             $customer = $customers[0];
             $tipo_customer = $customer->tipo_cliente;
+            $cliente_nombre_comercial = $customer->nombre_comercial;
+            $cliente_nombre = $customer->nombre;
+            $id_actor = session('id_actor');
             if ($tipo_customer == 1){
                 $imagen_customer = $customer->pena_imagen;
-
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Eliminacion de ' . $cliente_nombre,
+                    'Cliente',
+                    'ki-trash',
+                    5,
+                ]);
             }
             else {
                 $imagen_customer = $customer->peju_imagen;
-
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Eliminacion de ' . $cliente_nombre_comercial,
+                    'Cliente',
+                    'ki-trash',
+                    5,
+                ]);
             }
-            
             if ($imagen_customer) {
                 if (Storage::disk('public')->exists($imagen_customer)) {
                     Storage::disk('public')->delete($imagen_customer);
@@ -779,9 +811,33 @@ class CustomerController extends Controller
     public function status(Request $request, string $id)
     {
         try {
-              // Llamar al SP para habilitar o deshabilitar la categoría
+            $customers = DB::select('CALL sp_show_cliente(?)', [$id]);
+            $customer = $customers[0];
+            $tipo_customer = $customer->tipo_cliente;
+            $cliente_nombre_comercial = $customer->nombre_comercial;
+            $cliente_nombre = $customer->nombre;
+            $id_actor = session('id_actor');
+            if ($tipo_customer == 1){
+                $imagen_customer = $customer->pena_imagen;
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Edicion de ' . $cliente_nombre,
+                    'Cliente',
+                    'ki-pencil',
+                    2,
+                ]);
+            }
+            else {
+                $imagen_customer = $customer->peju_imagen;
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Edicion de ' . $cliente_nombre_comercial,
+                    'Cliente',
+                    'ki-pencil',
+                    2,
+                ]);
+            }
             DB::update('CALL sp_status_cliente(?)', [$id]);
-
             return redirect()->route('customer.index')->with('Success', 'cliente actualizado correctamente.');
         } catch (\Exception $e) {
             return redirect()->route('customer.index')->with('Error', 'Ocurrió un error al actualizar el cliente: ' . $e->getMessage());

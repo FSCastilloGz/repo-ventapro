@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('user.index') }}" class="text-muted text-hover-primary">Usuario</a>
+                                <a href="{{ route('user.index') }}" class="text-muted text-hover-primary">Usuarios</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -57,87 +57,6 @@
                         @csrf
                         <!--begin::Aside column-->
                         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
-                            <!--begin::Thumbnail settings-->
-                            <div class="card card-flush py-4 ">
-                                <!--begin::Card header-->
-                                <div class="card-header">
-                                    <!--begin::Card title-->
-                                    <div class="card-title">
-                                        <h2>Imagen</h2>
-                                    </div>
-                                    <!--end::Card title-->
-                                </div>
-                                <!--end::Card header-->
-                                <!--begin::Card body-->
-                                <div class="card-body text-center pt-0 fv-row">
-                                    <!--begin::Image input-->
-                                    <!--begin::Image input placeholder-->
-                                    <style>
-                                        .image-input-placeholder {
-                                            background-image: url('{{ asset('media/svg/files/blank-image.svg') }}');
-                                        }
-
-                                        [data-bs-theme="dark"] .image-input-placeholder {
-                                            background-image: url('{{ asset('media/svg/files/blank-image-dark.svg') }}');
-                                        }
-                                    </style>
-                                    <!--end::Image input placeholder-->
-                                    <!--begin::Image input-->
-                                    <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
-                                        data-kt-image-input="true">
-                                        <!--begin::Preview existing avatar-->
-                                        <div class="image-input-wrapper w-150px h-150px">
-                                        </div>
-                                        <!--end::Preview existing avatar-->
-                                        <!--begin::Label-->
-                                        <label
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                            title="Change avatar">
-                                            <!--begin::Icon-->
-                                            <i class="ki-duotone ki-pencil fs-7">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <!--end::Icon-->
-                                            <!--begin::Inputs-->
-                                            <input type="file" name="avatar" accept=".png, .jpg, .jpeg" />
-                                            <input type="hidden" name="avatar_remove" />
-                                            <!--end::Inputs-->
-                                        </label>
-                                        <!--end::Label-->
-                                        <!--begin::Cancel-->
-                                        <span
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                            title="Cancel avatar">
-                                            <i class="ki-duotone ki-cross fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </span>
-                                        <!--end::Cancel-->
-                                        <!--begin::Remove-->
-                                        <span
-                                            class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                            data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                            title="Remove avatar">
-                                            <i class="ki-duotone ki-cross fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </span>
-                                        <!--end::Remove-->
-                                    </div>
-                                    <!--end::Image input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
-                                        *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div>
-                                    <!--end::Description-->
-                                </div> <!--end::Card body-->
-                            </div>
-                            <!--end::Thumbnail settings-->
                             <!--begin::Status-->
                             <div class="card card-flush py-4">
                                 <!--begin::Card header-->
@@ -168,8 +87,7 @@
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado de la categoría. Por defecto, se
-                                        establece en "Activo".</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -203,8 +121,13 @@
                                                 <option></option>
                                                 @foreach ($employees as $employee)
                                                     <option value="{{ $employee->id_empleado }}"
-                                                        data-kt-rich-content-subcontent="..."
-                                                        data-kt-rich-content-icon="{{ asset('storage/' . $employee->pena_imagen) }}">
+                                                            @if ($employee->numero_documento)
+                                                                data-kt-rich-content-subcontent="{{$employee->numero_documento}}"
+                                                            @else
+                                                            data-kt-rich-content-subcontent="No disponible"
+                                                            @endif
+                                                             data-kt-rich-content-icon-symbol="{{ substr($employee->nombre, 0, 1) }}"
+                                                             data-kt-rich-content-icon="{{ asset('storage/' . $employee->pena_imagen) }}">
                                                         {{ $employee->nombre }}</option>
                                                 @endforeach
                                             </select>
@@ -237,7 +160,7 @@
                                         <!--begin::Wrapper-->
                                         <div class="mb-1">
                                             <!--begin::Label-->
-                                            <label class="form-label fw-semibold fs-6 mb-2">
+                                            <label class="form-label required fw-semibold fs-6 mb-2">
                                                 Contraseña
                                             </label>
                                             <!--end::Label-->
@@ -291,8 +214,25 @@
                                         <label class="required form-label">Confirmar contraseña</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="confirm_password"
-                                            class="form-control form-control-solid mb-2" placeholder="" value="" />
+                                        <div class="position-relative mb-3">
+                                            <input type="password" name="confirm_password" id="new_password"
+                                                class="form-control form-control-solid mb-2" placeholder=""
+                                                value="" />
+                                            <!--begin::Visibility toggle-->
+                                            <span
+                                                class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2"
+                                                data-kt-password-meter-control="visibility" id="togglePassword">
+                                                <i class="ki-duotone ki-eye-slash fs-1" id="iconHide"><span class="path1"></span><span
+                                                        class="path2"></span><span class="path3"></span><span
+                                                        class="path4"></span></i>
+                                                <i class="ki-duotone ki-eye d-none fs-1" id="iconShow"><span class="path1"></span><span
+                                                        class="path2"></span><span class="path3"></span></i>
+                                            </span>
+                                            <!--end::Visibility toggle-->
+
+                                        </div>
+
+
                                         <!--end::Input-->
                                         <!--begin::Description-->
                                         <div class="text-muted fs-7">Se requiere un alias y se recomienda ser
@@ -303,11 +243,12 @@
                                     <!--begin::Input group-->
                                     <div class="fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Rol</label>
+                                        <label class="form-label required">Rol</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <select class="form-select form-select-solid" data-control="select2" name="rol"
-                                            data-placeholder="Seleccione una opción" data-allow-clear="true">
+                                        <select class="form-select form-select-solid" data-control="select2"
+                                            name="rol" data-placeholder="Seleccione una opción"
+                                            data-allow-clear="true">
                                             <option></option>
                                             @foreach ($roles as $rol)
                                                 <option value="{{ $rol->id_rol_usuario }}">{{ $rol->nombre_rol_usuario }}
@@ -348,6 +289,7 @@
             <!--end::Content-->
         </div>
         <!--end::Content wrapper-->
+
         <!--begin::Footer-->
         @include('layouts.administrator_footer')
         <!--end::Footer-->
@@ -386,15 +328,6 @@
 
                         }
                     },
-                    'avatar': {
-                        validators: {
-                            file: {
-                                extension: 'jpg,jpeg,png',
-                                type: 'image/jpeg,image/png,image/jpg',
-                                message: 'El archivo seleccionado no es válido'
-                            },
-                        }
-                    },
                     'new_password': {
                         validators: {
                             notEmpty: {
@@ -423,7 +356,7 @@
                             }
                         }
                     },
-                                        'rol': {
+                    'rol': {
                         validators: {
                             notEmpty: {
                                 message: 'Se requiere la entrada de texto'
@@ -442,7 +375,20 @@
                 }
             }
         );
-
+        $(document.querySelector('[name="employee"]')).on(
+            "change",
+            function() {
+                // Revalidate the field when an option is chosen
+                validator.revalidateField("employee");
+            }
+        );
+        $(document.querySelector('[name="rol"]')).on(
+            "change",
+            function() {
+                // Revalidate the field when an option is chosen
+                validator.revalidateField("rol");
+            }
+        );
         // Submit button handler
         const submitButton = document.getElementById('kt_docs_formvalidation_text_submit');
         submitButton.addEventListener('click', function(e) {
@@ -486,7 +432,21 @@
             }
         });
     </script>
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('new_password');
+        const iconHide = document.getElementById('iconHide');
+        const iconShow = document.getElementById('iconShow');
 
+        togglePassword.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+
+            // Alternar íconos
+            iconHide.classList.toggle('d-none');
+            iconShow.classList.toggle('d-none');
+        });
+    </script>
     <script>
         // Format options
         const optionFormat = (item) => {
@@ -501,7 +461,7 @@
 
                 template += '<div class="d-flex align-items-center">';
                 template += '<div class="symbol symbol-40px">';
-                template += '<span class="symbol-label bg-light-danger text-danger fs-6 me-3 fw-bolder">0</span>';
+                template += '<span class="symbol-label bg-light-primary text-primary fs-6 me-3 fw-bolder">' + item.element.getAttribute('data-kt-rich-content-icon-symbol') + '</span>';
                 template += '</div>';
                 template += '<div class="d-flex flex-column">';
                 template += '<span class="fs-4 fw-bold lh-1">' + item.text + '</span>';

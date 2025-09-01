@@ -57,7 +57,7 @@
                                     <span class="path4"></span>
                                 </i>
                             </span>
-                            <span class="menu-title">Panel de comercio</span>
+                            <span class="menu-title">Comercio</span>
                         </a>
                         <!--end:Menu link-->
                     </div>
@@ -80,23 +80,24 @@
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
                     @permiso('ver_perfil')
-                    <div class="menu-item">
-                        <!--begin:Menu link-->
-                        <a class="{{ request()->routeIs('profile.index') ? 'menu-link active' : 'menu-link' }}"
-                            href="{{ route('profile.index') }}">
-                            <span class="menu-icon">
-                                <i class="ki-duotone ki-address-book fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                    <span class="path3"></span>
-                                </i>
-                            </span>
-                            <span class="menu-title">Perfil</span>
-                        </a>
-                        <!--end:Menu link-->
-                    </div>
+                        <div class="menu-item">
+                            <!--begin:Menu link-->
+                            <a class="{{ request()->routeIs('profile.index') ? 'menu-link active' : 'menu-link' }}"
+                                href="{{ route('profile.index') }}">
+                                <span class="menu-icon">
+                                    <i class="ki-duotone ki-address-book fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                        <span class="path3"></span>
+                                    </i>
+                                </span>
+                                <span class="menu-title">Perfil</span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
                     @endpermiso
                     <!--end:Menu item-->
+                    @permiso('ver_categoria' || 'ver_producto' || 'ver_marca' || 'ver_presentacion')
                     <!--begin:Menu item-->
                     <div class="menu-item pt-5">
                         <!--begin:Menu content-->
@@ -106,6 +107,7 @@
                         <!--end:Menu content-->
                     </div>
                     <!--end:Menu item-->
+                    @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_categoria')
                         <div class="menu-item">
@@ -208,6 +210,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
+                    @permiso('ver_proveedor' || 'ver_orden_compra' || 'ver_compra')
                     <div class="menu-item pt-5">
                         <!--begin:Menu content-->
                         <div class="menu-content">
@@ -216,6 +219,7 @@
                         <!--end:Menu content-->
                     </div>
                     <!--end:Menu item-->
+                    @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_proveedor')
                         <div class="menu-item">
@@ -292,6 +296,7 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
+                    @permiso('ver_cliente' || 'ver_venta')
                     <!--begin:Menu item-->
                     <div class="menu-item pt-5">
                         <!--begin:Menu content-->
@@ -301,6 +306,7 @@
                         <!--end:Menu content-->
                     </div>
                     <!--end:Menu item-->
+                    @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_cliente')
                         <div class="menu-item">
@@ -354,6 +360,7 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
+                    @permiso('ver_kardex')
                     <!--begin:Menu item-->
                     <div class="menu-item pt-5">
                         <!--begin:Menu content-->
@@ -363,6 +370,7 @@
                         <!--end:Menu content-->
                     </div>
                     <!--end:Menu item-->
+                    @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_kardex')
                         <div class="menu-item">
@@ -381,6 +389,7 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
+                    @permiso('ver_ajuste' || 'ver_empleado' || 'ver_usuario' || 'ver_rol'|| 'ver_permiso' ||'ver_registro')
                     <!--begin:Menu item-->
                     <div class="menu-item pt-5">
                         <!--begin:Menu content-->
@@ -390,6 +399,7 @@
                         <!--end:Menu content-->
                     </div>
                     <!--end:Menu item-->
+                    @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_ajuste')
                         <div class="menu-item">
@@ -497,7 +507,25 @@
                             <!--end:Menu link-->
                         </div>
                     @endpermiso
+                    @permiso('ver_registro')
                     <!--end:Menu item-->
+                    <div class="menu-item">
+                        <!--begin:Menu link-->
+                        <a class="{{ request()->routeIs('register.index') ? 'menu-link active' : 'menu-link' }}"
+                            href="{{ route('register.index') }}">
+                            <span class="menu-icon">
+                                <i class="ki-duotone ki-calendar-search fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                                <span class="path4"></span>
+                                </i>
+                            </span>
+                            <span class="menu-title">Registros de actividad</span>
+                        </a>
+                        <!--end:Menu link-->
+                    </div>
+                    @endpermiso
                 </div>
                 <!--end::Menu-->
             </div>

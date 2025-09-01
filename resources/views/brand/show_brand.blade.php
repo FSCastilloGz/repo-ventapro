@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('brand.index') }}" class="text-muted text-hover-primary">Marca</a>
+                                <a href="{{ route('brand.index') }}" class="text-muted text-hover-primary">Marcas</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -116,11 +116,11 @@
                                     <!--begin::Input group-->
                                     <div class="mb-10 fv-row">
                                         <!--begin::Label-->
-                                        <label class="form-label">Nombre de marca</label>
+                                        <label class="form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
                                         <input type="text" name="brand_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Product name"
+                                            class="form-control form-control-solid mb-2" placeholder=""
                                             value="{{ $nombre_brand }}" readonly />
                                         <!--end::Input-->
                                         <!--begin::Description-->

@@ -177,8 +177,14 @@
                                                                 class="d-flex text-gray-900 text-hover-primary align-items-center mb-5">
                                                                 <!--begin::Symbol-->
                                                                 <div class="symbol symbol-40px me-4">
-                                                                    <img src="assets/media/avatars/300-6.jpg"
-                                                                        alt="" />
+                                                                    @if ($purchaseorder->imagen_visible)
+                                                                        <img src="{{ asset('storage/' . $purchaseorder->imagen_visible) }}"
+                                                                            alt="" />
+                                                                    @else
+                                                                        <span
+                                                                            class="symbol-label fs-2 fw-semibold text-primary rounded-3">
+                                                                            {{ substr($purchaseorder->nombre_visible, 0, 1) }}</span>
+                                                                    @endif
                                                                 </div>
                                                                 <!--end::Symbol-->
                                                                 <!--begin::Title-->
@@ -454,7 +460,7 @@
                                                 </td>
                                                 <td class="text-center pe-0">
                                                     <span
-                                                        class="fw-bold">{{ $purchase->serie }}-{{ $purchase->numero_comprobante }}</span>
+                                                        class="fw-bold">{{ $purchase->serie }}-{{ str_pad($purchase->numero_comprobante, 7, '0', STR_PAD_LEFT) }}</span>
                                                 </td>
                                                 <td class="text-center pe-0">
                                                     <span class="fw-bold">{{ $purchase->nombre_comprobante }}</span>
@@ -495,13 +501,25 @@
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @if ($purchase->estado == 1)
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('purchase.status', $purchase->id_compra) }}"
+                                                                    class="menu-link px-3">Desactivar</a>
+                                                            </div>
+                                                        @else
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('purchase.status', $purchase->id_compra) }}"
+                                                                    class="menu-link px-3">Activar</a>
+                                                            </div>
                                                         <!--begin::Menu item-->
+                                                        <!--end::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a onclick="showSwalModule('{{ $purchase->id_compra }}')"
                                                                 id="Id" class="menu-link px-3"
                                                                 data-kt-filter="delete_row">Eliminar</a>
                                                         </div>
-                                                        <!--end::Menu item-->
+                                                            
+                                                        @endif
                                                     </div>
                                                     <!--end::Menu-->
                                                 </td>

@@ -23,11 +23,21 @@ class SaleController extends Controller
      */
     public function create()
     {
+        $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $porcentaje = $setting->porcentaje;
+        $venta_igv = $setting->venta_igv;
+        $venta_serie = $setting->venta_serie;
+        $venta_numero = $setting->venta_numero;
+        $tipo_comprobante_id = $setting->tipo_comprobante_id;
+
+
         $customers = DB::select('CALL sp_cliente_venta()');
         $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
         $products = DB::select('CALL sp_producto_venta()');
         $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
-        return view('sale.create_sale', compact('customers', 'paymentmethods', 'products', 'typepayments'));
+        return view('sale.create_sale', compact('customers', 'paymentmethods', 'products', 'typepayments' , 'venta_igv','venta_serie',
+        'venta_numero', 'porcentaje', 'tipo_comprobante_id'));
     }
 
     /**
@@ -56,7 +66,7 @@ class SaleController extends Controller
                 'products.*.subtotal' => 'required|numeric|min:0',
             ]);
 
-            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
+            $id_actor = session('id_actor');
 
             // Procesar los datos de venta
             $CustomerId = $request->input('customer');
@@ -78,8 +88,6 @@ class SaleController extends Controller
                 // Guardar la imagen en el storage
                 $file_comprobante = $file_comprobante->store('media/sales', 'public');
             }
-
-                                   // Validar la imagen
 
             // Llamar al SP para insertar venta
             $results = DB::select('CALL sp_insert_venta(?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)', [
@@ -104,10 +112,35 @@ class SaleController extends Controller
 
            $lastVentaId = $results[0]->last_venta_id;
             $fecha = date('Y-m-d');
+            $description = 'Venta de producto, boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT);
 
 
             // Insertar los productos asociados de venta
             foreach ($products as $product) {
+
+                $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                $producto = $productos[0];
+                $producto_estante = $producto->stock_estante;
+                $producto_almacen = $producto->stock_almacen;
+                $total_stock =  $producto_estante - $product['quantity'];
+                $subtotal = $product['quantity'] * $product['price'];
+
+                DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $product['id'],
+                    'Venta',
+                    $fecha,
+                    $description,
+                    null,
+                    $product['quantity'],
+                    $total_stock,
+                    $product['price'],
+                    $subtotal,
+                    $paymentMethodId,
+                    $id_actor,
+                    $lastVentaId,
+                    null,
+                ]);
+
                 DB::insert('CALL sp_insert_producto_venta(?, ?, ?, ?, ?)', [
                     $lastVentaId,
                     $product['id'],
@@ -116,29 +149,15 @@ class SaleController extends Controller
                     $product['subtotal'],
                 ]);
 
-                    $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
-                    $producto = $productos[0];
-                    $producto_estante = $producto->stock_estante;
-                    $producto_almacen = $producto->stock_almacen;
-                    $total_stock =  $producto_estante - $product['quantity'];
-                    $subtotal = $product['quantity'] * $product['price'];
-
-                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                        $product['id'],
-                        'Venta',
-                        $fecha,
-                        'Venta de producto',
-                        null,
-                        $product['quantity'],
-                        $total_stock,
-                        $product['price'],
-                        $subtotal,
-                        $paymentMethodId,
-                        $id_actor,
-                        $lastVentaId,
-                        null,
-                    ]);
             }
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT),
+                'Venta',
+                'ki-add-item',
+                3,
+            ]);
 
             return redirect()->route('sale.index')->with('Success', 'Venta creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -176,11 +195,13 @@ class SaleController extends Controller
             $sale_id_usuario = $sale->id_usuario;
             $sale_id_tipo_comprobante = $sale->id_tipo_comprobante;
             $sale_archivo = $sale->archivo;
+            $sale_estado_a_i = $sale->estado_a_i;
 
             $customers = DB::select('CALL sp_show_cliente_venta(?)', [$sale_id_cliente]);
             $customer = $customers[0];
             $customer_nombre = $customer->nombre_visible;
             $customer_imagen = $customer->imagen_visible;
+            $numero_documento = $customer->numero_documento;
             
             $type_vouchers = DB::select('CALL sp_show_tipo_comprobante(?)', [$sale_id_tipo_comprobante]);
             $type_voucher = $type_vouchers[0];
@@ -211,11 +232,12 @@ class SaleController extends Controller
             'sale_archivo',
             'customer_nombre', 
             'customer_imagen',
+            'numero_documento',
             'type_voucher_nombre',
             'type_payment_nombre',
             'products',
             'productos',
-            
+            'sale_estado_a_i'
             ));
         } catch (\Exception $e) {
             return redirect()->route('sale.index')->with('Error', 'Error al obtener la venta: ' . $e->getMessage());
@@ -250,6 +272,7 @@ class SaleController extends Controller
             $sale_id_usuario = $sale->id_usuario;
             $sale_id_tipo_comprobante = $sale->id_tipo_comprobante;
             $sale_archivo = $sale->archivo;
+            $sale_estado_a_i = $sale->estado_a_i;
 
             $customers = DB::select('CALL sp_show_cliente_venta(?)', [$sale_id_cliente]);
             $customer = $customers[0];
@@ -257,7 +280,7 @@ class SaleController extends Controller
             $customer_nombre = $customer->nombre_visible;
             $customer_imagen = $customer->imagen_visible;
 
-            $clientes = DB::select('CALL sp_cliente_venta()');
+            $clientes = DB::select('CALL sp_edit_cliente_venta(?)', [$customer_id]);
             $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
             $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
             
@@ -297,7 +320,8 @@ class SaleController extends Controller
             'clientes',
             'paymentmethods',
             'typepayments',
-            
+                        'sale_estado_a_i'
+
             ));
         } catch (\Exception $e) {
             return redirect()->route('sale.index')->with('Error', 'Error al obtener la venta: ' . $e->getMessage());
@@ -349,10 +373,9 @@ class SaleController extends Controller
         $file_comprobante = $request->file('file_comprobante');
         $eliminarArchivo = $request->filled('eliminar_archivo');
 
-            $sales = DB::select('CALL sp_show_venta(?)', [$id]);
-            $sale = $sales[0];
-            $archivo_sale = $sale->archivo;
-                    // Si el usuario marcó para eliminar la imagen existente
+        $sales = DB::select('CALL sp_show_venta(?)', [$id]);
+        $sale = $sales[0];
+        $archivo_sale = $sale->archivo;
 
         if ($eliminarArchivo) {
             if ($archivo_sale && Storage::disk('public')->exists($archivo_sale)) {
@@ -367,9 +390,20 @@ class SaleController extends Controller
         } else {
             $file_comprobante = $archivo_sale; // conservar si no hay cambios
         }
+        // Restaurar el stock antes de eliminar los productos
+        $productosActuales = DB::table('detalle_venta')
+            ->where('id_venta', $id)
+            ->get();
 
-        // Llamar al SP para actualizar la orden de compra
-        DB::statement('CALL sp_update_venta(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+        foreach ($productosActuales as $detalle) {
+            DB::table('productos')
+                ->where('id_producto', $detalle->id_producto)
+                ->increment('stock_estante', $detalle->cantidad);
+        }
+
+
+        // Llamar al SP para actualizar venta
+        DB::statement('CALL sp_update_venta(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
             $id,
             $date,
             $grand_total,
@@ -386,17 +420,43 @@ class SaleController extends Controller
             $paymentMethodId,
             $file_comprobante,
             1,
-            0
+            0,
+            1
         ]);
 
         // Eliminar productos actuales de esa venta para hacer una actualización limpia
         DB::statement('CALL sp_delete_producto_por_venta(?)', [$id]);
-        DB::statement('CALL sp_delete_venta_kardex(?)', [$id]);
 
         $fecha = date('Y-m-d');
 
+        $description = 'Venta de producto, boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT);
+
         // Insertar los productos actualizados
         foreach ($products as $product) {
+            $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+            $producto = $productos[0];
+            $producto_estante = $producto->stock_estante;
+            $producto_almacen = $producto->stock_almacen;
+            $total_stock =  $producto_estante - $product['quantity'];
+            $subtotal = $product['quantity'] * $product['price'];
+
+            DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $product['id'],
+                'Venta',
+                $fecha,
+                $description,
+                null,
+                $product['quantity'],
+                $total_stock,
+                $product['price'],
+                $subtotal,
+                $paymentMethodId,
+                $id_actor,
+                $id,
+                null,
+            ]);
+
+
             DB::insert('CALL sp_insert_producto_venta(?, ?, ?, ?, ?)', [
                 $id,
                 $product['id'],
@@ -405,30 +465,16 @@ class SaleController extends Controller
                 $product['subtotal'],
             ]);
 
-                    $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
-                    $producto = $productos[0];
-                    $producto_estante = $producto->stock_estante;
-                    $producto_almacen = $producto->stock_almacen;
-                    $total_stock =  $producto_estante - $product['quantity'];
-                    $subtotal = $product['quantity'] * $product['price'];
 
-                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                        $product['id'],
-                        'Venta',
-                        $fecha,
-                        'Venta de producto',
-                        null,
-                        $product['quantity'],
-                        $total_stock,
-                        $product['price'],
-                        $subtotal,
-                        $paymentMethodId,
-                        $id_actor,
-                        $id,
-                        null,
-                    ]);
         }
 
+        DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ' . $serie. '-' . str_pad($numero, 7, '0', STR_PAD_LEFT),
+            'Venta',
+            'ki-pencil',
+            2,
+        ]);
         return redirect()->route('sale.index')->with('Success', 'Venta actualizada correctamente.');
     } catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->back()->withErrors($e->validator)->withInput();
@@ -468,28 +514,174 @@ class SaleController extends Controller
             $sales = DB::select('CALL sp_show_venta(?)', [$id]);
             $sale = $sales[0];
             $archivo_sale = $sale->archivo;
+            $sale_numero_comprobante = $sale->numero_comprobante;
+            $sale_serie = $sale->serie;
+            $id_actor = session('id_actor');
+
 
             if ($archivo_sale) {
                 if (Storage::disk('public')->exists($archivo_sale)) {
                     Storage::disk('public')->delete($archivo_sale);
                 }
             }
+        // // Restaurar el stock antes de eliminar los productos
+        // $productosActuales = DB::table('detalle_venta')
+        //     ->where('id_venta', $id)
+        //     ->get();
+
+        // foreach ($productosActuales as $detalle) {
+        //     DB::table('productos')
+        //         ->where('id_producto', $detalle->id_producto)
+        //         ->increment('stock_estante', $detalle->cantidad);
+        // }
 
 
             DB::delete('CALL sp_delete_venta(?)', [$id]);
             DB::delete('CALL sp_delete_venta_kardex(?)', [$id]);
-            return redirect()->route('sale.index')->with('Success', 'Compra eliminado correctamente.');
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Eliminacion de ' . $sale_serie. '-' . str_pad($sale_numero_comprobante, 7, '0', STR_PAD_LEFT),
+            'Venta',
+            'ki-trash',
+            5,
+           ]);
+            return redirect()->route('sale.index')->with('Success', 'Venta eliminado correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
             // Error de restricción de clave foránea (relación con otras tablas)
             if ($e->getCode() == '23000') {
                 return redirect()->route('sale.index')
-                    ->with('Error', 'No se puede eliminar la compra porque está relacionada con otras tablas');
+                    ->with('Error', 'No se puede eliminar la venta porque está relacionada con otras tablas');
             }
             return redirect()->route('sale.index')
-                ->with('Error', 'Ocurrió un error al eliminar la compra: ' . $e->getMessage());
+                ->with('Error', 'Ocurrió un error al eliminar la venta: ' . $e->getMessage());
         } catch (\Exception $e) {
             return redirect()->route('sale.index')
-                ->with('Error', 'Ocurrió un error al eliminar la compra: ' . $e->getMessage());
+                ->with('Error', 'Ocurrió un error al eliminar la venta: ' . $e->getMessage());
+        }
+    }
+
+        public function status(Request $request, string $id)
+    {
+        try {
+            $id_actor = session('id_actor');
+
+            $sales = DB::select('CALL sp_show_venta(?)', [$id]);
+            $sale = $sales[0];
+            $sale_status = $sale->estado_a_i;
+            $sale_id_comprobante = $sale->id_comprobante;
+            $sale_id_tipo_comprobante = $sale->id_tipo_comprobante;
+            $sale_serie = $sale->serie;
+            $sale_numero = $sale->numero_comprobante;
+
+            $fecha = date('Y-m-d');
+
+
+            if ($sale_status == 1){
+                $productosActuales = DB::table('detalle_venta')
+                ->where('id_venta', $id)
+                ->get();
+                
+                foreach ($productosActuales as $detalle){
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    $producto_estante = $producto->stock_estante;
+                    if ($producto_estante < $detalle->cantidad) {
+                        // Si el stock del producto es menor que la cantidad en detalle_venta, no se puede completar la venta
+                        return redirect()->route('sale.index')->with('Error', 'No hay suficiente stock para completar la venta.');
+                    }
+                }
+                foreach ($productosActuales as $detalle) {
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    $producto_estante = $producto->stock_estante;
+                    
+                    DB::table('productos')
+                        ->where('id_producto', $detalle->id_producto)
+                        ->increment('stock_estante', $detalle->cantidad);
+
+                    $total_stock = $producto_estante + $detalle->cantidad;
+                    
+                    $subtotal = $detalle->cantidad * $detalle->precio_total;
+
+
+                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                        $detalle->id_producto,
+                        'Venta',
+                        $fecha,
+                        'Anular venta de producto. Boleta: '. $sale_serie. '-'. str_pad($sale_numero, 7, '0', STR_PAD_LEFT),
+                        null,
+                        $detalle->cantidad,
+                        $total_stock,
+                        $detalle->precio_total,
+                        $subtotal,
+                        $sale_id_tipo_comprobante,
+                        $id_actor,
+                        $id,
+                        null,
+                    ]);
+
+                    
+                }
+                DB::update('CALL sp_status_venta(?)', [$sale_id_comprobante]);
+                return redirect()->route('sale.index')->with('Success', 'Venta actualizada correctamente.');
+
+            }
+            else {
+                
+                $productosActuales = DB::table('detalle_venta')
+                ->where('id_venta', $id)
+                ->get();
+                foreach ($productosActuales as $detalle) {
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    $producto_estante = $producto->stock_estante;
+
+                    DB::table('productos')
+                    ->where('id_producto', $detalle->id_producto)
+                    ->decrement('stock_estante', $detalle->cantidad);
+
+                        $total_stock = $producto_estante - $detalle->cantidad;
+                        $subtotal = $detalle->cantidad * $detalle->precio_total;
+
+
+                        DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $detalle->id_producto,
+                            'Venta',
+                            $fecha,
+                            'Recuperar venta de producto. Boleta: '. $sale_serie. '-'. str_pad($sale_numero, 7, '0', STR_PAD_LEFT),
+                            null,
+                            $detalle->cantidad,
+                            $total_stock,
+                            $detalle->precio_total,
+                            $subtotal,
+                            $sale_id_tipo_comprobante,
+                            $id_actor,
+                            $id,
+                            null,
+                        ]);
+
+                    
+                }
+                DB::update('CALL sp_status_venta(?)', [$sale_id_comprobante]);
+                return redirect()->route('sale.index')->with('Success', 'Venta actualizada correctamente.');
+
+            }
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ' . $sale_serie. '-' . str_pad($sale_numero_comprobante, 7, '0', STR_PAD_LEFT),
+            'Venta',
+            'ki-pencil',
+            2,
+           ]);
+            
+
+        } catch (\Exception $e) {
+            return redirect()->route('sale.index')->with('Error', 'Ocurrió un error al actualizar la venta: ' . $e->getMessage());
         }
     }
 }

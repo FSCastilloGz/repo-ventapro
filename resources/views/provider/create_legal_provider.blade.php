@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted"><a href="{{ route('provider.index') }}"
-                                    class="text-muted text-hover-primary">Proveedor</a></li>
+                                    class="text-muted text-hover-primary">Proveedores</a></li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->
@@ -97,7 +97,7 @@
                                         <label
                                             class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                             data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                            title="Change avatar">
+                                            title="Cambiar avatar">
                                             <!--begin::Icon-->
                                             <i class="ki-duotone ki-pencil fs-7">
                                                 <span class="path1"></span>
@@ -114,7 +114,7 @@
                                         <span
                                             class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                             data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                            title="Cancel avatar">
+                                            title="cancelar avatar">
                                             <i class="ki-duotone ki-cross fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
@@ -125,7 +125,7 @@
                                         <span
                                             class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                             data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                            title="Remove avatar">
+                                            title="Eliminar avatar">
                                             <i class="ki-duotone ki-cross fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
@@ -135,9 +135,7 @@
                                     </div>
                                     <!--end::Image input-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
-                                        *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div>
+                                    <div class="text-muted fs-7">Establezca la imagen. Solo se aceptan archivos de imagen *.png, *.jpg y *. jpeg.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -174,8 +172,7 @@
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado del proveedor natural. Por defecto, se
-                                        establece en "Activo".</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -343,7 +340,7 @@
                                                             <!--begin::Input-->
                                                             <input type="text" name="phone"
                                                                 class="form-control form-control-solid mb-2"
-                                                                placeholder="telefono" value="" />
+                                                                placeholder="Telefono" value="" />
                                                             <!--end::Input-->
                                                             <!--begin::Description-->
                                                             {{-- <div class="text-muted fs-7">Establezca el precio del producto.</div> --}}
@@ -666,7 +663,7 @@
                         validators: {
                             stringLength: {
                                 max: 20,
-                                message: 'El precio de la categoría no debe exceder los 20 caracteres'
+                                message: 'El operador no debe exceder los 20 caracteres'
                             },
                         }
                     },
@@ -686,7 +683,7 @@
                             },
                             stringLength: {
                                 max: 10,
-                                message: 'La cantidad del almacen no debe exceder los 10 caracteres'
+                                message: 'La numero de via no debe exceder los 10 caracteres'
                             },
                         }
                     },

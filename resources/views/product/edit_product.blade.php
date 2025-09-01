@@ -19,8 +19,7 @@
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('dashboard.index') }}"
-                                    class="text-muted text-hover-primary">Hogar</a>
+                                <a href="{{ route('dashboard.index') }}" class="text-muted text-hover-primary">Hogar</a>
                             </li>
                             <!--end::Item-->
                             <!--begin::Item-->
@@ -100,7 +99,7 @@
                                             <label
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                title="Change avatar">
+                                                title="Cambiar avatar">
                                                 <!--begin::Icon-->
                                                 <i class="ki-duotone ki-pencil fs-7">
                                                     <span class="path1"></span>
@@ -117,7 +116,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                title="Cancel avatar">
+                                                title="cancelar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -128,7 +127,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                title="Remove avatar">
+                                                title="Eliminar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -148,7 +147,7 @@
                                             <label
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                                title="Change avatar">
+                                                title="Cambiar avatar">
                                                 <!--begin::Icon-->
                                                 <i class="ki-duotone ki-pencil fs-7">
                                                     <span class="path1"></span>
@@ -165,7 +164,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                                title="Cancel avatar">
+                                                title="cancelar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -176,7 +175,7 @@
                                             <span
                                                 class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
                                                 data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                                title="Remove avatar">
+                                                title="Eliminar avatar">
                                                 <i class="ki-duotone ki-cross fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -187,9 +186,8 @@
                                     @endif
                                     <!--end::Image input-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca la imagen de miniatura de categoría. Solo *.png,
-                                        *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div>
+                                    <div class="text-muted fs-7">Establezca la imagen. Solo se aceptan archivos de imagen
+                                        *.png, *.jpg y *. jpeg.</div>
                                     <!--end::Description-->
                                 </div> <!--end::Card body-->
                             </div>
@@ -217,14 +215,16 @@
                                     <select class="form-select form-select-solid mb-2" data-control="select2"
                                         data-hide-search="true" data-placeholder="Seleccione una opción"
                                         id="kt_ecommerce_add_category_status_select" name="product_status">
-                                        <option value="1" {{ $producto_estado == 1 ? 'selected="selected"' : '' }}>Activo
+                                        <option value="1" {{ $producto_estado == 1 ? 'selected="selected"' : '' }}>
+                                            Activo
                                         </option>
-                                        <option value="0" {{ $producto_estado == 0 ? 'selected="selected"' : '' }}>Inactivo
+                                        <option value="0" {{ $producto_estado == 0 ? 'selected="selected"' : '' }}>
+                                            Inactivo
                                         </option>
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado del producto.</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -236,7 +236,7 @@
                                 <div class="card-header">
                                     <!--begin::Card title-->
                                     <div class="card-title">
-                                        <h2>Categorias</h2>
+                                        <h2>Categoria</h2>
                                     </div>
                                     <!--end::Card title-->
                                 </div>
@@ -245,26 +245,39 @@
                                 <div class="card-body pt-0">
                                     <!--begin::Input group-->
                                     <!--begin::Label-->
-                                    <label class="form-label">Categorías</label>
+                                    <label class="form-label">Categoría</label>
                                     <!--end::Label-->
-                                    <!--begin::Select2-->
-                                    <select class="form-select form-select-solid" data-control="select2"
-                                        data-placeholder="Seleccione una opción" name="product_category" data-allow-clear="true">
-                                        <option value=""></option>
-                                        <option value="{{$producto_id_categoria}}" selected>{{$producto_categoria}}</option>
-                                        @foreach ($categories as $category)
-                                            <option value="{{ $category->id_categoria }}">{{ $category->nombre_categoria }}
-                                            </option>
-                                        @endforeach
-                                    </select> <!--end::Select2-->
+                                    <div class="border rounded">
+                                        <select id="kt_docs_select2_rich_content"
+                                            class="form-select form-select-solid"
+                                            data-placeholder="Seleccione una opción" name="product_category"
+                                            data-allow-clear="true">
+                                            <option value=""></option>
+                                            @foreach ($categories as $category)
+                                                <option value="{{ $category->id_categoria }}"
+                                                    @if ($category->descripcion)
+                                                        data-kt-rich-content-subcontent="{{ \Illuminate\Support\Str::limit($category->descripcion, 30) }}
+"
+                                                    @else
+                                                    data-kt-rich-content-subcontent="No disponible"
+                                                    @endif
+                                                        data-kt-rich-content-icon-symbol="{{ substr($category->nombre_categoria, 0, 1) }}"
+                                                    data-kt-rich-content-icon="{{ asset('storage/' . $category->imagen) }}" {{ $category->id_categoria == $producto_id_categoria ? 'selected' : '' }}>
+                                                    {{ $category->nombre_categoria }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7 py-2 mb-10">Establezca una categoria al producto.</div>
+                                    <div class="text-muted fs-7 py-2 mb-10">Establezca una categoria.</div>
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('category.create') }}"
-                                        class="btn btn-light-primary btn-sm">
-                                        <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva categoría</a>
+                                    <a href="{{ route('category.create') }}" class="btn btn-light-success btn-sm">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>Crear una nueva categoría</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -276,7 +289,7 @@
                                 <div class="card-header">
                                     <!--begin::Card title-->
                                     <div class="card-title">
-                                        <h2>Marcas</h2>
+                                        <h2>Marca</h2>
                                     </div>
                                     <!--end::Card title-->
                                 </div>
@@ -285,25 +298,29 @@
                                 <div class="card-body pt-0">
                                     <!--begin::Input group-->
                                     <!--begin::Label-->
-                                    <label class="form-label">Marcas</label>
+                                    <label class="form-label">Marca</label>
                                     <!--end::Label-->
                                     <!--begin::Select2-->
                                     <select class="form-select form-select-solid" data-control="select2"
-                                        data-placeholder="Seleccione una opción" name="product_brand" data-allow-clear="true">
+                                        data-placeholder="Seleccione una opción" name="product_brand"
+                                        data-allow-clear="true">
                                         <option value=""></option>
-                                        <option value="{{$producto_id_marca}}" selected>{{$producto_marca}}</option>
                                         @foreach ($brands as $brand)
-                                            <option value="{{ $brand->id_marca }}">{{ $brand->nombre_marca }}</option>
+                                            <option value="{{ $brand->id_marca }}" {{ $brand->id_marca == $producto_id_marca ? 'selected' : '' }}>{{ $brand->nombre_marca }}</option>
                                         @endforeach
                                     </select> <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7 py-2 mb-10">Establezca una marca al producto.</div>
+                                    <div class="text-muted fs-7 py-2 mb-10">Establezca una marca.</div>
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('brand.create') }}"
-                                        class="btn btn-light-primary btn-sm">
-                                        <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva marca</a>
+                                    <a href="{{ route('brand.create') }}" class="btn btn-light-success btn-sm">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>
+                                        Crear una nueva marca</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -315,7 +332,7 @@
                                 <div class="card-header">
                                     <!--begin::Card title-->
                                     <div class="card-title">
-                                        <h2>Presentaciones</h2>
+                                        <h2>Presentacion</h2>
                                     </div>
                                     <!--end::Card title-->
                                 </div>
@@ -324,25 +341,29 @@
                                 <div class="card-body pt-0">
                                     <!--begin::Input group-->
                                     <!--begin::Label-->
-                                    <label class="form-label">Presentaciones</label>
+                                    <label class="form-label">Presentacion</label>
                                     <!--end::Label-->
                                     <!--begin::Select2-->
-                                    <select class="form-select form-select-solid" data-control="select2" data-placeholder="Seleccione una opción" data-allow-clear="true" name="product_presentation">
+                                    <select class="form-select form-select-solid" data-control="select2"
+                                        data-placeholder="Seleccione una opción" data-allow-clear="true"
+                                        name="product_presentation">
                                         <option value=""></option>
-                                        <option value="{{$producto_id_presentacion}}" selected>{{$producto_presentacion}}</option>
                                         @foreach ($presentations as $presentation)
-                                            <option value="{{ $presentation->id_unidad_medida }}">
+                                            <option value="{{ $presentation->id_unidad_medida }}" {{ $presentation->id_unidad_medida == $producto_id_presentacion ? 'selected' : '' }}  >
                                                 {{ $presentation->unidad_medida }}</option>
                                         @endforeach
                                     </select> <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7 py-2 mb-10">Establezca una presentacion al producto.</div>
+                                    <div class="text-muted fs-7 py-2 mb-10">Establezca una presentacion.</div>
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('presentation.create') }}"
-                                        class="btn btn-light-primary btn-sm">
-                                        <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva presentacion</a>
+                                    <a href="{{ route('presentation.create') }}" class="btn btn-light-success btn-sm">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>Crear una nueva presentacion</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -372,17 +393,15 @@
                                                 <!--begin::Input group-->
                                                 <div class="mb-10 fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">Nombre del producto</label>
+                                                    <label class="required form-label">Nombre</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <input type="text" name="product_name"
-                                                        class="form-control form-control-solid mb-2"
-                                                        placeholder="Nombre del producto" value="{{$producto_nombre}}" />
+                                                        class="form-control form-control-solid mb-2" placeholder="Nombre"
+                                                        value="{{ $producto_nombre }}" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Se requiere y se recomienda un nombre de
-                                                        producto
-                                                        ser único.</div>
+                                                    <div class="text-muted fs-7">Se requiere un nombre que sea unico.</div>
                                                     <!--end::Description-->
                                                 </div>
                                                 <!--end::Input group-->
@@ -392,12 +411,10 @@
                                                     <label class="form-label">Descripción</label>
                                                     <!--end::Label-->
                                                     <!--begin::Editor-->
-                                                    <textarea name="product_description" class="form-control form-control-solid mb-2"
-                                                        placeholder="Descripcion del producto">{{$producto_descripcion}}</textarea>
+                                                    <textarea name="product_description" class="form-control form-control-solid mb-2" placeholder="Descripcion">{{ $producto_descripcion }}</textarea>
                                                     <!--end::Editor-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Establecer una descripción en el producto
-                                                        para mejor visibilidad.</div>
+                                                    <div class="text-muted fs-7">Establecer una descripción.</div>
                                                     <!--end::Description-->
                                                 </div>
                                                 <!--end::Input group-->
@@ -419,15 +436,15 @@
                                                 <!--begin::Input group-->
                                                 <div class="fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">Precio base</label>
+                                                    <label class="required form-label">Precio</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
-                                                    <input type="number" name="price"
-                                                        class="form-control form-control-solid mb-2"
-                                                        placeholder="Precio del producto" value="{{$producto_precio}}" />
+                                                    <input type="text" name="price"
+                                                        class="form-control form-control-solid mb-2 input-precio"
+                                                        placeholder="0.00" value="{{ $producto_precio }}" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Establezca el precio del producto.</div>
+                                                    <div class="text-muted fs-7">Establezca el precio.</div>
                                                     <!--end::Description-->
                                                 </div>
                                                 <!--end::Input group-->
@@ -453,11 +470,11 @@
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <input type="text" name="sku"
-                                                        class="form-control form-control-solid mb-2"
-                                                        placeholder="Número de sku" value="{{$producto_sku}}" />
+                                                        class="form-control form-control-solid mb-2" placeholder="SKU"
+                                                        value="{{ $producto_sku }}" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Ingrese al producto SKU.</div>
+                                                    <div class="text-muted fs-7">Ingrese el SKU.</div>
                                                     <!--end::Description-->
                                                 </div>
                                                 <!--end::Input group-->
@@ -469,11 +486,11 @@
                                                     <!--begin::Input-->
                                                     <input type="text" name="barcode"
                                                         class="form-control form-control-solid mb-2"
-                                                        placeholder="Número de código de barras" value="{{$producto_codigo_barra}}" />
+                                                        placeholder="Código de barras"
+                                                        value="{{ $producto_codigo_barra }}" />
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Ingrese el número de código de barras del
-                                                        producto.</div>
+                                                    <div class="text-muted fs-7">Ingrese el código de barras.</div>
                                                     <!--end::Description-->
                                                 </div>
                                                 <!--end::Input group-->
@@ -484,16 +501,16 @@
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <div class="d-flex gap-3">
-                                                        <input type="number" name="shelf"
-                                                            class="form-control form-control-solid mb-2"
-                                                            placeholder="En el estante" value="{{$producto_estante}}" />
-                                                        <input type="number" name="warehouse"
-                                                            class="form-control form-control-solid mb-2"
-                                                            placeholder="En el almacén" value="{{$producto_almacen}}" />
+                                                        <input type="text" name="shelf"
+                                                            class="form-control form-control-solid mb-2 input-cantidad-estante"
+                                                            placeholder="Estante" value="{{ $producto_estante }}" />
+                                                        <input type="text" name="warehouse"
+                                                            class="form-control form-control-solid mb-2 input-cantidad-almacen"
+                                                            placeholder="Almacén" value="{{ $producto_almacen }}" />
                                                     </div>
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Ingrese la cantidad del producto.</div>
+                                                    <div class="text-muted fs-7">Ingrese la cantidad.</div>
                                                     <!--end::Description-->
                                                     <!--end::Input group-->
                                                 </div>
@@ -505,24 +522,24 @@
                                                     <div class="d-flex gap-3 mb-2">
                                                         <input type="text" name="color"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Color" value="{{$producto_color}}" />
+                                                            placeholder="Color" value="{{ $producto_color }}" />
                                                         <input type="text" name="size"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Tamaño" value="{{$producto_tamano}}" />
+                                                            placeholder="Tamaño" value="{{ $producto_tamano }}" />
                                                     </div>
                                                     <!--end::Input-->
                                                     <!--begin::Input-->
                                                     <div class="d-flex gap-3 mb-2">
                                                         <input type="text" name="material"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Material" value="{{$producto_material}}" />
+                                                            placeholder="Material" value="{{ $producto_material }}" />
                                                         <input type="text" name="style"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Estilo" value="{{$producto_estilo}}" />
+                                                            placeholder="Estilo" value="{{ $producto_estilo }}" />
                                                     </div>
                                                     <!--end::Input-->
                                                     <!--begin::Description-->
-                                                    <div class="text-muted fs-7">Ingrese las variaciones del producto.
+                                                    <div class="text-muted fs-7">Ingrese las variaciones.
                                                     </div>
                                                     <!--end::Description-->
                                                 </div>
@@ -536,8 +553,7 @@
                             </div>
                             <div class="d-flex justify-content-end">
                                 <!--begin::Button-->
-                                <a class="btn btn-light-primary me-5"
-                                    href="{{ route('product.index') }}">Regresar</a>
+                                <a class="btn btn-light-primary me-5" href="{{ route('product.index') }}">Regresar</a>
                                 <!--end::Button-->
                                 <!--begin::Button-->
                                 <button type="submit" id="kt_docs_formvalidation_text_submit"
@@ -569,6 +585,31 @@
     <script>
         // Define form element
         const form = document.getElementById('kt_docs_formvalidation_text');
+        const inputPrecio =
+            document.querySelector(".input-precio");
+        // Aplica el mask para decimales (por ejemplo, dos decimales)
+        Inputmask({
+            alias: "decimal",
+            digits: 2,
+            placeholder: "",
+            rightAlign: false
+
+        }).mask(inputPrecio);
+
+        const inputCantidad =
+            document.querySelector(".input-cantidad-estante");
+        const inputCantidadAlmacen =
+            document.querySelector(".input-cantidad-almacen");
+        Inputmask({
+            alias: "integer",
+            placeholder: "",
+            rightAlign: false
+        }).mask(inputCantidad);
+        Inputmask({
+            alias: "integer",
+            placeholder: "",
+            rightAlign: false
+        }).mask(inputCantidadAlmacen);
 
         // Init form validation rules. For more info check the FormValidation plugin's official documentation:https://formvalidation.io/
         var validator = FormValidation.formValidation(
@@ -582,7 +623,7 @@
                             stringLength: {
                                 min: 3,
                                 max: 30,
-                                message: 'El nombre de la categoría debe tener entre 3 y 30 caracteres'
+                                message: 'El nombre debe tener entre 3 y 30 caracteres'
                             },
 
                         }
@@ -614,7 +655,7 @@
                         validators: {
                             stringLength: {
                                 max: 256,
-                                message: 'La descripción de la categoría no debe exceder los 256 caracteres'
+                                message: 'La descripción no debe exceder los 256 caracteres'
                             },
                         }
                     },
@@ -662,7 +703,7 @@
                             },
                             stringLength: {
                                 max: 10,
-                                message: 'El precio de la categoría no debe exceder los 10 caracteres'
+                                message: 'El precio no debe exceder los 10 caracteres'
                             },
                         }
                     },
@@ -683,6 +724,9 @@
                     },
                     'warehouse': {
                         validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto para el almacen'
+                            },
                             regexp: {
                                 regexp: /^[0-9]+(\.[0-9]+)?$/,
                                 message: 'La cantidad del almacen solo puede contener números y decimales'
@@ -756,6 +800,57 @@
                     }
                 });
             }
+        });
+    </script>
+        <script>
+        // Format options
+        const optionFormat = (item) => {
+            if (!item.id) {
+                return item.text;
+            }
+
+            var span = document.createElement('span');
+            var template = '';
+
+            if (item.element.getAttribute('data-kt-rich-content-icon') === 'http://localhost/storage') {
+
+                template += '<div class="d-flex align-items-center">';
+                template += '<div class="symbol symbol-40px">';
+                template += '<span class="symbol-label bg-light-primary text-primary fs-6 me-3 fw-bolder">' + item.element.getAttribute('data-kt-rich-content-icon-symbol') + '</span>';
+                template += '</div>';
+                template += '<div class="d-flex flex-column">';
+                template += '<span class="fs-4 fw-bold lh-1">' + item.text + '</span>';
+                template += '<span class="text-muted fs-7">' + item.element.getAttribute(
+                    'data-kt-rich-content-subcontent') + '</span>';
+                template += '</div>';
+                template += '</div>';
+
+            } else {
+                template += '<div class="d-flex align-items-center">';
+                template += '<div class="symbol symbol-40px">';
+                template += '<img src="' + item.element.getAttribute('data-kt-rich-content-icon') +
+                    '" class="symbol me-3" alt="' + item.text + '"/>';
+                template += '</div>';
+                template += '<div class="d-flex flex-column">';
+                template += '<span class="fs-4 fw-bolder lh-1">' + item.text + '</span>';
+                template += '<span class="text-muted fs-7">' + item.element.getAttribute(
+                    'data-kt-rich-content-subcontent') + '</span>';
+                template += '</div>';
+                template += '</div>';
+            }
+
+            span.innerHTML = template;
+
+            return $(span);
+        }
+
+        // Init Select2 --- more info: https://select2.org/
+        $('#kt_docs_select2_rich_content').select2({
+            placeholder: "Seleccione una opción",
+            // minimumResultsForSearch: 5,
+            templateSelection: optionFormat,
+            templateResult: optionFormat,
+
         });
     </script>
     <!--end::Custom Javascript-->

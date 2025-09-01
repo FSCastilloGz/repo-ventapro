@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted"><a href="{{ route('employee.index') }}"
-                                    class="text-muted text-hover-primary">empleado</a></li>
+                                    class="text-muted text-hover-primary">Empleados</a></li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->
@@ -123,7 +123,7 @@
                                     <!--begin::Description-->
                                     {{-- <div class="text-muted fs-7">Establezca la imagen en miniatura del producto.Solo *.png,
                                         *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div> --}}
+                                        *. jpeg se aceptan archivos de imagen</div> --}}
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -187,7 +187,7 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Nombre del empleado</label>
+                                                        <label class="required form-label">Nombre </label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="product_name"
@@ -207,13 +207,12 @@
                                                             <!--begin::Input group-->
                                                             <div class="mb-10 fv-row">
                                                                 <!--begin::Label-->
-                                                                <label class="required form-label">Apellido paterno del
-                                                                    empleado</label>
+                                                                <label class="required form-label">Apellido paterno</label>
                                                                 <!--end::Label-->
                                                                 <!--begin::Input-->
                                                                 <input type="text" name="employee_lastname_paterno"
                                                                     class="form-control form-control-solid mb-2"
-                                                                    placeholder="apellido paterno del empleado"
+                                                                    placeholder="apellido paterno "
                                                                     value="{{ $empleado_apellido_paterno }}" readonly />
                                                                 <!--end::Input-->
                                                                 <!--begin::Description-->
@@ -231,13 +230,12 @@
                                                             <!--begin::Input group-->
                                                             <div class="mb-10 fv-row">
                                                                 <!--begin::Label-->
-                                                                <label class="required form-label">Apellido materno del
-                                                                    empleado</label>
+                                                                <label class="required form-label">Apellido materno</label>
                                                                 <!--end::Label-->
                                                                 <!--begin::Input-->
                                                                 <input type="text" name="employee_lastname_materno"
                                                                     class="form-control form-control-solid mb-2"
-                                                                    placeholder="Apellido materno del empleado"
+                                                                    placeholder="Apellido materno "
                                                                     value="{{ $empleado_apellido_materno }}" readonly />
                                                                 <!--end::Input-->
                                                                 <!--begin::Description-->
@@ -307,7 +305,7 @@
                                                         <!--begin::Input-->
                                                         <input type="text" name="cargo"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Correo electronico del empleado"
+                                                            placeholder="Correo electronico "
                                                             value="{{ $empleado_cargo }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -319,13 +317,12 @@
                                                     <!--begin::Input group-->
                                                     <div class="mb-10 fv-row">
                                                         <!--begin::Label-->
-                                                        <label class="required form-label">Correo electronico del
-                                                            empleado</label>
+                                                        <label class="required form-label">Correo electronico</label>
                                                         <!--end::Label-->
                                                         <!--begin::Input-->
                                                         <input type="text" name="pena_correo_electronico"
                                                             class="form-control form-control-solid mb-2"
-                                                            placeholder="Correo electronico del empleado"
+                                                            placeholder="Correo electronico "
                                                             value="{{ $empleado_pena_correo_electronico }}" readonly />
                                                         <!--end::Input-->
                                                         <!--begin::Description-->
@@ -368,13 +365,12 @@
                                                             <!--begin::Input group-->
                                                             <div class="mb-10 fv-row">
                                                                 <!--begin::Label-->
-                                                                <label class="required form-label">Fecha de nacimiento del
-                                                                    empleado</label>
+                                                                <label class="required form-label">Fecha de nacimiento</label>
                                                                 <!--end::Label-->
                                                                 <!--begin::Input-->
                                                                 <input type="text" name="pena_correo_electronico"
                                                                     class="form-control form-control-solid mb-2"
-                                                                    placeholder="Fecha de nacimiento del empleado"
+                                                                    placeholder="Fecha de nacimiento "
                                                                     value="{{ $empleado_fecha_nacimiento }}" readonly />
                                                                 <!--end::Input-->
                                                                 <!--begin::Description-->
@@ -413,7 +409,7 @@
                                                             <!--begin::Input-->
                                                             <input type="text" name="price"
                                                                 class="form-control form-control-solid mb-2"
-                                                                placeholder="telefono del empleado"
+                                                                placeholder="Telefono"
                                                                 value="{{ $empleado_numero_telefono }}" readonly />
                                                             <!--end::Input-->
                                                             <!--begin::Description-->
@@ -435,7 +431,7 @@
                                                             <!--begin::Input-->
                                                             <input type="text" name="price"
                                                                 class="form-control form-control-solid mb-2"
-                                                                placeholder="Operador del telefono"
+                                                                placeholder="Operador"
                                                                 value="{{ $empleado_operador }}" readonly />
                                                             <!--end::Input-->
                                                             <!--begin::Description-->

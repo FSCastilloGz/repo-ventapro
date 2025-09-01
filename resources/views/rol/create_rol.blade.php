@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('rol.index') }}" class="text-muted text-hover-primary">Rol</a>
+                                <a href="{{ route('rol.index') }}" class="text-muted text-hover-primary">Roles</a>
                             </li>
                             <!--end::Item-->
                         </ul>
@@ -87,7 +87,7 @@
                                     </select>
                                     <!--end::Select2-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Establezca el estado , se establece en "Activo".</div>
+                                    <div class="text-muted fs-7">Establezca el estado.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -114,12 +114,11 @@
                                         <label class="required form-label">Nombre</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="category_name"
-                                            class="form-control form-control-solid mb-2" placeholder="Nombre de categoría"
-                                            value="" />
+                                        <input type="text" name="rol_name" class="form-control form-control-solid mb-2"
+                                            placeholder="Nombre" value="" />
                                         <!--end::Input-->
                                         <!--begin::Description-->
-                                        <div class="text-muted fs-7">Se requiere un nombre de categoría y se recomienda ser
+                                        <div class="text-muted fs-7">Se requiere un nombre y se recomienda ser
                                             único.</div>
                                         <!--end::Description-->
                                     </div>
@@ -138,22 +137,14 @@
                                                     <!--begin::Table row-->
                                                     <tr>
                                                         <td class="text-gray-800">
-                                                            Panel de punto de venta
-                                                            <span class="ms-2" data-bs-toggle="popover"
-                                                                data-bs-trigger="hover" data-bs-html="true"
-                                                                data-bs-content="Allows a full access to the system"
-                                                                data-kt-initialized="1">
-                                                                <i class="ki-duotone ki-information fs-7"><span
-                                                                        class="path1"></span><span
-                                                                        class="path2"></span><span
-                                                                        class="path3"></span></i> </span>
-                                                        </td>
+                                                            Panel de POS </td>
                                                         <td>
                                                             <!--begin::Checkbox-->
                                                             <label
                                                                 class="form-check form-check-custom form-check-solid me-9">
                                                                 <input class="form-check-input" type="checkbox"
-                                                                    value="" id="kt_roles_select_all">
+                                                                    name="permission[]" value="1"
+                                                                    id="kt_roles_select_all">
                                                                 <span class="form-check-label" for="kt_roles_select_all">
                                                                     Ver
                                                                 </span>
@@ -176,7 +167,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="user_management_read">
+                                                                        value="1" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
@@ -210,16 +201,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="17" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -227,8 +222,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -236,17 +233,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -268,16 +267,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="16" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -285,8 +288,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -294,17 +299,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -326,16 +333,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="15" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -343,8 +354,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -352,17 +365,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -384,16 +399,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="14" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -401,8 +420,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -410,17 +431,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -442,16 +465,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="13" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -459,8 +486,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -468,17 +497,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -500,16 +531,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="12" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -517,8 +552,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -526,17 +563,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -558,16 +597,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="11" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -575,8 +618,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -584,17 +629,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -616,16 +663,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="9" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -633,8 +684,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -642,17 +695,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -674,16 +729,20 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="10" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -691,8 +750,10 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -700,17 +761,19 @@
                                                                 <!--end::Checkbox-->
 
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
                                                                 </label>
@@ -732,8 +795,10 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="8" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
@@ -745,7 +810,7 @@
                                                         <!--end::Options-->
                                                     </tr>
                                                     <!--end::Table row-->
-                                                                                                        <!--begin::Table row-->
+                                                    <!--begin::Table row-->
                                                     <tr>
                                                         <!--begin::Label-->
                                                         <td class="text-gray-800">Gestion de ajuste</td>
@@ -756,263 +821,297 @@
                                                             <!--begin::Wrapper-->
                                                             <div class="d-flex">
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="7" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                            </div>
-                                                            <!--end::Wrapper-->
-                                                        </td>
-                                                        <!--end::Options-->
-                                                    </tr>
-                                                    <!--end::Table row-->
-                                                    <!--begin::Table row-->
-                                                    <tr>
-                                                        <!--begin::Label-->
-                                                        <td class="text-gray-800">Gestion de empleados</td>
-                                                        <!--end::Label-->
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                        </div>
+                                                                        <!--end::Wrapper-->
+                                                                    </td>
+                                                                    <!--end::Options-->
+                                                                </tr>
+                                                                <!--end::Table row-->
+                                                                <!--begin::Table row-->
+                                                                <tr>
+                                                                    <!--begin::Label-->
+                                                                    <td class="text-gray-800">Gestion de empleados</td>
+                                                                    <!--end::Label-->
 
-                                                        <!--begin::Options-->
-                                                        <td>
-                                                            <!--begin::Wrapper-->
-                                                            <div class="d-flex">
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Ver
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Mostar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
+                                                                    <!--begin::Options-->
+                                                                    <td>
+                                                                        <!--begin::Wrapper-->
+                                                                        <div class="d-flex">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="6" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Ver
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Mostar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
 
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
-                                                                    <span class="form-check-label">
-                                                                        Crear
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Crear
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
 
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
-                                                                        Editar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                            </div>
-                                                            <!--end::Wrapper-->
-                                                        </td>
-                                                        <!--end::Options-->
-                                                    </tr>
-                                                    <!--end::Table row-->
-                                                    <!--begin::Table row-->
-                                                    <tr>
-                                                        <!--begin::Label-->
-                                                        <td class="text-gray-800">Gestion de usuarios</td>
-                                                        <!--end::Label-->
-
-                                                        <!--begin::Options-->
-                                                        <td>
-                                                            <!--begin::Wrapper-->
-                                                            <div class="d-flex">
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Ver
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Mostar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
-                                                                    <span class="form-check-label">
-                                                                        Crear
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                            </div>
-                                                            <!--end::Wrapper-->
-                                                        </td>
-                                                        <!--end::Options-->
-                                                    </tr>
-                                                    <!--end::Table row-->
-                                                    <!--begin::Table row-->
-                                                    <tr>
-                                                        <!--begin::Label-->
-                                                        <td class="text-gray-800">Gestion de roles</td>
-                                                        <!--end::Label-->
+                                                                                    Eliminar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                        </div>
+                                                                        <!--end::Wrapper-->
+                                                                    </td>
+                                                                    <!--end::Options-->
+                                                                </tr>
+                                                                <!--end::Table row-->
+                                                                <!--begin::Table row-->
+                                                                <tr>
+                                                                    <!--begin::Label-->
+                                                                    <td class="text-gray-800">Gestion de usuarios</td>
+                                                                    <!--end::Label-->
 
-                                                        <!--begin::Options-->
-                                                        <td>
-                                                            <!--begin::Wrapper-->
-                                                            <div class="d-flex">
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Ver
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Mostar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
+                                                                    <!--begin::Options-->
+                                                                    <td>
+                                                                        <!--begin::Wrapper-->
+                                                                        <div class="d-flex">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="5" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Ver
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Mostar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
 
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_write">
-                                                                    <span class="form-check-label">
-                                                                        Crear
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Crear
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
 
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
-                                                                    <span class="form-check-label" "="">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                                 <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_create">
+                                                                <label
+                                                                    class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        value="" name="permission[]">
                                                                     <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                            </div>
-                                                            <!--end::Wrapper-->
-                                                        </td>
-                                                        <!--end::Options-->
-                                                    </tr>
-                                                    <!--end::Table row-->
-                                                    <!--begin::Table row-->
-                                                    <tr>
-                                                        <!--begin::Label-->
-                                                        <td class="text-gray-800">Permisos</td>
-                                                        <!--end::Label-->
+                                                                                    Eliminar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                        </div>
+                                                                        <!--end::Wrapper-->
+                                                                    </td>
+                                                                    <!--end::Options-->
+                                                                </tr>
+                                                                <!--end::Table row-->
+                                                                <!--begin::Table row-->
+                                                                <tr>
+                                                                    <!--begin::Label-->
+                                                                    <td class="text-gray-800">Gestion de roles</td>
+                                                                    <!--end::Label-->
 
-                                                        <!--begin::Options-->
-                                                        <td>
-                                                            <!--begin::Wrapper-->
-                                                            <div class="d-flex">
-                                                                <!--begin::Checkbox-->
-                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                    <input class="form-check-input" type="checkbox" value="" name="content_management_read">
-                                                                    <span class="form-check-label">
-                                                                        Ver
-                                                                    </span>
-                                                                </label>
-                                                                <!--end::Checkbox-->
-                                                            </div>
-                                                            <!--end::Wrapper-->
-                                                        </td>
-                                                        <!--end::Options-->
-                                                    </tr>
-                                                    <!--end::Table row-->
-                                                </tbody>
-                                                <!--end::Table body-->
-                                            </table>
-                                        <!--end::Table-->
+                                                                    <!--begin::Options-->
+                                                                    <td>
+                                                                        <!--begin::Wrapper-->
+                                                                        <div class="d-flex">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="4" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Ver
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Mostar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Crear
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
+                                                                                    Editar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                             <!--begin::Checkbox-->
+                                                                            <label
+                                                                                class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox"
+                                                                                    value="" name="permission[]">
+                                                                                <span class="form-check-label" "="">
+                                                                                    Eliminar
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                        </div>
+                                                                        <!--end::Wrapper-->
+                                                                    </td>
+                                                                    <!--end::Options-->
+                                                                </tr>
+                                                                <!--end::Table row-->
+                                                                <!--begin::Table row-->
+                                                                <tr>
+                                                                    <!--begin::Label-->
+                                                                    <td class="text-gray-800">Permisos</td>
+                                                                    <!--end::Label-->
+
+                                                                    <!--begin::Options-->
+                                                                    <td>
+                                                                        <!--begin::Wrapper-->
+                                                                        <div class="d-flex">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="3" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Ver
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                        </div>
+                                                                        <!--end::Wrapper-->
+                                                                    </td>
+                                                                    <!--end::Options-->
+                                                                </tr>
+                                                                <!--end::Table row-->
+                                                                <!--begin::Table row-->
+                                                                <tr>
+                                                                    <!--begin::Label-->
+                                                                    <td class="text-gray-800">Registros de actividades</td>
+                                                                    <!--end::Label-->
+
+                                                                    <!--begin::Options-->
+                                                                    <td>
+                                                                        <!--begin::Wrapper-->
+                                                                        <div class="d-flex">
+                                                                            <!--begin::Checkbox-->
+                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
+                                                                                <input class="form-check-input" type="checkbox" value="18" name="permission[]">
+                                                                                <span class="form-check-label">
+                                                                                    Ver
+                                                                                </span>
+                                                                            </label>
+                                                                            <!--end::Checkbox-->
+                                                                        </div>
+                                                                        <!--end::Wrapper-->
+                                                                    </td>
+                                                                    <!--end::Options-->
+                                                                </tr>
+                                                                <!--end::Table row-->
+                                                            </tbody>
+                                                            <!--end::Table body-->
+                                                        </table>
+                                                    <!--end::Table-->
+                                                </div>
+                                                <!--end::Table wrapper-->
+                                            </div>
+                                                        <!--end::Input group-->
+                                                    </div>
+                                                    <!--end::Card header-->
+                                                </div>
+                                                <!--end::General options-->
+                                                <div class="d-flex justify-content-end">
+                                                    <!--begin::Button-->
+                                                    <a class="btn btn-light-primary me-5" href="{{ route('rol.index') }}">Regresar</a>
+                                                    <!--end::Button-->
+                                                    <!--begin::Button-->
+                                                    <button type="submit" id="kt_docs_formvalidation_text_submit"
+                                                        class="btn btn-light-success">
+                                                        <span class="indicator-label">Guardar cambios</span>
+                                                        <span class="indicator-progress">Por favor espera...
+                                                            <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                                                    </button>
+                                                    <!--end::Button-->
+                                                </div>
+                                            </div>
+                                            <!--end::Main column-->
+                                        </form>
                                     </div>
-                                    <!--end::Table wrapper-->
+                                    <!--end::Content container-->
                                 </div>
-                                            <!--end::Input group-->
-                                        </div>
-                                        <!--end::Card header-->
-                                    </div>
-                                    <!--end::General options-->
-                                    <div class="d-flex justify-content-end">
-                                        <!--begin::Button-->
-                                        <a class="btn btn-light-primary me-5" href="{{ route('category.index') }}">Regresar</a>
-                                        <!--end::Button-->
-                                        <!--begin::Button-->
-                                        <button type="submit" id="kt_docs_formvalidation_text_submit"
-                                            class="btn btn-light-success">
-                                            <span class="indicator-label">Guardar cambios</span>
-                                            <span class="indicator-progress">Por favor espera...
-                                                <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-                                        </button>
-                                        <!--end::Button-->
-                                    </div>
-                                </div>
-                                <!--end::Main column-->
-                            </form>
+                                <!--end::Content-->
+                            </div>
+                            <!--end::Content wrapper-->
+                            <!--begin::Footer-->
+                            @include('layouts.administrator_footer')
+                            <!--end::Footer-->
                         </div>
-                        <!--end::Content container-->
-                    </div>
-                    <!--end::Content-->
-                </div>
-                <!--end::Content wrapper-->
-                <!--begin::Footer-->
-                @include('layouts.administrator_footer')
-                <!--end::Footer-->
-            </div>
 
 @endsection
 @push('scripts')
@@ -1027,34 +1126,24 @@
                 var validator = FormValidation.formValidation(
                     form, {
                         fields: {
-                            'category_name': {
+                            'rol_name': {
                                 validators: {
                                     notEmpty: {
                                         message: 'Se requiere la entrada de texto'
                                     },
                                     stringLength: {
                                         min: 3,
-                                        max: 30,
-                                        message: 'El nombre de la categoría debe tener entre 3 y 30 caracteres'
+                                        max: 50,
+                                        message: 'El nombre de la categoría debe tener entre 3 y 50 caracteres'
                                     },
 
                                 }
                             },
-                            'category_description': {
+                            'permission[]': {
                                 validators: {
-                                    stringLength: {
-                                        max: 256,
-                                        message: 'La descripción de la categoría no debe exceder los 256 caracteres'
-                                    },
-                                }
-                            },
-                            'avatar': {
-                                validators: {
-                                    file: {
-                                        extension: 'jpg,jpeg,png',
-                                        type: 'image/jpeg,image/png,image/jpg',
-                                        message: 'El archivo seleccionado no es válido'
-                                    },
+                                    notEmpty: {
+                                        message: 'Se requiere la entrada del checkbox'
+                                    }
                                 }
                             },
                         },

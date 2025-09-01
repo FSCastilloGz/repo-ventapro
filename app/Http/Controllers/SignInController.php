@@ -41,55 +41,62 @@ class SignInController extends Controller
 
         // Llamada al procedimiento almacenado para obtener los datos del usuario
         $datos = DB::select('CALL sp_signin_usuario(?)', [$user]);
+        $dato = $datos[0];
+        $estado_usuario = $dato->estado;
 
         // Verificar si se encontró el usuario
         if ($datos) {
-            // Verificar la contraseña usando Hash::check
-            if (Hash::check($password, $datos[0]->contrasena)) {
-                // Login exitoso
-                    $idUsuario = $datos[0]->id_usuario;
-                    $permisos = DB::select('CALL sp_obtener_permisos_usuario(?)', [$idUsuario]);
-                    $permisos = collect($permisos)->pluck('nombre_permiso')->toArray();
-
-                    $usuario = new UsuarioExtendido();
-                    $usuario->id = $idUsuario;
-                    $usuario->setPermisos($permisos);
-                    
-
-
-                $sessionData = [
-                    'id_actor' => $datos[0]->id_usuario,
-                    'usuario' => $datos[0]->usuario,
-                    'imagen' => $datos[0]->imagen,
-                    'rol' => $datos[0]->rol,
-                    'nombre' => $datos[0]->nombre,
-                    'apellido' => $datos[0]->apellido_paterno,
-                    'estado' => $datos[0]->estado,
-                    'permisos' => $permisos,
-                    'usu' => $usuario,
-
-
-                ];
-                $request->session()->put($sessionData);
-                $fecha = now();
-                $ipUsuario = $request->ip();
-                DB::insert('CALL sp_insert_sesion(?,?,?,?,?)',[
-                    $datos[0]->id_usuario,
-                    $fecha,
-                    null,
-                    $ipUsuario,
-                    null,
-                ]);
-                // Redirigir según el rol del usuario
-                // switch ($datos[0]->rol) {
-                //     case 'Administrador':
-                //         return redirect()->route('dashboard.index')->with('notification', 'success');
-                //     case 'Vendedor':
-                //         return redirect()->route('pos.index')->with('notification', 'success');
-                // }
-                return redirect()->route('dashboard.index');
+            if ($estado_usuario == 1) {
+                // Verificar la contraseña usando Hash::check
+                if (Hash::check($password, $datos[0]->contrasena)) {
+                    // Login exitoso
+                        $idUsuario = $datos[0]->id_usuario;
+                        $permisos = DB::select('CALL sp_obtener_permisos_usuario(?)', [$idUsuario]);
+                        $permisos = collect($permisos)->pluck('nombre_permiso')->toArray();
+    
+                        $usuario = new UsuarioExtendido();
+                        $usuario->id = $idUsuario;
+                        $usuario->setPermisos($permisos);
+                        
+    
+    
+                    $sessionData = [
+                        'id_actor' => $datos[0]->id_usuario,
+                        'usuario' => $datos[0]->usuario,
+                        'imagen' => $datos[0]->imagen,
+                        'rol' => $datos[0]->rol,
+                        'nombre' => $datos[0]->nombre,
+                        'apellido' => $datos[0]->apellido_paterno,
+                        'estado' => $datos[0]->estado,
+                        'permisos' => $permisos,
+                        'usu' => $usuario,
+    
+    
+                    ];
+                    $request->session()->put($sessionData);
+                    $fecha = now();
+                    $ipUsuario = $request->ip();
+                    DB::insert('CALL sp_insert_sesion(?,?,?,?,?)',[
+                        $datos[0]->id_usuario,
+                        $fecha,
+                        null,
+                        $ipUsuario,
+                        null,
+                    ]);
+                    // Redirigir según el rol del usuario
+                    // switch ($datos[0]->rol) {
+                    //     case 'Administrador':
+                    //         return redirect()->route('dashboard.index')->with('notification', 'success');
+                    //     case 'Vendedor':
+                    //         return redirect()->route('pos.index')->with('notification', 'success');
+                    // }
+                    return redirect()->route('dashboard.index');
+    
+                }
+                return redirect()->route('signin.index')->with('notification', 'denied');
 
             }
+            return redirect()->route('signin.index')->with('notification', 'baja');
         }
 
         // Si no se encontró el usuario o la contraseña es incorrecta

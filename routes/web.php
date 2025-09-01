@@ -21,6 +21,7 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ActivityLogController;
 
 
 Route::middleware(['signin'])->group(function () {
@@ -43,19 +44,22 @@ Route::middleware(['user'])->group(function () {
     // Rutas para el perfil
     rutaConPermiso('ver_perfil', '/account/overview', [ProfileController::class, 'index'], 'profile.index');
     Route::get('/account/setting', [ProfileController::class, 'setting'])->name('profile.setting');
+    Route::post('/update-profile/{id}', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/update-profile-user/{id}', [ProfileController::class, 'updateuser'])->name('profileuser.update');
+    Route::post('/update-profile-password/{id}', [ProfileController::class, 'updatepassword'])->name('profilepassword.update');
 
 
     // Rutas para la gestión de categorías
     rutaConPermiso('ver_categoria', '/categories', [CategoryController::class, 'index'], 'category.index');
     Route::get('/show-category/{id}', [CategoryController::class, 'show'])->name('category.show');
-    // Route::get('/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
+    Route::get('/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
     Route::post('/update-category/{id}', [CategoryController::class, 'update'])->name('category.update');
-    // Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
+    Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
     Route::post('/store-category', [CategoryController::class, 'store'])->name('category.store');
     Route::get('/delete-category/{id}', [CategoryController::class, 'destroy'])->name('category.delete');
     Route::get('/status-category/{id}', [CategoryController::class, 'status'])->name('category.status');
-    rutaConPermiso('crear_categoria', '/create-category', [CategoryController::class, 'create'], 'category.create');
-    rutaConPermiso('Editar Categoría', '/edit-category/{id}', [CategoryController::class, 'edit'], 'category.edit');
+    // rutaConPermiso('crear_categoria', '/create-category', [CategoryController::class, 'create'], 'category.create');
+    // rutaConPermiso('Editar Categoría', '/edit-category/{id}', [CategoryController::class, 'edit'], 'category.edit');
 
 
     // Rutas para la gestión de marcas
@@ -147,6 +151,7 @@ Route::middleware(['user'])->group(function () {
     Route::post('/update-purchase/{id}', [PurchaseController::class, 'update'])->name('purchase.update');
     Route::get('/delete-purchase/{id}', [PurchaseController::class, 'destroy'])->name('purchase.delete');
     Route::get('/show-purchase/{id}', [PurchaseController::class, 'show'])->name('purchase.show');
+    Route::get('/status-purchase/{id}', [PurchaseController::class, 'status'])->name('purchase.status');
 
     // Rutas para la gestion de venta
     rutaConPermiso('ver_venta', '/sale', [SaleController::class, 'index'], 'sale.index');
@@ -157,6 +162,8 @@ Route::middleware(['user'])->group(function () {
     Route::get('/delete-sale/{id}', [SaleController::class, 'destroy'])->name('sale.delete');
     Route::get('/show-sale/{id}', [SaleController::class, 'show'])->name('sale.show');
     Route::get('/sale/{id}/receipt-pdf', [SaleController::class, 'receiptPdf'])->name('sale.receipt');
+    Route::get('/status-sale/{id}', [SaleController::class, 'status'])->name('sale.status');
+
 
     // Rutas para la gestion de kardex
     rutaConPermiso('ver_kardex', '/kardex', [KardexController::class, 'index'], 'kardex.index');
@@ -174,6 +181,8 @@ Route::middleware(['user'])->group(function () {
     Route::post('/update-user/{id}', [UserController::class, 'update'])->name('user.update');
     Route::get('/delete-user/{id}', [UserController::class, 'destroy'])->name('user.delete');
     Route::get('/show-user/{id}', [UserController::class, 'show'])->name('user.show');
+    Route::get('/status-user/{id}', [UserController::class, 'status'])->name('user.status');
+
 
     // Rutas para la gestion de permisos
     rutaConPermiso('ver_permiso', '/permission', [PermissionController::class, 'index'], 'permission.index');
@@ -188,7 +197,7 @@ Route::middleware(['user'])->group(function () {
     Route::get('/show-rol/{id}', [RolController::class, 'show'])->name('rol.show');
     Route::get('/status-rol/{id}', [RolController::class, 'status'])->name('rol.status');
 
-
+    rutaConPermiso('ver_registro', '/activity-logs', [ActivityLogController::class, 'index'], 'register.index');
 
 });
 

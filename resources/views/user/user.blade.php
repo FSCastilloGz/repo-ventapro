@@ -70,8 +70,8 @@
                                 <div class="d-flex justify-content-end" data-kt-user-table-toolbar="base">
                                     <div class="btn-dos">
                                         <!--begin::Filter-->
-                                        <button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click"
-                                            data-kt-menu-placement="bottom-end">
+                                        <button type="button" class="btn btn-light-primary me-3"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-filter fs-2"><span class="path1"></span><span
                                                     class="path2"></span></i> Filtrar
                                         </button>
@@ -83,11 +83,11 @@
                                                 <div class="fs-4 text-gray-900 fw-bold">Opciones de filtro</div>
                                             </div>
                                             <!--end::Header-->
-    
+
                                             <!--begin::Separator-->
                                             <div class="separator border-gray-200"></div>
                                             <!--end::Separator-->
-    
+
                                             <!--begin::Content-->
                                             <div class="px-7 py-5">
                                                 <!--begin::Input group-->
@@ -95,7 +95,7 @@
                                                     <!--begin::Label-->
                                                     <label class="form-label fs-5 fw-semibold mb-3">Tipo de estado:</label>
                                                     <!--end::Label-->
-    
+
                                                     <!--begin::Options-->
                                                     <div class="d-flex flex-column flex-wrap fw-semibold"
                                                         data-kt-docs-table-filter="name_type">
@@ -109,7 +109,7 @@
                                                             </span>
                                                         </label>
                                                         <!--end::Option-->
-    
+
                                                         <!--begin::Option-->
                                                         <label
                                                             class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
@@ -120,7 +120,7 @@
                                                             </span>
                                                         </label>
                                                         <!--end::Option-->
-    
+
                                                         <!--begin::Option-->
                                                         <label
                                                             class="form-check form-check-sm form-check-custom form-check-solid mb-3">
@@ -135,13 +135,13 @@
                                                     <!--end::Options-->
                                                 </div>
                                                 <!--end::Input group-->
-    
+
                                                 <!--begin::Actions-->
                                                 <div class="d-flex justify-content-end">
                                                     <button type="reset" class="btn btn-light btn-active-light-help me-2"
                                                         data-kt-menu-dismiss="true"
                                                         data-kt-docs-table-filter="reset">Reiniciar</button>
-    
+
                                                     <button type="submit" class="btn btn-light-primary"
                                                         data-kt-menu-dismiss="true"
                                                         data-kt-docs-table-filter="filter">Aplicar</button>
@@ -204,12 +204,12 @@
                                     <!--begin::Add user-->
                                     <a href="{{ route('user.create') }}" type="button" class="btn btn-light-success">
                                         <i class="ki-duotone ki-add-item fs-2">
-                                         <span class="path1"></span>
-                                         <span class="path2"></span>
-                                         <span class="path3"></span>
-                                        </i>                                    
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>
                                         Agregar
-</a> <!--end::Add user-->
+                                    </a> <!--end::Add user-->
                                 </div>
                                 <!--end::Toolbar-->
                                 <!--begin::Group actions-->
@@ -269,24 +269,24 @@
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td>{{ $user->nombre_rol_usuario  }}</td>
+                                                <td>{{ $user->nombre_rol_usuario }}</td>
                                                 <td>
                                                     <div class="badge badge-light fw-bold">
                                                         {{ \Carbon\Carbon::parse($user->inicio)->diffForHumans() }}</div>
                                                 </td>
                                                 <td>{{ \Carbon\Carbon::parse($user->creado_en)->translatedFormat('d \d\e F \d\e Y, g:i a') }}
                                                 </td>
-                                                                                                <td data-filter="{{ $user->estado == '1' ? 'Activo' : 'Inactivo' }}"
-                                                    class="text-center">
+                                                <td data-filter="{{ $user->estado_usuario == '1' ? 'Activo' : 'Inactivo' }}"
+                                                    class="">
                                                     <!--begin::Badges-->
-                                                    <div class="badge badge-light-{{ $user->estado == '1' ? 'success' : 'danger' }} fw-bold"
+                                                    <div class="badge badge-light-{{ $user->estado_usuario == '1' ? 'success' : 'danger' }} fw-bold"
                                                         id="user_status_badge">
-                                                        {{ $user->estado == '1' ? 'Activo' : 'Inactivo' }}</div>
+                                                        {{ $user->estado_usuario == '1' ? 'Activo' : 'Inactivo' }}</div>
                                                     <!--end::Badges-->
                                                 </td>
                                                 <td class="text-end">
                                                     <a href="#"
-                                                        class="btn btn-light btn-active-light-primary btn-flex btn-center btn-sm"
+                                                        class="btn btn-sm btn-light btn-active-light-primary btn-flex btn-center"
                                                         data-kt-menu-trigger="click"
                                                         data-kt-menu-placement="bottom-end">Acciones
                                                         <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
@@ -295,15 +295,36 @@
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="apps/user-management/users/view.html"
-                                                                class="menu-link px-3">Editar</a>
+                                                            <a href="{{ route('user.show', $user->id_usuario) }}"
+                                                                class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
-                                                            <a href="#" class="menu-link px-3"
-                                                                data-kt-users-table-filter="delete_row">Borrar</a>
+                                                            <a href="{{ route('user.edit', $user->id_usuario) }}"
+                                                                class="menu-link px-3">Editar</a>
                                                         </div>
+                                                        <!--end::Menu item-->
+                                                        <!--begin::Menu item-->
+                                                        @if ($user->estado_usuario == '1')
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('user.status', $user->id_usuario) }}"
+                                                                    class="menu-link px-3">Desactivar</a>
+                                                            </div>
+                                                        @else
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('user.status', $user->id_usuario) }}"
+                                                                    class="menu-link px-3">Activar</a>
+                                                            </div>
+                                                            @if ($user->cantidad_comprobante == 0)
+
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $user->id_usuario }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+                                                            @endif
+                                                        @endif
                                                         <!--end::Menu item-->
                                                     </div>
                                                     <!--end::Menu-->
@@ -324,6 +345,52 @@
             <!--end::Content-->
         </div>
         <!--end::Content wrapper-->
+        @if ($errors->any())
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: `{!! implode('<br>', $errors->all()) !!}`,
+                        icon: "error",
+                        buttonsStyling: true,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
+
+        @if (session('Error'))
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: "{{ session('Error') }}",
+                        icon: "error",
+                        buttonsStyling: true,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
+        @if (session('Success'))
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: "{{ session('Success') }}",
+                        icon: "success",
+                        buttonsStyling: false,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
         <!--begin::Footer-->
         @include('layouts.administrator_footer')
         <!--end::Footer-->
@@ -334,7 +401,7 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <script src="{{ asset('js/user/user.js') }}"></script>
-        <script>
+    <script>
         function showSwalModule(Id) {
             Swal.fire({
                 text: "¿Estás seguro de que deseas eliminar este registro?",
@@ -350,7 +417,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     // Replace 'author.destroy' with the actual route name for deletion
-                    const deleteUrl = `{{ route('employee.delete', ['id' => ':id']) }}`.replace(
+                    const deleteUrl = `{{ route('user.delete', ['id' => ':id']) }}`.replace(
                         ':id', Id);
 
                     // Redirect to the delete URL

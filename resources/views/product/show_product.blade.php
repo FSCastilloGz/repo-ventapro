@@ -124,7 +124,7 @@
                                     <!--begin::Description-->
                                     {{-- <div class="text-muted fs-7">Establezca la imagen en miniatura del producto.Solo *.png,
                                         *.jpg y
-                                        *. JPEG se aceptan archivos de imagen</div> --}}
+                                        *. jpeg se aceptan archivos de imagen</div> --}}
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Card body-->
@@ -191,9 +191,12 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('category.create') }}"
-                                        class="btn btn-light-primary btn-sm">
-                                        <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva categoría</a>
+                                    <a href="{{ route('category.create') }}" class="btn btn-light-success btn-sm">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>Crear una nueva categoría</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -226,9 +229,13 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('brand.create') }}"
-                                        class="btn btn-light-primary btn-sm">
-                                        <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva marca</a>
+                                    <a href="{{ route('brand.create') }}" class="btn btn-light-success btn-sm">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>
+                                        Crear una nueva marca</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -261,9 +268,12 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('presentation.create') }}"
-                                        class="btn btn-light-primary btn-sm">
-                                        <i class="ki-duotone ki-plus fs-2"></i>Crear una nueva presentacion</a>
+                                    <a href="{{ route('presentation.create') }}" class="btn btn-light-success btn-sm">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                            <span class="path3"></span>
+                                        </i>Crear una nueva presentacion</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -293,7 +303,7 @@
                                                 <!--begin::Input group-->
                                                 <div class="mb-10 fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">Nombre del producto</label>
+                                                    <label class=" form-label">Nombre</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <input type="text" name="product_name"
@@ -338,7 +348,7 @@
                                                 <!--begin::Input group-->
                                                 <div class="fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">Precio base</label>
+                                                    <label class=" form-label">Precio</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <input type="text" name="price"
@@ -369,7 +379,7 @@
                                                 <!--begin::Input group-->
                                                 <div class="mb-10 fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">SKU</label>
+                                                    <label class=" form-label">SKU</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <input type="text" name="sku"
@@ -385,7 +395,7 @@
                                                 <!--begin::Input group-->
                                                 <div class="mb-10 fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">Código de barras</label>
+                                                    <label class=" form-label">Código de barras</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <input type="text" name="barcode"
@@ -401,7 +411,7 @@
                                                 <!--begin::Input group-->
                                                 <div class="mb-10 fv-row">
                                                     <!--begin::Label-->
-                                                    <label class="required form-label">Cantidad</label>
+                                                    <label class=" form-label">Cantidad</label>
                                                     <!--end::Label-->
                                                     <!--begin::Input-->
                                                     <div class="d-flex gap-3">

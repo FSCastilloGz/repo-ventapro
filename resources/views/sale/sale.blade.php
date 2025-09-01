@@ -271,7 +271,7 @@
                                                 </td>
                                                 <td class="text-center pe-0">
                                                     <span
-                                                        class="fw-bold">{{ $sale->serie }}-{{ $sale->numero_comprobante }}</span>
+                                                        class="fw-bold">{{ $sale->serie }}-{{ str_pad($sale->numero_comprobante, 7, '0', STR_PAD_LEFT) }}</span>
                                                 </td>
                                                 <td class="text-center pe-0">
                                                     <span class="fw-bold">{{ $sale->nombre_comprobante }}</span>
@@ -311,7 +311,7 @@
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('sale.receipt', $sale->id_venta) }}"
-                                                                class="menu-link px-3">Comprobante virtual</a>
+                                                                class="menu-link px-3">Exportar</a>
                                                         </div>
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
@@ -320,6 +320,16 @@
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @if ($sale->estado == 1)
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('sale.status', $sale->id_venta) }}"
+                                                                    class="menu-link px-3">Desactivar</a>
+                                                            </div>
+                                                        @else
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('sale.status', $sale->id_venta) }}"
+                                                                    class="menu-link px-3">Activar</a>
+                                                            </div>
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a onclick="showSwalModule('{{ $sale->id_venta }}')"
@@ -327,6 +337,8 @@
                                                                 data-kt-filter="delete_row">Eliminar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endif
+
                                                     </div>
                                                     <!--end::Menu-->
                                                 </td>

@@ -444,6 +444,29 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row fv-row mb-7">
+                                                <div class="col-md-3 text-md-end">
+                                                    <!--begin::Label-->
+                                                    <label class="fs-6 fw-semibold form-label mt-3 ">
+                                                        <span class="required">Comprobante por defecto</span>
+                                                    </label>
+                                                    <!--end::Label-->
+                                                </div>
+
+                                                <div class="col-md-9">
+                                            <select class="form-select form-select-solid" data-control="select2"
+                                                data-placeholder="Seleccione una opción" name="payment_method"
+                                                data-allow-clear="true">
+                                                <option value=""></option>
+                                                @foreach ($paymentmethods as $paymentmethod)
+                                                    <option value="{{ $paymentmethod->id_tipo_comprobante }}"
+                                                        {{ $paymentmethod->id_tipo_comprobante == $tipo_comprobante_id ? 'selected' : '' }}>
+                                                        {{ $paymentmethod->nombre_comprobante }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                                </div>
+                                            </div>
                                         </form>
                                         <!--end::Form-->
                                     </div>
@@ -476,6 +499,52 @@
             <!--end::Content-->
         </div>
         <!--end::Content wrapper-->
+        @if ($errors->any())
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: `{!! implode('<br>', $errors->all()) !!}`,
+                        icon: "error",
+                        buttonsStyling: true,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
+
+        @if (session('Error'))
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: "{{ session('Error') }}",
+                        icon: "error",
+                        buttonsStyling: true,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
+        @if (session('Success'))
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: "{{ session('Success') }}",
+                        icon: "success",
+                        buttonsStyling: false,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
         <!--begin::Footer-->
         @include('layouts.administrator_footer')
         <!--end::Footer-->
@@ -580,14 +649,15 @@
 
                         }
                     },
-                    'brand_description': {
+                    'payment_method': {
                         validators: {
-                            stringLength: {
-                                max: 256,
-                                message: 'La descripción de la marca no debe exceder los 256 caracteres'
+                            notEmpty: {
+                                message:
+                                    "Se requiere tipo de comprobante",
                             },
-                        }
+                        },
                     },
+
                 },
 
                 plugins: {

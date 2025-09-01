@@ -59,8 +59,7 @@
                                         <span class="path2"></span>
                                     </i>
                                     <input type="text" data-kt-filter="search"
-                                        class="form-control form-control-solid w-250px ps-12"
-                                        placeholder="Buscar" />
+                                        class="form-control form-control-solid w-250px ps-12" placeholder="Buscar" />
                                 </div>
                                 <!--end::Search-->
                             </div>
@@ -208,7 +207,7 @@
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                         <span class="path3"></span>
-                                    </i> 
+                                    </i>
                                     Agregar
                                 </a>
                                 <!--end::Add customer-->
@@ -274,27 +273,38 @@
                                                     @if ($product->sku == null)
                                                         <div class="text-muted fs-7 fw-bold">No disponible</div>
                                                     @else
-                                                        <div class="text-muted fs-7 fw-bold" id="category_description">
+                                                        <div class="fw-bold" id="category_description">
                                                             {{ $product->sku }}</div>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    @if ($product->stock_total == null)
+                                                    @php
+                                                        $stock_total = $product->stock_estante + $product->stock_almacen;
+                                                    @endphp
+                                                    @if ($stock_total == null)
                                                         <div class="text-muted fs-7 fw-bold">No disponible</div>
+                                                    @elseif ($stock_total === 0)
+                                                        <span class="badge badge-light-danger">Agotado</span>
+                                                        <span
+                                                            class="fw-bold text-danger ms-3">{{ $stock_total }}</span>
+                                                    @elseif ($stock_total <= 10)
+                                                        <span class="badge badge-light-warning">Stock bajo</span>
+                                                        <span
+                                                            class="fw-bold text-warning ms-3">{{ $stock_total }}</span>
                                                     @else
-                                                        <div class="text-muted fs-7 fw-bold" id="category_description">
-                                                            {{ $product->stock_total }}</div>
+                                                        <span
+                                                            class="fw-bold  ms-3">{{ $stock_total }}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
                                                     @if ($product->precio == null)
                                                         <div class="text-muted fs-7 fw-bold">No disponible</div>
                                                     @else
-                                                        <div class="text-muted fs-7 fw-bold" id="category_description">
+                                                        <div class=" fw-bold" id="category_description">
                                                             {{ $product->precio }}</div>
                                                     @endif
                                                 </td>
-    
+
                                                 <td data-filter="{{ $product->estado == '1' ? 'Activo' : 'Inactivo' }}"
                                                     class="text-center">
                                                     <!--begin::Badges-->
@@ -335,11 +345,14 @@
                                                                 <a href="{{ route('product.status', $product->id_producto) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
-                                                            <div class="menu-item px-3">
-                                                                <a onclick="showSwalModule('{{ $product->id_producto }}')"
-                                                                    id="Id" class="menu-link px-3"
-                                                                    data-kt-filter="delete_row">Eliminar</a>
-                                                            </div>
+                                                            @if ($product->cantidad_detalle_compra  == 0 && $product->cantidad_detalle_venta == 0)
+                                                                <div class="menu-item px-3">
+                                                                    <a onclick="showSwalModule('{{ $product->id_producto }}')"
+                                                                        id="Id" class="menu-link px-3"
+                                                                        data-kt-filter="delete_row">Eliminar</a>
+                                                                </div>
+
+                                                            @endif
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>
@@ -418,7 +431,7 @@
     <!--begin::Vendors Javascript(used for this page only)-->
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
-    <script src="{{ asset('js/custom/ventapro/datatable.js') }}"></script>
+    <script src="{{ asset('js/product/product.js') }}"></script>
     <script>
         function showSwalModule(Id) {
             Swal.fire({

@@ -12,7 +12,7 @@
                     <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                         <!--begin::Title-->
                         <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
-                            Sistema POS</h1>
+                            POS</h1>
                         <!--end::Title-->
                         <!--begin::Breadcrumb-->
                         <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
@@ -49,6 +49,29 @@
                 <!--end::Toolbar container-->
             </div>
             <!--end::Toolbar-->
+            <style>
+                .image-input-placeholder {
+                    background-image: url('{{ asset('media/svg/files/blank-image.svg') }}');
+                }
+
+                [data-bs-theme="dark"] .image-input-placeholder {
+                    background-image: url('{{ asset('media/svg/files/blank-image-dark.svg') }}');
+                }
+
+                .overflow-auto {
+                    scrollbar-width: thin;
+                    scrollbar-color: #ccc transparent;
+                }
+
+                .overflow-auto::-webkit-scrollbar {
+                    height: 6px;
+                }
+
+                .overflow-auto::-webkit-scrollbar-thumb {
+                    background-color: #ccc;
+                    border-radius: 3px;
+                }
+            </style>
             <!--begin::Content-->
             <div id="kt_app_content" class="app-content flex-column-fluid">
                 <!--begin::Content container-->
@@ -62,55 +85,63 @@
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <!--begin::Nav-->
+                                    <div class="overflow-auto">
 
-                                    <ul class="nav nav-pills d-flex  nav-pills-custom gap-3 mb-6">
-                                        @if ($categorias)
-                                            @foreach ($categorias as $index => $cat)
-                                                <!--begin::Item-->
-                                                <li class="nav-item mb-3 me-0">
-                                                    <!--begin::Nav link-->
-                                                    <a class="nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-column flex-stack pt-9 pb-7 page-bg {{ $index === 0 ? 'show active' : '' }}"
-                                                        data-bs-toggle="pill" href="#tab_categoria_{{ $cat->id_categoria }}"
-                                                        style="width: 138px;height: 180px">
-                                                        <!--begin::Icon-->
-                                                        <div class="nav-icon mb-3">
-                                                            <!--begin::Food icon-->
-                                                            @if ($cat->imagen)
-                                                                <img src="{{ asset('storage/' . $cat->imagen) }}"
-                                                                    class="w-50px" alt="" />
-                                                            @else
-                                                                <img src="" class="w-50px" alt="" />
-                                                            @endif
-                                                            <!--end::Food icon-->
-                                                        </div>
-                                                        <!--end::Icon-->
-                                                        <!--begin::Info-->
-                                                        <div class="">
-                                                            <span
-                                                                class="text-gray-800 fw-bold fs-2 d-block">{{ $cat->nombre_categoria }}</span>
-                                                            <span
-                                                                class="text-gray-500 fw-semibold fs-7">{{ $cat->cantidad_producto }}
-                                                                articulos</span>
-                                                        </div>
-                                                        <!--end::Info-->
-                                                    </a>
-                                                    <!--end::Nav link-->
-                                                </li>
-                                                <!--end::Item-->
-                                            @endforeach
-                                        @else
-                                            <div class="text-center w-100 text-muted fw-semibold fs-4">
-                                                No hay categorias.
-                                            </div>
-                                        @endif
-                                    </ul>
+                                        <ul class="nav nav-pills d-flex flex-row nav-pills-custom gap-3 mb-6"
+                                            style="min-width: max-content;">
+                                            @if ($categorias)
+                                                @foreach ($categorias as $index => $cat)
+                                                    <!--begin::Item-->
+                                                    <li class="nav-item mb-3 me-0">
+                                                        <!--begin::Nav link-->
+                                                        <a class="nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-column flex-stack pt-9 pb-7 page-bg {{ $index === 0 ? 'show active' : '' }}"
+                                                            data-bs-toggle="pill"
+                                                            href="#tab_categoria_{{ $cat->id_categoria }}"
+                                                            style="width: 138px;height: 180px">
+                                                            <!--begin::Icon-->
+                                                            <div class="nav-icon mb-3">
+                                                                <!--begin::Food icon-->
+                                                                @if ($cat->imagen)
+                                                                    <img src="{{ asset('storage/' . $cat->imagen) }}"
+                                                                        class="w-50px" alt="" />
+                                                                @else
+                                                                    <div
+                                                                        class="image-input image-input-empty image-input-outline image-input-placeholder w-50px h-50px">
+                                                                    </div>
+                                                                @endif
+                                                                <!--end::Food icon-->
+                                                            </div>
+                                                            <!--end::Icon-->
+                                                            <!--begin::Info-->
+                                                            <div class="">
+                                                                <span
+                                                                    class="text-gray-800 fw-bold fs-2 d-block">{{ $cat->nombre_categoria }}</span>
+                                                                <span
+                                                                    class="text-gray-500 fw-semibold fs-7">{{ $cat->cantidad_producto }}
+                                                                    articulos</span>
+                                                            </div>
+                                                            <!--end::Info-->
+                                                        </a>
+                                                        <!--end::Nav link-->
+                                                    </li>
+                                                    <!--end::Item-->
+                                                @endforeach
+                                            @else
+                                                <div class="text-center w-100 text-muted fw-semibold fs-4">
+                                                    No hay categorias.
+                                                </div>
+                                            @endif
+                                        </ul>
+
+                                    </div>
                                     <!--end::Nav-->
+
                                     <!--begin::Tab Content-->
                                     <div class="tab-content">
                                         @foreach ($categorias as $index => $cat)
                                             <!--begin::Tap pane-->
                                             <div class="tab-pane fade {{ $index === 0 ? 'show active' : '' }}"
-                                                id="tab_categoria_{{ $cat->id_categoria }}"">
+                                                id="tab_categoria_{{ $cat->id_categoria }}">
                                                 <!--begin::Wrapper-->
                                                 <div class="d-flex flex-wrap d-grid gap-5 gap-xxl-9 ">
                                                     @if (count($productosPorCategoria[$cat->id_categoria]) > 0)
@@ -132,9 +163,9 @@
                                                                             class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
                                                                             alt="" />
                                                                     @else
-                                                                        <img src=""
-                                                                            class="rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px"
-                                                                            alt="" />
+                                                                        <div
+                                                                            class="image-input image-input-empty image-input-outline rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px image-input-placeholder">
+                                                                        </div>
                                                                     @endif
                                                                     <!--end::Food img-->
                                                                     <!--begin::Info-->
@@ -167,11 +198,14 @@
                                                             No hay productos.
                                                         </div>
                                                     @endif
-
                                                 </div>
                                                 <!--end::Wrapper-->
                                             </div>
                                         @endforeach
+                                        <div id="mensaje-sin-resultados"
+                                            class="text-center w-100 text-muted fw-semibold fs-4" style="display: none;">
+                                            No hay resultados.
+                                        </div>
                                     </div>
                                     <!--end::Tab Content-->
                                 </div>
@@ -260,9 +294,15 @@
                                             <!--begin::Content-->
                                             <div class="fs-6 fw-bold text-white">
                                                 <span class="d-block lh-1 mb-2">Subtotal</span>
-                                                <span class="d-block mb-9">Impuerto de impuesto (18%)</span>
-                                                <input type="hidden" id="input-igv" name="igv_porcentage"
-                                                    value="18">
+                                                <span class="d-block mb-9">Importe de impuesto
+                                                    ({{ number_format($porcentaje, 0) }}%)</span>
+                                                @if ($venta_igv)
+                                                    <input type="hidden" id="input-igv" name="igv_porcentage"
+                                                        value="{{$porcentaje}}">
+                                                @else
+                                                    <input type="hidden" id="input-igv" name="igv_porcentage"
+                                                        value="0">
+                                                @endif
                                                 <input type="hidden" name="grand_total" id="input-monto-total"
                                                     value="0">
                                                 <input type="hidden" name="igv_amount_input" id="input-monto-igv"
@@ -288,7 +328,7 @@
                                             <!--begin::Title-->
                                             <h1 class="fw-bold text-gray-800 mb-5">Método de pago</h1>
                                             <!--end::Title-->
-                                            <div class="fv-row mb-12">
+                                            <div class="fv-row mb-6">
                                                 <!--begin::Select2-->
                                                 <select class="form-select form-select-solid" data-control="select2"
                                                     data-placeholder="Seleccione una opción" name="type_payment"
@@ -302,10 +342,34 @@
                                                 </select>
                                                 <!--end::Select2-->
                                             </div>
+                                            <div class="row mb-12">
+                                                <div class="col-6">
+                                                    <label class="form-label fs-5 fw-bold text-gray-800">Monto
+                                                        entregado</label>
+                                                    <input type="text" 
+                                                        class="form-control form-control-solid" id="monto-entregado"
+                                                        name="monto_entregado" placeholder="0.00" />
+                                                </div>
+                                                <div class="col-6">
+                                                    <label class="form-label fs-5 fw-bold text-gray-800">Vuelto</label>
+                                                    <input type="text" class="form-control form-control-solid"
+                                                        id="monto-vuelto" name="monto_vuelto" value="0.00" readonly />
+                                                </div>
+                                            </div>
+                                            <!--begin::Comprobante digital-->
+                                            <div
+                                                class="form-check form-switch form-check-custom form-check-success form-check-solid mb-6">
+                                                <input class="form-check-input " type="checkbox" id="comprobanteDigital"
+                                                    name="comprobante_digital" checked>
+                                                <label class="form-check-label fs-5" for="comprobanteDigital">
+                                                    Comprobante de pago
+                                                </label>
+                                            </div>
+                                            <!--end::Comprobante digital-->
                                             <!--begin::Actions-->
                                             <button type="submit" id="kt_docs_formvalidation_text_submit"
                                                 class="btn fs-1 w-100 py-4 btn-light-primary">
-                                                <span class="indicator-label">Facturas de impresión</span>
+                                                <span class="indicator-label">Procesar</span>
                                                 <span class="indicator-progress">Por favor espera...
                                                     <span
                                                         class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -359,8 +423,22 @@
                 });
             </script>
         @endif
-
-        @if (session('Success') && session('lastVentaId'))
+        @if (session('Success'))
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    Swal.fire({
+                        text: "{{ session('Success') }}",
+                        icon: "success",
+                        buttonsStyling: false,
+                        confirmButtonText: "¡Ok lo tengo!",
+                        customClass: {
+                            confirmButton: "btn btn-light-primary",
+                        }
+                    });
+                });
+            </script>
+        @endif
+        @if (session('lastVentaId'))
             <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-xl">
                     <div class="modal-content">
@@ -395,6 +473,14 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <script>
+const inputPrecio = document.getElementById("monto-entregado");        // Aplica el mask para decimales (por ejemplo, dos decimales)
+        Inputmask({
+            alias: "decimal",
+            digits: 2,
+            rightAlignNumerics: false,
+            placeholder: "",
+        }).mask(inputPrecio);
+
         function quitarProductoDeTablaPorId(id) {
             const filas = document.querySelectorAll(`#tabla-detalle-productos-body tr[data-id="${id}"]`);
             filas.forEach(fila => fila.remove());
@@ -435,12 +521,17 @@
                 });
                 return;
             }
-
+            const letraInicial = nombre ? nombre.trim().charAt(0).toUpperCase() : '?';
+            const imagenHTML = imagen && imagen.trim() !== 'http://localhost/storage' ?
+                `<img src="${imagen}" class="w-50px h-50px rounded-3 me-3" alt="${nombre}" />` :
+                `<div class="symbol-label fs-2 fw-semibold text-primary rounded-3 w-50px h-50px d-flex align-items-center justify-content-center bg-light me-3">
+           ${letraInicial}
+       </div>`;
             const fila = `
                 <tr data-id="${id}" data-kt-pos-element="item" data-kt-pos-item-price="${precio}">
                     <td class="pe-0">
                         <div class="d-flex align-items-center">
-                            <img src="${imagen}" class="w-50px h-50px rounded-3 me-3" alt="${nombre}" />
+${imagenHTML}
                             <span class="fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6 me-1">${nombre}</span>
                             <input type="hidden" name="products[${id}][id]" value="${id}"/>
 
@@ -567,33 +658,46 @@
         document.querySelector('#buscador-global').addEventListener('input', function() {
             const valor = this.value.toLowerCase().trim();
             const todasLasTarjetas = document.querySelectorAll('.card-producto');
+            const mensaje = document.querySelector('#mensaje-sin-resultados');
 
-            if (valor === '') {
-                todasLasTarjetas.forEach(card => card.style.display = '');
-                return;
-            }
-
+            let hayCoincidencias = false;
             let primeraCoincidencia = null;
 
             todasLasTarjetas.forEach(card => {
                 const nombre = (card.dataset.nombre || '').toLowerCase();
-                const id = (card.dataset.id || '').toLowerCase();
+                const sku = (card.dataset.sku || '').toLowerCase();
 
-                const coincide = nombre.includes(valor) || id.includes(valor);
+                const coincide = nombre.includes(valor) || sku.includes(valor);
                 card.style.display = coincide ? '' : 'none';
 
-                if (coincide && !primeraCoincidencia) {
-                    primeraCoincidencia = card;
+                if (coincide) {
+                    hayCoincidencias = true;
+                    if (!primeraCoincidencia) primeraCoincidencia = card;
                 }
             });
 
+            // Mostrar u ocultar el mensaje
+            mensaje.style.display = hayCoincidencias ? 'none' : 'block';
+
+            // Activar pestaña correspondiente
             if (primeraCoincidencia) {
                 const tabPane = primeraCoincidencia.closest('.tab-pane');
                 if (tabPane && tabPane.id) {
                     const enlaceNav = document.querySelector(`a.nav-link[href="#${tabPane.id}"]`);
                     if (enlaceNav) new bootstrap.Tab(enlaceNav).show();
                 }
+            } else {
+                // Si no hay coincidencias, activar la primera pestaña
+                const primerEnlace = document.querySelector('.nav-link');
+                if (primerEnlace) new bootstrap.Tab(primerEnlace).show();
             }
+        });
+        document.getElementById('monto-entregado').addEventListener('input', function() {
+            const entregado = parseFloat(this.value) || 0;
+            const total = parseFloat(document.getElementById('input-monto-total').value) || 0;
+            const vuelto = entregado - total;
+
+            document.getElementById('monto-vuelto').value = vuelto >= 0 ? vuelto.toFixed(2) : '0.00';
         });
 
         function calcularTotales() {
@@ -615,7 +719,8 @@
             let porcentajeIGV = inputIGV ? parseFloat(inputIGV.value) : 12;
             porcentajeIGV = isNaN(porcentajeIGV) ? 12 : porcentajeIGV;
 
-            const impuesto = subtotal * (porcentajeIGV / 100);
+            // Si IGV es 0, no se aplica impuesto
+            const impuesto = porcentajeIGV > 0 ? subtotal * (porcentajeIGV / 100) : 0;
             const totalFinal = subtotal + impuesto;
 
             const setTexto = (selector, valor) => {

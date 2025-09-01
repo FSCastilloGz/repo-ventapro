@@ -14,8 +14,6 @@ class SettingController extends Controller
      */
     public function index()
     {
-
-
         $settings = DB::select('CALL sp_view_empresa(?)', [1]);
         $setting = $settings[0];
         $empresa = $setting->nombre_empresa;
@@ -34,6 +32,10 @@ class SettingController extends Controller
         $venta_serie = $setting->venta_serie;
         $venta_numero = $setting->venta_numero;
         $venta_igv = $setting->venta_igv;
+        $tipo_comprobante_id = $setting->tipo_comprobante_id;
+
+        $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
+
         
         return view('setting.setting', compact('empresa',
         'propietario', 
@@ -50,7 +52,9 @@ class SettingController extends Controller
         'compra_igv',
         'venta_serie',
         'venta_numero',
-        'venta_igv'
+        'venta_igv',
+        'paymentmethods',
+        'tipo_comprobante_id'
         ));
     }
 
@@ -107,8 +111,11 @@ class SettingController extends Controller
         $update_venta_serie = $request->input('venta_serie');
         $update_venta_numero = $request->input('venta_numero');
         $update_venta_igv = (int) $request->input('venta_igv');
+        $payment_method = $request->input('payment_method');
         
-        DB::select('CALL sp_update_empresa(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+        $id_actor = session('id_actor');
+        
+        DB::select('CALL sp_update_empresa(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
             1,
             $update_empresa,
             $update_propietario,
@@ -125,11 +132,21 @@ class SettingController extends Controller
             $update_compra_igv,
             $update_venta_serie,
             $update_venta_numero,
-            $update_venta_igv
+            $update_venta_igv,
+            $payment_method
         ]);
 
-        return back()->with('success', 'Empresa actualizada correctamente');
+        DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+            $id_actor,
+            'Edicion de ajustes',
+            'Ajuste',
+            'ki-pencil',
+            2,
+        ]);
 
+        return redirect()->route('setting.index')->with([
+            'Success' => 'Empresa actualizada correctamente'
+        ]);
     }
 
     /**

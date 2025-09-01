@@ -44,6 +44,7 @@ class CategoryController extends Controller
                 'category_name.unique' => 'El nombre de la categoría ya está en uso.',
             ]
         );
+            $id_actor = session('id_actor'); 
 
             $nombre_category = $request->input('category_name');
             $descripcion_category = $request->input('category_description');
@@ -63,10 +64,19 @@ class CategoryController extends Controller
                 $descripcion_category,
                 $estado_category,
             ]);
+          
+          
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Creacion de ' . $nombre_category,
+                'Categoria',
+                'ki-add-item',
+                3,
+            ]);
             
             return redirect()->route('category.index')->with('Success', 'Categoría creada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return redirect()->route('category.index')
+            return back()
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Exception $e) {
@@ -163,6 +173,7 @@ class CategoryController extends Controller
             $category = $categories[0];
             $imagen_categoria = $category->imagen;
 
+            $id_actor = session('id_actor'); 
 
 
             $removeImage = $request->input('avatar_remove');
@@ -172,9 +183,9 @@ class CategoryController extends Controller
                 if (Storage::disk('public')->exists($imagen_categoria)) {
                     Storage::disk('public')->delete($imagen_categoria);
                 }
-                $imagen_category = null; // ya no guardamos nada
+                $imagen_categoria = null; // eliminar la imagen
             }
-            elseif ($imagen_category) {
+            if ($imagen_category) {
                 if ($imagen_categoria && Storage::disk('public')->exists($imagen_categoria)) {
                     Storage::disk('public')->delete($imagen_categoria);
                 }
@@ -194,6 +205,14 @@ class CategoryController extends Controller
                 $estado_category,
             ]);
 
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $nombre_category,
+                'Categoria',
+                'ki-pencil',
+                2,
+            ]);
+            
             return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('category.index')
@@ -214,7 +233,9 @@ class CategoryController extends Controller
         try {
             $categories = DB::select('CALL sp_show_categoria(?)', [$id]);
             $category = $categories[0];
+            $nombre_category = $category->nombre_categoria;
             $imagen_category = $category->imagen;
+            $id_actor = session('id_actor'); 
 
             if ($imagen_category) {
                 if (Storage::disk('public')->exists($imagen_category)) {
@@ -223,6 +244,14 @@ class CategoryController extends Controller
             }
 
             DB::delete('CALL sp_delete_categoria(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Eliminacion de ' . $nombre_category,
+                'Categoria',
+                'ki-trash',
+                5,
+            ]);
 
             return redirect()->route('category.index')->with('Success', 'Categoría eliminada correctamente.');
         } catch (\Illuminate\Database\QueryException $e) {
@@ -242,8 +271,21 @@ class CategoryController extends Controller
     public function status(Request $request, string $id)
     {
         try {
+            $categories = DB::select('CALL sp_show_categoria(?)', [$id]);
+            $category = $categories[0];
+            $nombre_category = $category->nombre_categoria;
+            $id_actor = session('id_actor'); 
+
               // Llamar al SP para habilitar o deshabilitar la categoría
             DB::update('CALL sp_status_categoria(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $nombre_category,
+                'Categoria',
+                'ki-pencil',
+                2,
+            ]);
 
             return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
         } catch (\Exception $e) {
