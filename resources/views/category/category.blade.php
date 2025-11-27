@@ -212,7 +212,7 @@
                                          <span class="path2"></span>
                                          <span class="path3"></span>
                                         </i> 
-                                        Agregar categoría
+                                        Agregar
                                 </a>
                                 {{-- @endpermiso --}}
                                 <!--end::Add customer-->

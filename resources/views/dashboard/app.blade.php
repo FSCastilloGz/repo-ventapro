@@ -258,10 +258,38 @@ License: For each use you must have a valid license purchased only from above li
         </i>
     </div>
     <!--end::Scrolltop-->
+    @php
+        $app_categories = DB::select('CALL sp_view_Categoria()');
+        $app_products = DB::select('CALL sp_view_producto()');
+        $app_brands = DB::select('CALL sp_view_marca()');
+        $app_presentations = DB::select('CALL sp_view_unidad_medida()');
+        $app_providers = DB::select('CALL sp_view_proveedor()');
+        $app_purchaseorders = DB::select('CALL sp_view_orden_compra()');
+        $app_purchases = DB::select('CALL sp_view_compra()');
+        $app_customers = DB::select('CALL sp_view_cliente()');
+        $app_sales = DB::select('CALL sp_view_venta()');
+
+        $id_actor = session('id_actor');
+        $users = DB::select('CALL sp_show_usuario(?)', [$id_actor]);
+        $user = $users[0];
+        $user_id_empleado = $user->id_empleado;
+        $app_employees = DB::select('CALL sp_view_empleado(?)', [$user_id_empleado]);
+
+        $id_usuario = session('id_actor');
+        $users = DB::select('CALL sp_show_usuario(?)', [$id_usuario]);
+        $user = $users[0];
+        $user_id_actor = $user->id_actor;
+        $user_id_rol_usuario = $user->id_rol_usuario;
+
+        $app_users = DB::select('CALL sp_view_usuario(?)', [$user_id_actor]);
+
+        $app_roles = DB::select('CALL sp_view_rol(?)', [$user_id_rol_usuario]);
+
+
+    @endphp
     <!--begin::Javascript-->
     <!--begin::Global Javascript Bundle(mandatory for all pages)-->
     <script src="{{ asset('plugins/global/plugins.bundle.js') }}"></script>
-
     <script src="{{ asset('js/scripts.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <script src="{{ asset('plugins/custom/fslightbox/fslightbox.bundle.js') }}"></script>
@@ -274,7 +302,8 @@ License: For each use you must have a valid license purchased only from above li
             var searchInstance;
 
             // Ejemplo de datos a buscar (puedes reemplazar por tus datos reales)
-            const items = [{
+            const items = [
+                {
                     name: "Comercio",
                     url: "{{ route('dashboard.index') }}",
                     description: 'Ver',
@@ -373,7 +402,6 @@ License: For each use you must have a valid license purchased only from above li
                     category: 'Inventario',
                     image: null
                 },
-
                 {
                     name: "Crear presentaciones",
                     url: "{{ route('presentation.create') }}",
@@ -389,7 +417,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-truck',
                     paths: 5,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -398,7 +426,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -407,7 +435,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -416,7 +444,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-courier',
                     paths: 3,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -425,7 +453,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -434,7 +462,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-delivery-3',
                     paths: 3,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -443,7 +471,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Compras',
+                    category: 'Compra',
                     image: null
                 },
                 {
@@ -452,7 +480,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-people',
                     paths: 5,
-                    category: 'Ventas',
+                    category: 'Venta',
                     image: null
                 },
                 {
@@ -461,7 +489,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Ventas',
+                    category: 'Venta',
                     image: null
                 },
                 {
@@ -470,7 +498,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Ventas',
+                    category: 'Venta',
                     image: null
                 },
                 {
@@ -479,7 +507,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-basket',
                     paths: 4,
-                    category: 'Ventas',
+                    category: 'Venta',
                     image: null
                 },
                 {
@@ -488,17 +516,16 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Ventas',
+                    category: 'Venta',
                     image: null
                 },
-
                 {
                     name: "Cardex",
                     url: "{{ route('kardex.index') }}",
                     description: 'Ver',
                     icon: 'ki-arrow-right-left',
                     paths: 2,
-                    category: 'Movimientos',
+                    category: 'Movimiento',
                     image: null
                 },
                 {
@@ -507,7 +534,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-setting-2',
                     paths: 2,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
                 {
@@ -516,27 +543,25 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-profile-user',
                     paths: 4,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
-
                 {
                     name: "Crear empleados",
                     url: "{{ route('employee.create') }}",
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
-
                 {
                     name: "Usuarios",
                     url: "{{ route('user.index') }}",
                     description: 'Ver',
                     icon: 'ki-user',
                     paths: 2,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
                 {
@@ -545,7 +570,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
                 {
@@ -554,7 +579,7 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Ver',
                     icon: 'ki-user-tick',
                     paths: 3,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
                 {
@@ -563,20 +588,174 @@ License: For each use you must have a valid license purchased only from above li
                     description: 'Crear',
                     icon: 'ki-add-item',
                     paths: 3,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
-
                 {
                     name: "Permisos",
                     url: "{{ route('permission.index') }}",
                     description: 'Ver',
                     icon: 'ki-key',
                     paths: 2,
-                    category: 'Otros',
+                    category: 'Otro',
                     image: null
                 },
-
+                @foreach ($app_categories as $app_category)
+                    {
+                        name: "{{ $app_category->nombre_categoria }}",
+                        url: "{{ route('category.edit', $app_category->id_categoria) }}",
+                        description: '{{ \Illuminate\Support\Str::limit($app_category->descripcion, 30) }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Categorias',
+                        image: '{{ asset('storage/' . $app_category->imagen) }}'
+                    },
+                @endforeach
+                @foreach ($app_products as $app_product)
+                    {
+                        name: "{{ $app_product->nombre_producto }}",
+                        url: "{{ route('product.edit', $app_product->id_producto) }}",
+                        description: '{{ $app_product->sku }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Productos',
+                        image: '{{ asset('storage/' . $app_product->imagen) }}'
+                    },
+                @endforeach
+                @foreach ($app_brands as $app_brand)
+                    {
+                        name: "{{ $app_brand->nombre_marca }}",
+                        url: "{{ route('brand.edit', $app_brand->id_marca) }}",
+                        description: '{{ \Illuminate\Support\Str::limit($app_brand->descripcion, 30) }}',
+                        icon: 'ki-pencil',
+                        paths: 2,
+                        category: 'Marcas',
+                        image: null
+                    },
+                @endforeach
+                @foreach ($app_presentations as $app_presentation)
+                    {
+                        name: "{{ $app_presentation->unidad_medida }}",
+                        url: "{{ route('presentation.edit', $app_presentation->id_unidad_medida) }}",
+                        description: '{{ \Illuminate\Support\Str::limit($app_presentation->descripcion, 30) }}',
+                        icon: 'ki-pencil',
+                        paths: 2,
+                        category: 'Presentaciones',
+                        image: null
+                    },
+                @endforeach
+                @foreach ($app_providers as $app_provider)
+                    @if($app_provider->tipo_proveedor == 1)
+                        {
+                            name: "{{ $app_provider->nombre }}",
+                            url: "{{ route('provider.natural.edit', $app_provider->id_proveedor) }}",
+                            description: "{{ $app_provider->numero_documento }}",
+                            icon: null,
+                            paths: null,
+                            category: "Proveedores",
+                            image: "{{ asset('storage/' . $app_provider->pena_imagen) }}"
+                        },
+                    @else
+                        {
+                            name: "{{ $app_provider->nombre_comercial }}",
+                            url: "{{ route('provider.legal.edit', $app_provider->id_proveedor) }}",
+                            description: "{{ $app_provider->numero_documento }}",
+                            icon: null,
+                            paths: null,
+                            category: "Proveedores",
+                            image: "{{ asset('storage/' . $app_provider->peju_imagen) }}"
+                        },
+                    @endif
+                @endforeach
+                @foreach ($app_purchaseorders as $app_purchaseorder)
+                    {
+                        name: "{{$app_purchaseorder->serie}}-{{ str_pad($app_purchaseorder->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
+                        url: "{{ route('purchase.order.edit', $app_purchaseorder->id_compra) }}",
+                        description: '{{ $app_purchaseorder->nombre_comprobante }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Ordenes de compras',
+                        image: '{{ asset('storage/' . $app_purchaseorder->imagen_visible) }}'
+                    },
+                @endforeach
+                @foreach ($app_purchases as $app_purchase)
+                    {
+                        name: "{{$app_purchase->serie}}-{{ str_pad($app_purchase->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
+                        url: "{{ route('purchase.order.edit', $app_purchase->id_compra) }}",
+                        description: '{{ $app_purchase->nombre_comprobante }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Compras',
+                        image: '{{ asset('storage/' . $app_purchase->imagen_visible) }}'
+                    },
+                @endforeach
+                @foreach ($app_customers as $app_customer)
+                    @if($app_customer->tipo_cliente == 1)
+                        {
+                            name: "{{ $app_customer->nombre }}",
+                            url: "{{ route('customer.natural.edit', $app_customer->id_cliente) }}",
+                            description: "{{ $app_customer->numero_documento }}",
+                            icon: null,
+                            paths: null,
+                            category: "Clientes",
+                            image: "{{ asset('storage/' . $app_customer->pena_imagen) }}"
+                        },
+                    @else
+                        {
+                            name: "{{ $app_customer->nombre_comercial }}",
+                            url: "{{ route('customer.legal.edit', $app_customer->id_cliente) }}",
+                            description: "{{ $app_customer->numero_documento }}",
+                            icon: null,
+                            paths: null,
+                            category: "Clientes",
+                            image: "{{ asset('storage/' . $app_customer->peju_imagen) }}"
+                        },
+                    @endif
+                @endforeach
+                @foreach ($app_sales as $app_sale)
+                    {
+                        name: "{{$app_sale->serie}}-{{ str_pad($app_sale->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
+                        url: "{{ route('sale.edit', $app_sale->id_venta) }}",
+                        description: '{{ $app_sale->nombre_comprobante }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Ventas',
+                        image: '{{ asset('storage/' . $app_sale->imagen_visible) }}'
+                    },
+                @endforeach
+                @foreach ($app_employees as $app_employee)
+                    {
+                        name: "{{ $app_employee->nombre }}",
+                        url: "{{ route('employee.edit', $app_employee->id_empleado) }}",
+                        description: '{{ $app_employee->numero_documento }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Empleados',
+                        image: '{{ asset('storage/' . $app_employee->pena_imagen) }}'
+                    },
+                @endforeach
+                @foreach ($app_users as $app_user)
+                    {
+                        name: "{{ $app_user->usuario }}",
+                        url: "{{ route('employee.edit', $app_user->id_usuario) }}",
+                        description: '{{ $app_user->nombre_rol_usuario }}',
+                        icon: null,
+                        paths: null,
+                        category: 'Usuarios',
+                        image: '{{ asset('storage/' . $app_user->pena_imagen) }}'
+                    },
+                @endforeach
+                @foreach ($app_roles as $app_rol)
+                    {
+                        name: "{{ $app_rol->nombre_rol_usuario }}",
+                        url: "{{ route('employee.edit', $app_rol->id_rol_usuario) }}",
+                        description: 'Editar',
+                        icon: 'ki-pencil',
+                        paths: 2,
+                        category: 'Roles',
+                        image: null
+                    },
+                @endforeach
             ];
             var handleSearchProcess = function(event) {
                 const query = event.inputElement.value.trim().toLowerCase();
@@ -584,7 +763,8 @@ License: For each use you must have a valid license purchased only from above li
 
                 const filtered = items.filter(po =>
                     po.name.toLowerCase().includes(query) ||
-                    po.description.toLowerCase().includes(query)
+                    po.description.toLowerCase().includes(query) ||
+                    po.category.toLowerCase().includes(query)
                 );
 
                 const resultsContainer = resultsPanel.querySelector('.scroll-y');
@@ -616,6 +796,7 @@ License: For each use you must have a valid license purchased only from above li
 
                         groupItems.forEach(po => {
                             const item = document.createElement('a');
+                            const primeraLetra = po.name.charAt(0);
                             let pathsHTML = '';
                             for (let i = 1; i <= po.paths; i++) {
                                 pathsHTML += `<span class="path${i}"></span>`;
@@ -624,18 +805,32 @@ License: For each use you must have a valid license purchased only from above li
                             let symbolContent = '';
                             if (po.icon) {
                                 symbolContent = `
-                                <span class="symbol-label bg-light">
+                                <span class="symbol-label bg-light-primary">
                                     <i class="ki-duotone ${po.icon} fs-2 text-primary">
                                         ${pathsHTML}
                                     </i>
                                 </span>
                             `;
                             } else if (po.image) {
-                                symbolContent = `
-                                <span class="symbol-label bg-light">
-                                    <img src="${po.image}" alt="${po.name}" class="w-100 h-100 object-fit-cover" />
-                                </span>
-                            `;
+                                if (po.image == 'http://localhost/storage') {
+                                    symbolContent = `
+                                    <div class="symbol symbol-25px">
+                                        <div class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${primeraLetra}</div>
+                                    </div>
+                                    `;
+                                }
+                                else {
+                                    symbolContent = `
+                                    <span class="symbol-label bg-light">
+                                        <img src="${po.image}" alt="${po.name}" class="w-100 h-100 object-fit-cover" />
+                                    </span>`;
+                                }
+                            }
+                            if (po.description){
+                                descriptionContent = po.description;
+                            }
+                            else {
+                                descriptionContent = 'No disponible';
                             }
 
                             item.className =
@@ -648,7 +843,7 @@ License: For each use you must have a valid license purchased only from above li
                                     </div>
                                     <div class="d-flex flex-column">
                                         <a href="${po.url}" class="fs-6 text-gray-800 text-hover-primary fw-semibold">${po.name}</a>
-                                        <span class="fs-7 text-muted fw-semibold">${po.description}</span>
+                                        <span class="fs-7 text-muted fw-semibold">${descriptionContent}</span>
                                     </div>
                                 </div>
                             `;

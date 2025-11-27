@@ -22,11 +22,6 @@ var KTDatatablesExample = function () {
             "info": false,
             'order': [],
             'pageLength': 10,
-            'scrollX': true,
-            'fixedColumns': {
-                left: 1,
-
-            },
             'columnDefs': [
                 // {
                 //     'targets': 0,

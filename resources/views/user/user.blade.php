@@ -234,6 +234,7 @@
                                     <thead>
                                         <tr class="text-start text-muted fw-bold fs-7 text-uppercase gs-0">
 
+                                            <th class="min-w-125px">Empleado</th>
                                             <th class="min-w-125px">Usuario</th>
                                             <th class="min-w-125px">rol</th>
                                             <th class="min-w-125px">Último inicio de sesión</th>
@@ -269,6 +270,7 @@
                                                         </div>
                                                     </div>
                                                 </td>
+                                                <td>{{ $user->usuario }}</td>
                                                 <td>{{ $user->nombre_rol_usuario }}</td>
                                                 <td>
                                                     <div class="badge badge-light fw-bold">

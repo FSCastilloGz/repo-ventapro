@@ -54,11 +54,11 @@ Route::middleware(['user'])->group(function () {
     Route::get('/show-category/{id}', [CategoryController::class, 'show'])->name('category.show');
     Route::get('/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
     Route::post('/update-category/{id}', [CategoryController::class, 'update'])->name('category.update');
-    Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
+    // Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
     Route::post('/store-category', [CategoryController::class, 'store'])->name('category.store');
     Route::get('/delete-category/{id}', [CategoryController::class, 'destroy'])->name('category.delete');
     Route::get('/status-category/{id}', [CategoryController::class, 'status'])->name('category.status');
-    // rutaConPermiso('crear_categoria', '/create-category', [CategoryController::class, 'create'], 'category.create');
+    rutaConPermiso('crear_categoria', '/create-category', [CategoryController::class, 'create'], 'category.create');
     // rutaConPermiso('Editar Categoría', '/edit-category/{id}', [CategoryController::class, 'edit'], 'category.edit');
 
 
@@ -85,9 +85,12 @@ Route::middleware(['user'])->group(function () {
     // Rutas para la gestion de productos
     rutaConPermiso('ver_producto', '/products', [ProductController::class, 'index'], 'product.index');
     Route::get('/create-product', [ProductController::class, 'create'])->name('product.create');
+    Route::get('/create-service', [ProductController::class, 'create_service'])->name('service.create');
     Route::post('/store-product', [ProductController::class, 'store'])->name('product.store');
+    Route::post('/store-service', [ProductController::class, 'store_service'])->name('service.store');
     Route::get('/edit-product/{id}', [ProductController::class, 'edit'])->name('product.edit');
     Route::post('/update-product/{id}', [ProductController::class, 'update'])->name('product.update');
+    Route::post('/update-service/{id}', [ProductController::class, 'update_service'])->name('service.update');
     Route::get('/delete-product/{id}', [ProductController::class, 'destroy'])->name('product.delete');
     Route::get('/show-product/{id}', [ProductController::class, 'show'])->name('product.show');
     Route::get('/status-product/{id}', [ProductController::class, 'status'])->name('product.status');
@@ -125,10 +128,10 @@ Route::middleware(['user'])->group(function () {
     
     // Rutas para la gestion de empleados
     rutaConPermiso('ver_empleado', '/employees', [EmployeeController::class, 'index'], 'employee.index');
-    Route::get('/create-natural-employee', [EmployeeController::class, 'create'])->name('employee.create');
-    Route::post('/store-natural-employee', [EmployeeController::class, 'store'])->name('employee.store');
-    Route::get('/edit-natural-employee/{id}', [EmployeeController::class, 'edit'])->name('employee.edit');
-    Route::post('/update-natural-employee/{id}', [EmployeeController::class, 'update'])->name('employee.update');
+    Route::get('/create-employee', [EmployeeController::class, 'create'])->name('employee.create');
+    Route::post('/store-employee', [EmployeeController::class, 'store'])->name('employee.store');
+    Route::get('/edit-employee/{id}', [EmployeeController::class, 'edit'])->name('employee.edit');
+    Route::post('/update-employee/{id}', [EmployeeController::class, 'update'])->name('employee.update');
     Route::get('/delete-employee/{id}', [EmployeeController::class, 'destroy'])->name('employee.delete');
     Route::get('/show-employee/{id}', [EmployeeController::class, 'show'])->name('employee.show');
     Route::get('/status-employee/{id}', [EmployeeController::class, 'status'])->name('employee.status');
@@ -198,6 +201,8 @@ Route::middleware(['user'])->group(function () {
     Route::get('/status-rol/{id}', [RolController::class, 'status'])->name('rol.status');
 
     rutaConPermiso('ver_registro', '/activity-logs', [ActivityLogController::class, 'index'], 'register.index');
+
+
 
 });
 

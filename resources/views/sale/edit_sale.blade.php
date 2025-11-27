@@ -340,15 +340,24 @@
                                                                     <input type="hidden"
                                                                         data-kt-ecommerce-edit-order-filter="precio_total"
                                                                         value="{{ $product->precio }}" />
+                                                                    <input type="hidden"
+                                                                        data-kt-ecommerce-edit-order-filter="precio_total_servicio"
+                                                                        value="{{ $product->precio_total }}" />
 
                                                                 </div>
                                                             </div>
                                                         </td>
                                                         <td class="text-end fw-bold ms-3 pe-5" data-order="27" data-kt-ecommerce-edit-order-filter="stock_estante">
-                                                            @if ($sale_estado_a_i == 1)
-                                                                {{ $product->stock_estante - $product->cantidad }}
+                                                            @if ($product->servicio == 1)
+                                                                <div class="text-muted fs-7 fw-bold"></div>
+                                                                <input type="hidden"  value="{{ $product->servicio }}"
+                                                                  data-kt-ecommerce-edit-order-filter="servicio">
                                                             @else
-                                                                {{ $product->stock_estante }}
+                                                                @if ($sale_estado_a_i == 1)
+                                                                    {{ $product->stock_estante + $product->cantidad }}
+                                                                @else
+                                                                    {{ $product->stock_estante }}
+                                                                @endif                                              
                                                             @endif
                                                         </td>
                                                     </tr>

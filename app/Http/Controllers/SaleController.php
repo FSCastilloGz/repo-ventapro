@@ -113,41 +113,71 @@ class SaleController extends Controller
            $lastVentaId = $results[0]->last_venta_id;
             $fecha = date('Y-m-d');
             $description = 'Venta de producto, boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT);
+            $description_servicio = 'Venta de servicio, boleta: '. $serie. '-'. str_pad($numero, 7, '0', STR_PAD_LEFT);
 
 
             // Insertar los productos asociados de venta
             foreach ($products as $product) {
+                if ($product['tipo_producto'] == 1) {
+                    $subtotal = $product['quantity'] * $product['price'];
 
-                $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
-                $producto = $productos[0];
-                $producto_estante = $producto->stock_estante;
-                $producto_almacen = $producto->stock_almacen;
-                $total_stock =  $producto_estante - $product['quantity'];
-                $subtotal = $product['quantity'] * $product['price'];
+                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                        $product['id'],
+                        'Venta',
+                        $fecha,
+                        $description_servicio,
+                        null,
+                        $product['quantity'],
+                        null,
+                        $product['price'],
+                        $subtotal,
+                        $paymentMethodId,
+                        $id_actor,
+                        $lastVentaId,
+                        null,
+                    ]);
 
-                DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                    $product['id'],
-                    'Venta',
-                    $fecha,
-                    $description,
-                    null,
-                    $product['quantity'],
-                    $total_stock,
-                    $product['price'],
-                    $subtotal,
-                    $paymentMethodId,
-                    $id_actor,
-                    $lastVentaId,
-                    null,
-                ]);
+                    DB::insert('CALL sp_insert_servicio_venta(?, ?, ?, ?, ?)', [
+                        $lastVentaId,
+                        $product['id'],
+                        $product['quantity'],
+                        $product['price'],
+                        $product['subtotal'],
+                    ]);
+                }
+                else{
+                    $productos = DB::select('CALL sp_show_producto(?)', [$product['id']]);
+                    $producto = $productos[0];
+                    $producto_estante = $producto->stock_estante;
+                    $producto_almacen = $producto->stock_almacen;
+                    $total_stock =  $producto_estante - $product['quantity'];
+                    $subtotal = $product['quantity'] * $product['price'];
+    
+                    DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                        $product['id'],
+                        'Venta',
+                        $fecha,
+                        $description,
+                        null,
+                        $product['quantity'],
+                        $total_stock,
+                        $product['price'],
+                        $subtotal,
+                        $paymentMethodId,
+                        $id_actor,
+                        $lastVentaId,
+                        null,
+                    ]);
+    
+                    DB::insert('CALL sp_insert_producto_venta(?, ?, ?, ?, ?)', [
+                        $lastVentaId,
+                        $product['id'],
+                        $product['quantity'],
+                        $product['price'],
+                        $product['subtotal'],
+                    ]);
 
-                DB::insert('CALL sp_insert_producto_venta(?, ?, ?, ?, ?)', [
-                    $lastVentaId,
-                    $product['id'],
-                    $product['quantity'],
-                    $product['price'],
-                    $product['subtotal'],
-                ]);
+                }
 
             }
 
@@ -582,16 +612,7 @@ class SaleController extends Controller
                 ->where('id_venta', $id)
                 ->get();
                 
-                foreach ($productosActuales as $detalle){
-                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
-                    $producto = $products[0];
-                    $producto_stock_almacen = $producto->stock_almacen;
-                    $producto_estante = $producto->stock_estante;
-                    if ($producto_estante < $detalle->cantidad) {
-                        // Si el stock del producto es menor que la cantidad en detalle_venta, no se puede completar la venta
-                        return redirect()->route('sale.index')->with('Error', 'No hay suficiente stock para completar la venta.');
-                    }
-                }
+
                 foreach ($productosActuales as $detalle) {
                     $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
                     $producto = $products[0];
@@ -634,6 +655,17 @@ class SaleController extends Controller
                 $productosActuales = DB::table('detalle_venta')
                 ->where('id_venta', $id)
                 ->get();
+
+                                foreach ($productosActuales as $detalle){
+                    $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
+                    $producto = $products[0];
+                    $producto_stock_almacen = $producto->stock_almacen;
+                    $producto_estante = $producto->stock_estante;
+                    if ($producto_estante < $detalle->cantidad) {
+                        // Si el stock del producto es menor que la cantidad en detalle_venta, no se puede completar la venta
+                        return redirect()->route('sale.index')->with('Error', 'No hay suficiente stock para completar la venta.');
+                    }
+                }
                 foreach ($productosActuales as $detalle) {
                     $products = DB::select('CALL sp_show_producto(?)', [$detalle->id_producto]);
                     $producto = $products[0];

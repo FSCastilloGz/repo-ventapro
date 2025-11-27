@@ -201,16 +201,39 @@
                                 <!--end::Hide default export buttons-->
 
 
-                                <!--begin::Add customer-->
-                                <a href="{{ route('product.create') }}" type="button" class="btn btn-light-success">
-                                    <i class="ki-duotone ki-add-item fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                        <span class="path3"></span>
-                                    </i>
-                                    Agregar
-                                </a>
-                                <!--end::Add customer-->
+                                <div>
+                                    <!--begin::Toggle-->
+                                    <button type="button" class="btn fw-bold btn-light-success me-3"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start">
+                                        <i class="ki-duotone ki-add-item fs-2">
+                                         <span class="path1"></span>
+                                         <span class="path2"></span>
+                                         <span class="path3"></span>
+                                        </i>  
+                                        Agregar
+                                    </button>
+                                    <!--end::Toggle-->
+                                    <!--begin::Menu-->
+                                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg-light-primary fw-semibold w-auto min-w-200 mw-300px"
+                                        data-kt-menu="true">
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="{{ route('product.create') }}" class="menu-link px-3">
+                                                Agregar producto
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+
+                                        <!--begin::Menu item-->
+                                        <div class="menu-item px-3">
+                                            <a href="{{ route('service.create') }}" class="menu-link px-3">
+                                                Agregar servicio
+                                            </a>
+                                        </div>
+                                        <!--end::Menu item-->
+                                    </div>
+                                    <!--end::Menu-->
+                                </div>
                             </div>
                             <!--end::Toolbar-->
 
@@ -236,8 +259,9 @@
                                     <thead>
                                         <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
                                             <th class="min-w-250px">Producto</th>
+                                            <th class="min-w-150px text-center">Tipo</th>
                                             <th class="min-w-150px text-center">SKU</th>
-                                            <th class="min-w-150px text-center">Cantidad</th>
+                                            <th class="min-w-150px text-end">Cantidad</th>
                                             <th class="min-w-150px text-center">Precio</th>
                                             <th class="min-w-150px text-center">Estado</th>
                                             <th class="text-end min-w-70px">Comportamiento</th>
@@ -270,6 +294,11 @@
                                                     </div>
                                                 </td>
                                                 <td class="text-center">
+                                                    <div class="badge badge-light-{{ $product->servicio == '1' ? 'primary' : 'info' }} fw-bold"
+                                                        id="category_status_badge">
+                                                        {{ $product->servicio == '1' ? 'Servicio' : 'Producto' }}</div>
+                                                </td>
+                                                <td class="text-center">
                                                     @if ($product->sku == null)
                                                         <div class="text-muted fs-7 fw-bold">No disponible</div>
                                                     @else
@@ -277,7 +306,7 @@
                                                             {{ $product->sku }}</div>
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="text-end">
                                                     @php
                                                         $stock_total = $product->stock_estante + $product->stock_almacen;
                                                     @endphp
@@ -323,6 +352,7 @@
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
+                                                        
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('product.show', $product->id_producto) }}"
                                                                 class="menu-link px-3">Mostrar</a>

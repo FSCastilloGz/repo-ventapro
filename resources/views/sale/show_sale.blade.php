@@ -306,10 +306,14 @@
                                                             </div>
                                                         </td>
                                                         <td class="text-end fw-bold ms-3 pe-5" data-order="27">
-                                                            @if ($sale_estado_a_i == 1)
-                                                                {{ $product->stock_estante - $product->cantidad }}
-                                                            @else
-                                                                {{ $product->stock_estante }}
+                                                            @if ($product->servicio == 1)
+                                                                <div class="text-muted fs-7 fw-bold"></div>
+                                                            @else    
+                                                                @if ($sale_estado_a_i == 1)
+                                                                    {{ $product->stock_estante + $product->cantidad }}
+                                                                @else
+                                                                    {{ $product->stock_estante }}
+                                                                @endif
                                                             @endif
                                                         </td>
                                                     </tr>

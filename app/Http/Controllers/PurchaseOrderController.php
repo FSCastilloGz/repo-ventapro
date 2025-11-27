@@ -258,8 +258,6 @@ class PurchaseOrderController extends Controller
             $paymentmethods = DB::select('CALL sp_view_tipo_comprobante()');
             $typepayments = DB::select('CALL sp_view_tipo_medio_pago()');
 
-
-            
             $type_vouchers = DB::select('CALL sp_show_tipo_comprobante(?)', [$purchase_id_tipo_comprobante]);
             $type_voucher = $type_vouchers[0];
             $type_voucher_id = $type_voucher->id_tipo_comprobante;

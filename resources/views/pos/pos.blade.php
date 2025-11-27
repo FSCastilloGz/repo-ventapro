@@ -151,9 +151,13 @@
                                                                 data-id="{{ $producto->id_producto }}"
                                                                 data-nombre="{{ $producto->nombre_producto }}"
                                                                 data-sku="{{ $producto->sku }}"
-                                                                data-precio="{{ $producto->precio }}"
+                                                                @if ($producto->servicio == 1) data-precio="0.00"
+                                                                
+                                                                @else
+                                                                data-precio="{{ $producto->precio }}" @endif
                                                                 data-imagen="{{ asset('storage/' . $producto->imagen) }}"
                                                                 data-stock ="{{ $producto->stock_estante }}"
+                                                                data-servicio ="{{ $producto->servicio }}"
                                                                 onclick="seleccionarProducto(this)">
                                                                 <!--begin::Body-->
                                                                 <div class="card-body text-center">
@@ -185,8 +189,12 @@
                                                                     </div>
                                                                     <!--end::Info-->
                                                                     <!--begin::Total-->
-                                                                    <span class="text-success text-end fw-bold fs-1">S/.
-                                                                        {{ $producto->precio }}</span>
+                                                                    @if ($producto->servicio == 1)
+                                                                    @else
+                                                                        <span class="text-success text-end fw-bold fs-1">S/.
+                                                                            {{ $producto->precio }}</span>
+                                                                    @endif
+
                                                                     <!--end::Total-->
                                                                 </div>
                                                                 <!--end::Body-->
@@ -247,7 +255,7 @@
                                 <div class="card card-flush bg-body" id="kt_pos_form">
                                     <!--begin::Header-->
                                     <div class="card-header pt-5">
-                                        <h3 class="card-title fw-bold text-gray-800 fs-2qx">Orden Actual</h3>
+                                        <h3 class="card-title fw-bold text-gray-800 fs-2qx required">Orden Actual</h3>
                                         <!--begin::Toolbar-->
                                         <div class="card-toolbar">
 
@@ -298,7 +306,7 @@
                                                     ({{ number_format($porcentaje, 0) }}%)</span>
                                                 @if ($venta_igv)
                                                     <input type="hidden" id="input-igv" name="igv_porcentage"
-                                                        value="{{$porcentaje}}">
+                                                        value="{{ $porcentaje }}">
                                                 @else
                                                     <input type="hidden" id="input-igv" name="igv_porcentage"
                                                         value="0">
@@ -326,7 +334,7 @@
                                         <!--begin::Payment Method-->
                                         <div class="m-0">
                                             <!--begin::Title-->
-                                            <h1 class="fw-bold text-gray-800 mb-5">Método de pago</h1>
+                                            <h1 class="fw-bold text-gray-800 mb-5 required">Método de pago</h1>
                                             <!--end::Title-->
                                             <div class="fv-row mb-6">
                                                 <!--begin::Select2-->
@@ -346,9 +354,8 @@
                                                 <div class="col-6">
                                                     <label class="form-label fs-5 fw-bold text-gray-800">Monto
                                                         entregado</label>
-                                                    <input type="text" 
-                                                        class="form-control form-control-solid" id="monto-entregado"
-                                                        name="monto_entregado" placeholder="0.00" />
+                                                    <input type="text" class="form-control form-control-solid"
+                                                        id="monto-entregado" name="monto_entregado" placeholder="0.00" />
                                                 </div>
                                                 <div class="col-6">
                                                     <label class="form-label fs-5 fw-bold text-gray-800">Vuelto</label>
@@ -473,7 +480,8 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <script>
-const inputPrecio = document.getElementById("monto-entregado");        // Aplica el mask para decimales (por ejemplo, dos decimales)
+        const inputPrecio = document.getElementById(
+        "monto-entregado"); // Aplica el mask para decimales (por ejemplo, dos decimales)
         Inputmask({
             alias: "decimal",
             digits: 2,
@@ -504,6 +512,21 @@ const inputPrecio = document.getElementById("monto-entregado");        // Aplica
             const imagen = card.dataset.imagen;
             const stock = parseInt(card.dataset.stock);
             const id = card.getAttribute('data-id');
+            const service = card.getAttribute('data-servicio');
+
+            let tipo = '';
+            let readonly = '';
+            let preciodefinitivo = 0;
+
+            if (service == 1) {
+                tipo = 'text';
+                readonly = '';
+                preciodefinitivo = '';
+            } else {
+                tipo = 'hidden';
+                readonly = 'readonly';
+                preciodefinitivo = precio;
+            }
 
             // Verificar duplicados por ID
             const yaExiste = Array.from(document.querySelectorAll('#tabla-detalle-productos tbody tr')).some(tr => {
@@ -528,10 +551,10 @@ const inputPrecio = document.getElementById("monto-entregado");        // Aplica
            ${letraInicial}
        </div>`;
             const fila = `
-                <tr data-id="${id}" data-kt-pos-element="item" data-kt-pos-item-price="${precio}">
+                <tr data-id="${id}" data-kt-pos-element="item" data-kt-pos-item-price="${precio}" data-servicio="${service}">
                     <td class="pe-0">
                         <div class="d-flex align-items-center">
-${imagenHTML}
+                            ${imagenHTML}
                             <span class="fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6 me-1">${nombre}</span>
                             <input type="hidden" name="products[${id}][id]" value="${id}"/>
 
@@ -557,11 +580,29 @@ ${imagenHTML}
                         </div>
                     </td>
                     <td class="text-end">
-                        <span class="fw-bold text-primary fs-2" data-kt-pos-element="item-total">${precio}</span>
-                        <input type="hidden" class="form-control form-control-solid input-precio" name="products[${id}][price]" value="${precio}" placeholder="0.00" readonly/>
-                        <input type="hidden" class="form-control form-control-solid input-cantidad" name="products[${id}][quantity]" value="1" placeholder="0"  />
-                        <input type="hidden" name="products[${id}][subtotal]" value="0.00"/>
+                        <div class="d-flex align-items-center justify-content-end gap-2">
+                            <!-- Input de precio -->
+                            <input type="${tipo}"
+                                class="form-control form-control-solid input-precio w-100px"
+                                name="products[${id}][price]"
+                                value="${preciodefinitivo}"
+                                placeholder="0.00" ${readonly}/>
+                            <!-- Precio visible -->
+                            <span class="fw-bold text-primary fs-2" data-kt-pos-element="item-total">${precio}</span>
 
+
+                            <!-- Input cantidad -->
+                            <input type="hidden"
+                                class="form-control form-control-solid input-cantidad"
+                                name="products[${id}][quantity]"
+                                value="1"
+                                placeholder="0" />
+
+                            <!-- Input subtotal -->
+                            <input type="hidden"
+                                name="products[${id}][subtotal]"
+                                value="0.00" />
+                        </div>
                     </td>
                     <td>
                         <a onclick="quitarProductoDeTablaPorId('${id}')" class="btn btn-icon btn-light-danger">
@@ -578,6 +619,31 @@ ${imagenHTML}
                 `;
 
             document.querySelector("#tabla-detalle-productos tbody").insertAdjacentHTML("beforeend", fila);
+            const inputPrecio = document.querySelector("#tabla-detalle-productos tbody tr:last-child .input-precio");
+            Inputmask({
+                alias: "decimal",
+                digits: 2,
+                rightAlignNumerics: false,
+                placeholder: "",
+            }).mask(inputPrecio);
+
+            inputPrecio.addEventListener('input', function() {
+                const fila = this.closest('tr');
+                const inputCantidad = fila.querySelector('[data-kt-dialer-control="input"]');
+                const inputSubtotal = fila.querySelector('input[name*="[subtotal]"]');
+                const cantidad = inputCantidad ? parseInt(inputCantidad.value || 1) : 1;
+                const precioCustom = parseFloat(this.value || 0);
+
+                // Actualizar span del total por ítem
+                const totalSpan = fila.querySelector('[data-kt-pos-element="item-total"]');
+                const nuevoTotal = (precioCustom * cantidad).toFixed(2);
+
+                if (totalSpan) totalSpan.textContent = `${nuevoTotal}`;
+                if (inputSubtotal) inputSubtotal.value = nuevoTotal;
+
+                calcularTotales();
+            });
+
             actualizarAvisoTabla();
             calcularTotales();
             if (filaVacia) filaVacia.style.display = 'none';
@@ -641,14 +707,25 @@ ${imagenHTML}
             const inputCantidad = fila.querySelector('[data-kt-dialer-control="input"]');
             const inputSubtotal = fila.querySelector('input[name*="[subtotal]"]');
             const inputCantidadHidden = fila.querySelector('input[name*="[quantity]"]');
-            const precioUnitario = parseFloat(fila.dataset.ktPosItemPrice || 0);
+            const esServicio = fila.dataset.servicio === '1' || fila.dataset.servicio === 1;
+            
+            let precioUnitario = parseFloat(fila.dataset.ktPosItemPrice || 0);
+            
+            // Si es un servicio, usar el precio del input de precio
+            if (esServicio) {
+                const inputPrecio = fila.querySelector('input[name*="[price]"]');
+                if (inputPrecio && inputPrecio.value) {
+                    precioUnitario = parseFloat(inputPrecio.value) || 0;
+                }
+            }
+            
             const cantidad = inputCantidad ? parseInt(inputCantidad.value || 0) : 0;
 
             // Actualizar span del total por ítem
             const totalSpan = fila.querySelector('[data-kt-pos-element="item-total"]');
             const nuevoTotal = (precioUnitario * cantidad).toFixed(2);
 
-            if (totalSpan) totalSpan.textContent = `S/. ${nuevoTotal}`;
+            if (totalSpan) totalSpan.textContent = `${nuevoTotal}`;
             if (inputSubtotal) inputSubtotal.value = nuevoTotal;
             if (inputCantidadHidden) inputCantidadHidden.value = cantidad;
 
@@ -705,7 +782,17 @@ ${imagenHTML}
             const filas = document.querySelectorAll('#tabla-detalle-productos tbody tr');
 
             filas.forEach(fila => {
-                const precioUnitario = parseFloat(fila.dataset.ktPosItemPrice || 0);
+                const esServicio = fila.dataset.servicio === '1' || fila.dataset.servicio === 1;
+                let precioUnitario = parseFloat(fila.dataset.ktPosItemPrice || 0);
+                
+                // Si es un servicio, usar el precio del input de precio
+                if (esServicio) {
+                    const inputPrecio = fila.querySelector('input[name*="[price]"]');
+                    if (inputPrecio && inputPrecio.value) {
+                        precioUnitario = parseFloat(inputPrecio.value) || 0;
+                    }
+                }
+                
                 const inputCantidad = fila.querySelector('[data-kt-dialer-control="input"]');
                 const cantidad = inputCantidad ? parseInt(inputCantidad.value || 0) : 0;
 
@@ -713,6 +800,7 @@ ${imagenHTML}
                     subtotal += precioUnitario * cantidad;
                 }
             });
+
 
             // Obtener IGV desde input, fallback a 12% si no existe o no es válido
             const inputIGV = document.getElementById('input-igv');
@@ -801,6 +889,21 @@ ${imagenHTML}
                 } else {
                     filaVacia.style.display = 'none';
                 }
+
+                // Validar precios de servicios
+                filasSeleccionadas.forEach(fila => {
+                    const esServicio = fila.dataset.servicio === '1' || fila.dataset.servicio === 1;
+                    if (esServicio) {
+                        const inputPrecio = fila.querySelector('input.input-precio');
+                        const precioCustom = parseFloat(inputPrecio.value || 0);
+                        if (!inputPrecio.value || precioCustom <= 0) {
+                            inputPrecio.classList.add('is-invalid');
+                            let errorMsg = inputPrecio.parentNode.querySelector('.invalid-feedback');
+                            if (errorMsg) errorMsg.style.display = 'block';
+                            errores.push('El precio del servicio es obligatorio y debe ser mayor a 0.');
+                        }
+                    }
+                });
 
                 if (status !== 'Valid') {
                     errores.push('Seleccione un método de pago válido.');

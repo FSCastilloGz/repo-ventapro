@@ -97,28 +97,36 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
-                    @permiso('ver_categoria' || 'ver_producto' || 'ver_marca' || 'ver_presentacion')
-                    <!--begin:Menu item-->
-                    <div class="menu-item pt-5">
-                        <!--begin:Menu content-->
-                        <div class="menu-content">
-                            <span class="menu-heading fw-bold text-uppercase fs-7">INVENTARIO</span>
+                    @permiso(
+                        'ver_categoria' ||
+                            'crear_categoria' ||
+                            'ver_producto' ||
+                            'crear_producto' ||
+                            'ver_marca' ||
+                            'crear_marca' ||
+                            'ver_presentacion' ||
+                            'crear_presentacion'
+                    )
+                        <!--begin:Menu item-->
+                        <div class="menu-item pt-5">
+                            <!--begin:Menu content-->
+                            <div class="menu-content">
+                                <span class="menu-heading fw-bold text-uppercase fs-7">INVENTARIO</span>
+                            </div>
+                            <!--end:Menu content-->
                         </div>
-                        <!--end:Menu content-->
-                    </div>
-                    <!--end:Menu item-->
+                        <!--end:Menu item-->
                     @endpermiso
-                    <!--begin:Menu item-->
-                    @permiso('ver_categoria')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('category.index') ||
+                    @permiso('ver_categoria' || 'crear_categoria')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('category.index') ||
                             request()->routeIs('category.create') ||
                             request()->routeIs('category.edit') ||
                             request()->routeIs('category.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('category.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-price-tag fs-2">
                                         <span class="path1"></span>
@@ -127,22 +135,71 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Categorias</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('category.index') ||
+                            request()->routeIs('category.create') ||
+                            request()->routeIs('category.edit') ||
+                            request()->routeIs('category.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_categoria', session('permisos', [])) && in_array('crear_categoria', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_categoria')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('category.index') ||
+                                        request()->routeIs('category.edit') ||
+                                        request()->routeIs('category.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('category.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_categoria')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('category.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('category.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div>
+                            <!--end:Menu sub-->
                         </div>
                     @endpermiso
-                    <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_producto')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('product.index') ||
+                    @permiso('ver_producto' || 'crear_producto')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('product.index') ||
                             request()->routeIs('product.create') ||
+                            request()->routeIs('service.create') ||
                             request()->routeIs('product.edit') ||
                             request()->routeIs('product.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('product.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-package fs-2">
                                         <span class="path1"></span>
@@ -151,17 +208,107 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Productos</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('product.index') ||
+                            request()->routeIs('product.create') ||
+                            request()->routeIs('product.edit') ||
+                            request()->routeIs('product.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_producto', session('permisos', [])) && in_array('crear_producto', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_producto')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('product.index') ||
+                                        request()->routeIs('product.edit') ||
+                                        request()->routeIs('product.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('product.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_producto')
+
+                                    <div data-kt-menu-trigger="click" class="menu-item {{
+                                        request()->routeIs('product.create') ||
+                                        request()->routeIs('service.create')
+                                        ? 'menu-accordion hover show'
+                                        : 'menu-accordion' }}">
+                                        <!--begin:Menu link-->
+                                        <span class="menu-link">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                            <span class="menu-arrow"></span>
+                                        </span>
+                                        <!--end:Menu link-->
+                                        <!--begin:Menu sub-->
+                                        <div class="menu-sub menu-sub-accordion {{
+                                            request()->routeIs('product.create') ||
+                                            request()->routeIs('service.create') 
+                                                ? 'menu-active-bg'
+                                                : '' }}" style="" kt-hidden-height="84">
+                                            <!--begin:Menu item-->
+                                            <div class="menu-item">
+                                                <!--begin:Menu link-->
+                                                <a class="{{ request()->routeIs('product.create') ? 'menu-link active' : 'menu-link' }}"
+                                                href="{{ route('product.create') }}">
+                                                    <span class="menu-bullet">
+                                                        <span class="bullet"></span>
+                                                    </span>
+                                                    <span class="menu-title">Producto</span>
+                                                </a>
+                                                <!--end:Menu link-->
+                                            </div>
+                                            <!--end:Menu item-->
+                                            <!--begin:Menu item-->
+                                            <div class="menu-item">
+                                                <!--begin:Menu link-->
+                                                <a class="{{ request()->routeIs('service.create') ? 'menu-link active' : 'menu-link' }}"
+                                                href="{{ route('service.create') }}">
+                                                    <span class="menu-bullet">
+                                                        <span class="bullet"></span>
+                                                    </span>
+                                                    <span class="menu-title">Servicio</span>
+                                                </a>
+                                                <!--end:Menu link-->
+                                            </div>
+                                            <!--end:Menu item-->
+                                        </div>
+                                        <!--end:Menu sub-->
+                                    </div>
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_marca')
-                        <div class="menu-item">
+                    @permiso('ver_marca' || 'crear_marca')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('brand.index') ||
+                            request()->routeIs('brand.create') ||
+                            request()->routeIs('brand.edit') ||
+                            request()->routeIs('brand.show')
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
                             <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('brand.index') || request()->routeIs('brand.create') || request()->routeIs('brand.edit') || request()->routeIs('brand.show') ? 'menu-link active' : 'menu-link' }}"
-                                href="{{ route('brand.index') }}">
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-barcode fs-2">
                                         <span class="path1"></span>
@@ -175,22 +322,68 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Marcas</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('brand.index') ||
+                            request()->routeIs('brand.create') ||
+                            request()->routeIs('brand.edit') ||
+                            request()->routeIs('brand.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_marca', session('permisos', [])) && in_array('crear_marca', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_marca')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('brand.index') || request()->routeIs('brand.edit') || request()->routeIs('brand.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('brand.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_marca')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('brand.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('brand.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_presentacion')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('presentation.index') ||
+                    @permiso('ver_presentacion' || 'crear_presentacion')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('presentation.index') ||
                             request()->routeIs('presentation.create') ||
                             request()->routeIs('presentation.edit') ||
                             request()->routeIs('presentation.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('presentation.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-lots-shopping fs-2">
                                         <span class="path1"></span>
@@ -203,36 +396,85 @@
                                         <span class="path8"></span>
                                     </i>
                                 </span>
-                                <span class="menu-title">Presentaciones</span>
-                            </a>
+                                <span class="menu-title">Prensentaciones</span>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('presentation.index') ||
+                            request()->routeIs('presentation.create') ||
+                            request()->routeIs('presentation.edit') ||
+                            request()->routeIs('presentation.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_presentacion', session('permisos', [])) && in_array('crear_presentacion', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_presentacion')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('presentation.index') ||
+                                        request()->routeIs('presentation.edit') ||
+                                        request()->routeIs('presentation.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('presentation.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_presentacion')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('presentation.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('presentation.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_proveedor' || 'ver_orden_compra' || 'ver_compra')
-                    <div class="menu-item pt-5">
-                        <!--begin:Menu content-->
-                        <div class="menu-content">
-                            <span class="menu-heading fw-bold text-uppercase fs-7">COMPRAS</span>
+                    @permiso('ver_proveedor' || 'crear_proveedor' || 'ver_orden_compra' || 'crear_orden_compra' || 'ver_compra' || 'crear_compra')
+                        <div class="menu-item pt-5">
+                            <!--begin:Menu content-->
+                            <div class="menu-content">
+                                <span class="menu-heading fw-bold text-uppercase fs-7">COMPRAS</span>
+                            </div>
+                            <!--end:Menu content-->
                         </div>
-                        <!--end:Menu content-->
-                    </div>
-                    <!--end:Menu item-->
+                        <!--end:Menu item-->
                     @endpermiso
                     <!--begin:Menu item-->
-                    @permiso('ver_proveedor')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('provider.index') ||
+                    @permiso('ver_proveedor' || 'crear_proveedor')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('provider.index') ||
                             request()->routeIs('provider.natural.create') ||
                             request()->routeIs('provider.legal.create') ||
                             request()->routeIs('provider.natural.edit') ||
                             request()->routeIs('provider.legal.edit') ||
-                            request()->routeIs('provider.natural.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('provider.index') }}">
+                            request()->routeIs('provider.natural.show') ||
+                            request()->routeIs('provider.legal.show')
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-truck fs-2">
                                         <span class="path1"></span>
@@ -243,22 +485,110 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Proveedores</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('provider.index') ||
+                            request()->routeIs('provider.natural.create') ||
+                            request()->routeIs('provider.legal.create') ||
+                            request()->routeIs('provider.natural.edit') ||
+                            request()->routeIs('provider.legal.edit') ||
+                            request()->routeIs('provider.natural.show') ||
+                            request()->routeIs('provider.legal.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_proveedor', session('permisos', [])) && in_array('crear_proveedor', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_proveedor')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('provider.index') ||
+                                        request()->routeIs('provider.natural.edit') ||
+                                        request()->routeIs('provider.legal.edit') ||
+                                        request()->routeIs('provider.natural.show') ||
+                                        request()->routeIs('provider.legal.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('provider.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_proveedor')
+                                    <div data-kt-menu-trigger="click" class="menu-item {{
+                                        request()->routeIs('provider.natural.create') ||
+                                        request()->routeIs('provider.legal.create')
+                                        ? 'menu-accordion hover show'
+                                        : 'menu-accordion' }}">
+                                        <!--begin:Menu link-->
+                                        <span class="menu-link">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                            <span class="menu-arrow"></span>
+                                        </span>
+                                        <!--end:Menu link-->
+                                        <!--begin:Menu sub-->
+                                        <div class="menu-sub menu-sub-accordion {{
+                                            request()->routeIs('provider.natural.create') ||
+                                            request()->routeIs('provider.legal.create') 
+                                                ? 'menu-active-bg'
+                                                : '' }}" style="" kt-hidden-height="84">
+                                            <!--begin:Menu item-->
+                                            <div class="menu-item">
+                                                <!--begin:Menu link-->
+                                                <a class="{{ request()->routeIs('provider.natural.create') ? 'menu-link active' : 'menu-link' }}"
+                                                href="{{ route('provider.natural.create') }}">
+                                                    <span class="menu-bullet">
+                                                        <span class="bullet"></span>
+                                                    </span>
+                                                    <span class="menu-title">Proveedor natural</span>
+                                                </a>
+                                                <!--end:Menu link-->
+                                            </div>
+                                            <!--end:Menu item-->
+                                            <!--begin:Menu item-->
+                                            <div class="menu-item">
+                                                <!--begin:Menu link-->
+                                                <a class="{{ request()->routeIs('provider.legal.create') ? 'menu-link active' : 'menu-link' }}"
+                                                href="{{ route('provider.legal.create') }}">                                                    <span class="menu-bullet">
+                                                        <span class="bullet"></span>
+                                                    </span>
+                                                    <span class="menu-title">Proveedor legal</span>
+                                                </a>
+                                                <!--end:Menu link-->
+                                            </div>
+                                            <!--end:Menu item-->
+                                        </div>
+                                        <!--end:Menu sub-->
+                                    </div>
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_orden_compra')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('purchase.order.index') ||
+                    @permiso('ver_orden_compra' || 'crear_orden_compra')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('purchase.order.index') ||
                             request()->routeIs('purchase.order.create') ||
                             request()->routeIs('purchase.order.edit') ||
                             request()->routeIs('purchase.order.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('purchase.order.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-courier fs-2">
                                         <span class="path1"></span>
@@ -266,23 +596,71 @@
                                         <span class="path3"></span>
                                     </i>
                                 </span>
-                                <span class="menu-title">Ordenes de compra</span>
-                            </a>
+                                <span class="menu-title">Ordenes de compras</span>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('purchase.order.index') ||
+                            request()->routeIs('purchase.order.create') ||
+                            request()->routeIs('purchase.order.edit') ||
+                            request()->routeIs('purchase.order.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_orden_compra', session('permisos', [])) && in_array('crear_orden_compra', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_orden_compra')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('purchase.order.index') ||
+                                        request()->routeIs('purchase.order.edit') ||
+                                        request()->routeIs('purchase.order.show')
+                                                        ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('purchase.order.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_orden_compra')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{  request()->routeIs('purchase.order.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('purchase.order.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_compra')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('purchase.index') ||
+                    @permiso('ver_compra' || 'crear_compra')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('purchase.index') ||
                             request()->routeIs('purchase.create') ||
                             request()->routeIs('purchase.edit') ||
                             request()->routeIs('purchase.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('purchase.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-delivery-3 fs-2">
                                         <span class="path1"></span>
@@ -291,35 +669,84 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Compras</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('purchase.index') ||
+                            request()->routeIs('purchase.create') ||
+                            request()->routeIs('purchase.edit') ||
+                            request()->routeIs('purchase.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_compra', session('permisos', [])) && in_array('crear_compra', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_compra')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('purchase.index') ||
+                                            request()->routeIs('purchase.edit') ||
+                                            request()->routeIs('purchase.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('purchase.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_compra')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('purchase.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('purchase.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
-                    @permiso('ver_cliente' || 'ver_venta')
-                    <!--begin:Menu item-->
-                    <div class="menu-item pt-5">
-                        <!--begin:Menu content-->
-                        <div class="menu-content">
-                            <span class="menu-heading fw-bold text-uppercase fs-7">VENTAS</span>
+                    @permiso('ver_cliente' || 'crear_cliente' || 'ver_venta' || 'crear_venta')
+                        <!--begin:Menu item-->
+                        <div class="menu-item pt-5">
+                            <!--begin:Menu content-->
+                            <div class="menu-content">
+                                <span class="menu-heading fw-bold text-uppercase fs-7">VENTAS</span>
+                            </div>
+                            <!--end:Menu content-->
                         </div>
-                        <!--end:Menu content-->
-                    </div>
-                    <!--end:Menu item-->
+                        <!--end:Menu item-->
                     @endpermiso
                     <!--begin:Menu item-->
-                    @permiso('ver_cliente')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('customer.index') ||
+                    @permiso('ver_cliente' || 'crear_cliente')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('customer.index') ||
                             request()->routeIs('customer.natural.create') ||
                             request()->routeIs('customer.legal.create') ||
                             request()->routeIs('customer.natural.edit') ||
                             request()->routeIs('customer.legal.edit') ||
-                            request()->routeIs('customer.natural.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('customer.index') }}">
+                            request()->routeIs('customer.natural.show') ||
+                            request()->routeIs('customer.legal.show')
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-people fs-2">
                                         <span class="path1"></span>
@@ -330,22 +757,110 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Clientes</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('customer.index') ||
+                            request()->routeIs('customer.natural.create') ||
+                            request()->routeIs('customer.legal.create') ||
+                            request()->routeIs('customer.natural.edit') ||
+                            request()->routeIs('customer.legal.edit') ||
+                            request()->routeIs('customer.natural.show') ||
+                            request()->routeIs('customer.legal.show')
+                            ? 'menu-active-bg'
+                            : '' }}"
+                            @if(in_array('ver_cliente', session('permisos', [])) && in_array('crear_cliente', session('permisos', [])))
+                                kt-hidden-height="84"
+                            @else
+                                kt-hidden-height="42"
+                            @endif>
+                            @permiso('ver_cliente')
+                                <!--begin:Menu item-->
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="{{ request()->routeIs('customer.index') ||
+                                        request()->routeIs('customer.natural.edit') ||
+                                        request()->routeIs('customer.legal.edit') ||
+                                        request()->routeIs('customer.natural.show') ||
+                                        request()->routeIs('customer.legal.show') ? 'menu-link active' : 'menu-link' }}"
+                                        href="{{ route('customer.index') }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet"></span>
+                                        </span>
+                                        <span class="menu-title">Ver</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                                <!--end:Menu item-->
+                            @endpermiso
+                            @permiso('crear_cliente')
+                                <div data-kt-menu-trigger="click" class="menu-item {{
+                                request()->routeIs('customer.natural.create') ||
+                                request()->routeIs('customer.legal.create')
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                                    <!--begin:Menu link-->
+                                    <span class="menu-link">
+                                        <span class="menu-bullet">
+                                            <span class="bullet"></span>
+                                        </span>
+                                        <span class="menu-title">Crear</span>
+                                        <span class="menu-arrow"></span>
+                                    </span>
+                                    <!--end:Menu link-->
+                                    <!--begin:Menu sub-->
+                                    <div class="menu-sub menu-sub-accordion {{
+                                        request()->routeIs('customer.natural.create') ||
+                                        request()->routeIs('customer.legal.create') 
+                                            ? 'menu-active-bg'
+                                            : '' }}" style="" kt-hidden-height="84">
+                                        <!--begin:Menu item-->
+                                        <div class="menu-item">
+                                            <!--begin:Menu link-->
+                                            <a class="{{ request()->routeIs('customer.natural.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('customer.natural.create') }}">
+                                                <span class="menu-bullet">
+                                                    <span class="bullet"></span>
+                                                </span>
+                                                <span class="menu-title">Cliente natural</span>
+                                            </a>
+                                            <!--end:Menu link-->
+                                        </div>
+                                        <!--end:Menu item-->
+                                        <!--begin:Menu item-->
+                                        <div class="menu-item">
+                                            <!--begin:Menu link-->
+                                            <a class="{{ request()->routeIs('customer.legal.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('customer.legal.create') }}">                                                    
+                                                <span class="menu-bullet">
+                                                    <span class="bullet"></span>
+                                                </span>
+                                                <span class="menu-title">Cliente legal</span>
+                                            </a>
+                                            <!--end:Menu link-->
+                                        </div>
+                                        <!--end:Menu item-->
+                                    </div>
+                                    <!--end:Menu sub-->
+                                </div>
+                            @endpermiso
+                        </div>
+                        <!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_venta')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('sale.index') ||
+                    @permiso('ver_venta' || 'crear_venta')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('sale.index') ||
                             request()->routeIs('sale.create') ||
                             request()->routeIs('sale.edit') ||
                             request()->routeIs('sale.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('sale.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-basket fs-2">
                                         <span class="path1"></span>
@@ -355,21 +870,69 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Ventas</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('sale.index') ||
+                            request()->routeIs('sale.create') ||
+                            request()->routeIs('sale.edit') ||
+                            request()->routeIs('sale.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_venta', session('permisos', [])) && in_array('crear_venta', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_venta')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('sale.index') ||           
+                                        request()->routeIs('sale.edit') ||
+                                        request()->routeIs('sale.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('sale.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_venta')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('sale.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('sale.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     @permiso('ver_kardex')
-                    <!--begin:Menu item-->
-                    <div class="menu-item pt-5">
-                        <!--begin:Menu content-->
-                        <div class="menu-content">
-                            <span class="menu-heading fw-bold text-uppercase fs-7">MOVIMIENTOS</span>
+                        <!--begin:Menu item-->
+                        <div class="menu-item pt-5">
+                            <!--begin:Menu content-->
+                            <div class="menu-content">
+                                <span class="menu-heading fw-bold text-uppercase fs-7">MOVIMIENTOS</span>
+                            </div>
+                            <!--end:Menu content-->
                         </div>
-                        <!--end:Menu content-->
-                    </div>
-                    <!--end:Menu item-->
+                        <!--end:Menu item-->
                     @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_kardex')
@@ -389,16 +952,16 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
-                    @permiso('ver_ajuste' || 'ver_empleado' || 'ver_usuario' || 'ver_rol'|| 'ver_permiso' ||'ver_registro')
-                    <!--begin:Menu item-->
-                    <div class="menu-item pt-5">
-                        <!--begin:Menu content-->
-                        <div class="menu-content">
-                            <span class="menu-heading fw-bold text-uppercase fs-7">OTROS</span>
+                    @permiso('ver_ajuste' || 'ver_empleado' || 'crear_empleado' || 'ver_usuario' || 'crear_usuario' || 'ver_rol'  || 'crear_rol' || 'ver_permiso' || 'ver_registro')
+                        <!--begin:Menu item-->
+                        <div class="menu-item pt-5">
+                            <!--begin:Menu content-->
+                            <div class="menu-content">
+                                <span class="menu-heading fw-bold text-uppercase fs-7">OTROS</span>
+                            </div>
+                            <!--end:Menu content-->
                         </div>
-                        <!--end:Menu content-->
-                    </div>
-                    <!--end:Menu item-->
+                        <!--end:Menu item-->
                     @endpermiso
                     <!--begin:Menu item-->
                     @permiso('ver_ajuste')
@@ -419,16 +982,16 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_empleado')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('employee.index') ||
+                    @permiso('ver_empleado' || 'crear_empleado')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('employee.index') ||
                             request()->routeIs('employee.create') ||
                             request()->routeIs('employee.edit') ||
                             request()->routeIs('employee.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('employee.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-profile-user fs-2">
                                         <span class="path1"></span>
@@ -438,22 +1001,70 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Empleados</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('employee.index') ||
+                            request()->routeIs('employee.create') ||
+                            request()->routeIs('employee.edit') ||
+                            request()->routeIs('employee.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_empleado', session('permisos', [])) && in_array('crear_empleado', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_empleado')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('employee.index') ||
+                                            request()->routeIs('employee.edit') ||
+                                            request()->routeIs('employee.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('employee.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_empleado')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('employee.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('employee.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_usuario')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('user.index') ||
+                    @permiso('ver_usuario' || 'crear_usuario')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('user.index') ||
                             request()->routeIs('user.create') ||
                             request()->routeIs('user.edit') ||
                             request()->routeIs('user.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('user.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
                                     <i class="ki-duotone ki-user fs-2">
                                         <span class="path1"></span>
@@ -461,32 +1072,128 @@
                                     </i>
                                 </span>
                                 <span class="menu-title">Usuarios</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('user.index') ||
+                            request()->routeIs('user.create') ||
+                            request()->routeIs('user.edit') ||
+                            request()->routeIs('user.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('ver_usuario', session('permisos', [])) && in_array('crear_usuario', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_usuario')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('user.index') ||
+                                            request()->routeIs('user.edit') ||
+                                            request()->routeIs('user.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('user.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_usuario')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{request()->routeIs('user.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('user.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_rol')
-                        <div class="menu-item">
-                            <!--begin:Menu link-->
-                            <a class="{{ request()->routeIs('rol.index') ||
+                    @permiso('ver_rol' || 'crear_rol')
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item menu-accordion {{ request()->routeIs('rol.index') ||
                             request()->routeIs('rol.create') ||
                             request()->routeIs('rol.edit') ||
                             request()->routeIs('rol.show')
-                                ? 'menu-link active'
-                                : 'menu-link' }}"
-                                href="{{ route('rol.index') }}">
+                                ? 'menu-accordion hover show'
+                                : 'menu-accordion' }}">
+                            <!--begin:Menu link-->
+                            <span class="menu-link">
                                 <span class="menu-icon">
-                                    <i class="ki-duotone ki-user-tick fs-2">
+                                     <i class="ki-duotone ki-user-tick fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                         <span class="path3"></span>
                                     </i>
                                 </span>
                                 <span class="menu-title">Roles</span>
-                            </a>
+                                <span class="menu-arrow"></span>
+                            </span>
                             <!--end:Menu link-->
+                            <!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-accordion {{ request()->routeIs('rol.index') ||
+                            request()->routeIs('rol.create') ||
+                            request()->routeIs('rol.edit') ||
+                            request()->routeIs('rol.show')
+                                ? 'menu-active-bg'
+                                : '' }}"
+                                @if(in_array('crear_rol', session('permisos', [])) && in_array('ver_rol', session('permisos', [])))
+                                    kt-hidden-height="84"
+                                @else
+                                    kt-hidden-height="42"
+                                @endif>
+                                @permiso('ver_rol')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{ request()->routeIs('rol.index') ||
+                                            request()->routeIs('rol.edit') ||
+                                            request()->routeIs('rol.show')
+                                            ? 'menu-link active'
+                                            : 'menu-link' }}"
+                                            href="{{ route('rol.index') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Ver</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                                @permiso('crear_rol')
+                                    <!--begin:Menu item-->
+                                    <div class="menu-item">
+                                        <!--begin:Menu link-->
+                                        <a class="{{request()->routeIs('rol.create') ? 'menu-link active' : 'menu-link' }}"
+                                            href="{{ route('rol.create') }}">
+                                            <span class="menu-bullet">
+                                                <span class="bullet"></span>
+                                            </span>
+                                            <span class="menu-title">Crear</span>
+                                        </a>
+                                        <!--end:Menu link-->
+                                    </div>
+                                    <!--end:Menu item-->
+                                @endpermiso
+                            </div><!--end:Menu sub-->
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
@@ -508,23 +1215,23 @@
                         </div>
                     @endpermiso
                     @permiso('ver_registro')
-                    <!--end:Menu item-->
-                    <div class="menu-item">
-                        <!--begin:Menu link-->
-                        <a class="{{ request()->routeIs('register.index') ? 'menu-link active' : 'menu-link' }}"
-                            href="{{ route('register.index') }}">
-                            <span class="menu-icon">
-                                <i class="ki-duotone ki-calendar-search fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                                <span class="path3"></span>
-                                <span class="path4"></span>
-                                </i>
-                            </span>
-                            <span class="menu-title">Registros de actividad</span>
-                        </a>
-                        <!--end:Menu link-->
-                    </div>
+                        <!--end:Menu item-->
+                        <div class="menu-item">
+                            <!--begin:Menu link-->
+                            <a class="{{ request()->routeIs('register.index') ? 'menu-link active' : 'menu-link' }}"
+                                href="{{ route('register.index') }}">
+                                <span class="menu-icon">
+                                    <i class="ki-duotone ki-calendar-search fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                        <span class="path3"></span>
+                                        <span class="path4"></span>
+                                    </i>
+                                </span>
+                                <span class="menu-title">Registros de actividad</span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
                     @endpermiso
                 </div>
                 <!--end::Menu-->

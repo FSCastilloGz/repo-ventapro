@@ -122,7 +122,7 @@
                     <th>Cant.</th>
                     <th>Unidad</th>
                     <th>Descripción</th>
-                    <th>Neto</th>
+                    <th>P.Unitario</th>
                     <th>Total</th>
                 </tr>
             </thead>
@@ -132,7 +132,7 @@
                     <td>{{ $p->cantidad }}</td>
                     <td>{{$p->unidad_medida}}</td>
                     <td>{{ $p->nombre_producto }}</td>
-                    <td>{{$p->precio}}</td>
+                    <td>{{$p->precio_total}}</td>
                     <td>{{$p->subtotal}}</td>
                 </tr>
                 @endforeach

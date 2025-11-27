@@ -134,15 +134,14 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     .getAttribute(
                                         "data-kt-ecommerce-edit-image-filter"
                                     );
-                                
-                                                                const imagensymbol = row
-                                .querySelector(
-                                    '[data-kt-ecommerce-edit-order-filter="image"]'
-                                )
-                                .getAttribute(
-                                    "data-kt-ecommerce-edit-image-symbol"
-                                );
 
+                                const imagensymbol = row
+                                    .querySelector(
+                                        '[data-kt-ecommerce-edit-order-filter="image"]'
+                                    )
+                                    .getAttribute(
+                                        "data-kt-ecommerce-edit-image-symbol"
+                                    );
 
                                 // Extrae la URL de la imagen
                                 const productName = row.querySelector(
@@ -160,10 +159,22 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     row.querySelector(
                                         '[data-kt-ecommerce-edit-order-filter="cantidad"]'
                                     )?.value ?? null;
+
+                                const servicio =
+                                    row.querySelector(
+                                        '[data-kt-ecommerce-edit-order-filter="servicio"]'
+                                    )?.value ?? null;
+
                                 const precio_total =
                                     row.querySelector(
                                         '[data-kt-ecommerce-edit-order-filter="precio_total"]'
                                     )?.value ?? null;
+
+                                const precio_total_servicio =
+                                    row.querySelector(
+                                        '[data-kt-ecommerce-edit-order-filter="precio_total_servicio"]'
+                                    )?.value ?? null;
+
                                 if (event.target.checked) {
                                     // Agrega la fila a la tabla
                                     const tr = document.createElement("tr");
@@ -178,13 +189,28 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                         "data-product-id",
                                         productId
                                     );
-                                let imagevisible = '';
+                                    let imagevisible = "";
 
-                                if (imagen !== "http://localhost/storage") {
-                                    imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
-                                } else {
-                                    imagevisible = `<span class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${imagensymbol}</span>`;
-                                }
+                                    if (imagen !== "http://localhost/storage") {
+                                        imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
+                                    } else {
+                                        imagevisible = `<span class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${imagensymbol}</span>`;
+                                    }
+
+                                    let verificarservicio = "";
+                                    let numero_servicio = 0;
+                                    let preciodefinitivo = 0;
+
+                                    if (servicio == 1) {
+                                        verificarservicio = ``;
+                                        numero_servicio = 1;
+                                        preciodefinitivo = precio_total_servicio;
+                                    } else {
+                                        verificarservicio = `readonly`;
+                                          numero_servicio = 0;
+                                        preciodefinitivo = precio_total;
+
+                                    }
 
                                     // Agrega un atributo para identificar la fila
                                     tr.innerHTML = `
@@ -206,11 +232,12 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                             <input type="text" class="form-control form-control-solid input-cantidad" name="products[${productRowIndex}][quantity]" value="[${cantidad}" placeholder="0"  />
                                         </td>
                                         <td style="height: 100px;" class="text-end fv-row">
-                                            <input type="text" class="form-control form-control-solid input-precio" name="products[${productRowIndex}][price]" value="[${precio_total}" placeholder="0.00" readonly/>                                    
+                                            <input type="text" class="form-control form-control-solid input-precio" name="products[${productRowIndex}][price]" value="[${preciodefinitivo}" placeholder="0.00" ${verificarservicio}/>                                    
                                         </td>
                                         <td style="height: 100px;" class="text-end">
                                         <span class="total-celda" >0.00</span>
                                         <input type="hidden" name="products[${productRowIndex}][subtotal]" value="0.00"/>
+                                        <input type="hidden" name="products[${productRowIndex}][tipo_producto]" value="${numero_servicio}"/>
                                         </td>
                                         <td style="height: 100px;" class="text-end">
                                             <div class="d-flex flex-wrap justify-content-end gap-2">
@@ -339,7 +366,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                                 },
                                                 callback: {
                                                     message:
-                                                        "Cantidad excedida",
+                                                        "Cantidad inválida",
                                                     callback: function (input) {
                                                         const rawValue =
                                                             input.value.trim();
@@ -350,13 +377,24 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                                             rawValue,
                                                             10
                                                         );
+                                                        if (valor <= 0) {
+                                                            return false;
+                                                        }
+                                                        const servicio =
+                                                            row.querySelector(
+                                                                '[data-kt-ecommerce-edit-order-filter="servicio"]'
+                                                            )?.value ?? null;
+
+                                                        if (servicio == 1) {
+                                                            return true; // No hay límite de stock para servicios
+                                                        }
                                                         const stock = parseInt(
                                                             row.querySelector(
                                                                 '[data-kt-ecommerce-edit-order-filter="stock_estante"]'
                                                             ).innerText,
                                                             10
                                                         );
-
+                                                        // Nueva validación: no permitir 0
                                                         return valor <= stock;
                                                     },
                                                 },
@@ -370,6 +408,28 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                             validators: {
                                                 notEmpty: {
                                                     message: "Obligatorio",
+                                                },
+                                                callback: {
+                                                    message:
+                                                        "Cantidad inválida",
+                                                    callback: function (input) {
+                                                        const rawValue =
+                                                            input.value.trim();
+                                                        if (!rawValue)
+                                                            return true; // Permitir que notEmpty lo maneje
+
+                                                        const valor =
+                                                            parseFloat(
+                                                                rawValue
+                                                            );
+
+                                                        // Nueva validación: no permitir 0 ni negativos
+                                                        if (valor <= 0) {
+                                                            return false;
+                                                        }
+
+                                                        return true;
+                                                    },
                                                 },
                                             },
                                         }

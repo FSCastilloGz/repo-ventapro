@@ -307,9 +307,22 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td class="text-end fw-bold ms-3 pe-5" data-order="27"
-                                                            data-kt-ecommerce-edit-order-filter="stock_estante">
-                                                            {{ $product->stock_estante }}
+                                                        <td class="text-end fw-bold ms-3 pe-5" data-order="27">
+                                                            @if ($product->servicio == 1)
+                                                                <div class="text-muted fs-7 fw-bold"></div>
+                                                                <input type="hidden"  value="{{ $product->precio_total }}"
+                                                                  data-kt-ecommerce-edit-order-filter="servicio">
+
+                                                            @else
+                                                                @if ($product->stock_estante <= 10)
+                                                                    <span class="badge badge-light-warning">Stock bajo</span>
+                                                                    <span
+                                                                        class="fw-bold text-warning ms-3" data-kt-ecommerce-edit-order-filter="stock_estante">{{ $product->stock_estante }}</span>
+                                                                @else
+                                                                    <span
+                                                                        class="fw-bold  ms-3" data-kt-ecommerce-edit-order-filter="stock_estante">{{ $product->stock_estante }}</span>
+                                                                @endif                                 
+                                                            @endif
                                                         </td>
                                                         <input type="hidden" value="{{ $product->precio }}"
                                                             data-kt-ecommerce-edit-order-filter="precio_total">
