@@ -126,47 +126,49 @@ var KTDatatablesExample = function () {
 
     // Filter Datatable
     var handleFilterDatatable = () => {
-        // Select filter options
-        const filterPayment = document.querySelectorAll(
-            '[data-kt-docs-table-filter="name_type"] [name="name_type"]');
-        const filterButton = document.querySelector('[data-kt-docs-table-filter="filter"]');
+        const form = document.querySelector('[data-kt-user-table-filter="form"]')
+            , btn = form.querySelector('[data-kt-user-table-filter="filter"]')
+            , selects = form.querySelectorAll("select");
 
-        // Filter datatable on submit
-        filterButton.addEventListener('click', function () {
-            // Get filter values
-            let nameType = '';
-
-            // Get payment value
-            filterPayment.forEach(r => {
-                if (r.checked) {
-                    nameType = r.value;
-                }
-
-                // Reset payment value if "All" is selected
-                if (nameType === 'all') {
-                    nameType = '';
-                }
+        btn.addEventListener("click", (function() {
+            // Recolectar valores no vacíos
+            const values = [];
+            selects.forEach((sel) => {
+                if (sel.value && sel.value !== '') values.push(sel.value.trim());
             });
 
-            // Filter datatable --- official docs reference: https://datatables.net/reference/api/search()
-            datatable.search(nameType).draw();
-        });
+            if (values.length === 0) {
+                datatable.search("").draw();
+                return;
+            }
+
+            // Si hay un solo valor, buscar palabra exacta \bword\b
+            // Si hay varios, usamos lookahead para mantener la semántica AND (todas las condiciones deben aparecer)
+            const escapedValues = values.map(v => $.fn.dataTable.util.escapeRegex(v));
+
+            let pattern;
+            if (escapedValues.length === 1) {
+                pattern = "\\b" + escapedValues[0] + "\\b";
+            } else {
+                // crear (?=.*\bval1\b)(?=.*\bval2\b).* para forzar que aparezcan todos
+                pattern = escapedValues.map(v => '(?=.*\\b' + v + '\\b)').join('') + '.*';
+            }
+
+            // regex = true, smart = false, caseInsensitive = true
+            datatable.search(pattern, true, false, true).draw();
+        }));
     }
 
     // Reset Filter
     var handleResetForm = () => {
-        // Select reset button
-        const resetButton = document.querySelector('[data-kt-docs-table-filter="reset"]');
-        const filterPayment = document.querySelectorAll(
-            '[data-kt-docs-table-filter="name_type"] [name="name_type"]');
-
-        // Reset datatable
-        resetButton.addEventListener('click', function () {
-            // Reset payment type
-            filterPayment[0].checked = true;
-
-            datatable.search('').draw();
-        });
+            document.querySelector('[data-kt-user-table-filter="reset"]').addEventListener("click", (function() {
+                document.querySelector('[data-kt-user-table-filter="form"]').querySelectorAll("select").forEach((e => {
+                    $(e).val("").trigger("change")
+                }
+                )),
+                datatable.search("").draw()
+            }
+            ))
     }
     // Public methods
     return {

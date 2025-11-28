@@ -88,67 +88,43 @@
                                         <!--end::Separator-->
 
                                         <!--begin::Content-->
-                                        <div class="px-7 py-5">
+                                        <!--begin::Content-->
+                                        <div class="px-7 py-5" data-kt-user-table-filter="form">
                                             <!--begin::Input group-->
                                             <div class="mb-10">
-                                                <!--begin::Label-->
-                                                <label class="form-label fs-5 fw-semibold mb-3">Tipo de estado:</label>
-                                                <!--end::Label-->
+                                                <label class="form-label fs-6 fw-semibold">Estado</label>
+                                                <select class="form-select form-select-solid fw-bold" data-kt-select2="true" data-placeholder="Seleccionar opción" data-allow-clear="true" data-kt-user-table-filter="role" data-hide-search="true">
+                                                    <option></option>
+                                                    <option value="Activo">Activo</option>
+                                                    <option value="Inactivo">Inactivo</option>
 
-                                                <!--begin::Options-->
-                                                <div class="d-flex flex-column flex-wrap fw-semibold"
-                                                    data-kt-docs-table-filter="name_type">
-                                                    <!--begin::Option-->
-                                                    <label
-                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
-                                                        <input class="form-check-input" type="radio" name="name_type"
-                                                            value="all" checked="checked">
-                                                        <span class="form-check-label text-gray-600">
-                                                            Todo
-                                                        </span>
-                                                    </label>
-                                                    <!--end::Option-->
+                                                </select>
+                                            </div>
+                                            <!--end::Input group-->
 
-                                                    <!--begin::Option-->
-                                                    <label
-                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
-                                                        <input class="form-check-input" type="radio" name="name_type"
-                                                            value="Activo">
-                                                        <span class="form-check-label text-gray-600">
-                                                            Activo
-                                                        </span>
-                                                    </label>
-                                                    <!--end::Option-->
-
-                                                    <!--begin::Option-->
-                                                    <label
-                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3">
-                                                        <input class="form-check-input" type="radio" name="name_type"
-                                                            value="Inactivo">
-                                                        <span class="form-check-label text-gray-600">
-                                                            Inactivo
-                                                        </span>
-                                                    </label>
-                                                    <!--end::Option-->
-                                                </div>
-                                                <!--end::Options-->
+                                            <!--begin::Input group-->
+                                            <div class="mb-10">
+                                                <label class="form-label fs-6 fw-semibold">Tipo</label>
+                                                <select class="form-select form-select-solid fw-bold" data-kt-select2="true" data-placeholder="Seleccionar opción" data-allow-clear="true" data-kt-user-table-filter="two-step" data-hide-search="true">
+                                                    <option></option>
+                                                    <option value="Persona natural">Persona natural</option>
+                                                    <option value="Persona juridica">Persona juridica</option>
+                                                </select>
                                             </div>
                                             <!--end::Input group-->
 
                                             <!--begin::Actions-->
                                             <div class="d-flex justify-content-end">
-                                                <button type="reset" class="btn btn-light btn-active-light-help me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reiniciar</button>
-
-                                                <button type="submit" class="btn btn-light-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Aplicar</button>
+                                                <button type="reset" class="btn btn-light btn-active-light-primary fw-semibold me-2 px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="reset">Reiniciar</button>
+                                                <button type="submit" class="btn btn-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
                                             </div>
                                             <!--end::Actions-->
                                         </div>
                                         <!--end::Content-->
+                                        <!--end::Content-->
                                     </div>
+                                    <!--end::Filter-->
+
                                     <!--end::Filter-->
 
                                 </div>
