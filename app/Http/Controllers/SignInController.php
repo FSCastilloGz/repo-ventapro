@@ -40,11 +40,24 @@ class SignInController extends Controller
         $password = $request->input('password');
 
         // Llamada al procedimiento almacenado para obtener los datos del usuario
-        $datos = DB::select('CALL sp_signin_usuario(?)', [$user]);
+        try {
+            $datos = DB::select('CALL sp_signin_usuario(?)', [$user]);
+        } catch (\Throwable $e) {
+            // Error al ejecutar el SP — registrar y devolver un mensaje genérico
+            report($e);
+            return redirect()->route('signin.index')->with('notification', 'denied');
+        }
+
+        // Verificar si se encontró el usuario
+        if (empty($datos)) {
+            // No se encontraron filas — evitar acceso a $datos[0]
+            return redirect()->route('signin.index')->with('notification', 'denied');
+        }
+
+        // Ya hay por lo menos un registro
         $dato = $datos[0];
         $estado_usuario = $dato->estado;
 
-        // Verificar si se encontró el usuario
         if ($datos) {
             if ($estado_usuario == 1) {
                 // Verificar la contraseña usando Hash::check
