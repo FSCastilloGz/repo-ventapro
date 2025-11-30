@@ -186,6 +186,7 @@ Route::middleware(['user'])->group(function () {
 
     // Rutas para la gestion de permisos
     rutaConPermiso('ver_permiso', '/permission', [PermissionController::class, 'index'], 'permission.index');
+    rutaConPermiso('ver_permiso', '/status-permission/{id}', [PermissionController::class, 'status'], 'permission.status');
 
     // Rutas para la gestion de rol
     rutaConPermiso('ver_rol', '/rol', [RolController::class, 'index'], 'rol.index');

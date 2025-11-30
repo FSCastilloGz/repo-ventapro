@@ -33,7 +33,10 @@ class RolController extends Controller
      */
     public function create()
     {
-        return view('rol.create_rol');
+        $permissions = DB::select('CALL sp_active_permiso()');
+        $permisosActivados = collect($permissions)->pluck('id_permiso')->toArray();
+
+        return view('rol.create_rol', compact('permisosActivados'));
     }
 
     /**
@@ -135,6 +138,9 @@ class RolController extends Controller
     {
             try {
                 $roles = DB::select('CALL sp_show_roles_usuarios(?)', [$id]);
+                $permissions = DB::select('CALL sp_active_permiso()');
+                $permisosActivados = collect($permissions)->pluck('id_permiso')->toArray();
+
 
                 // Verificar si se obtuvo alguna noticia
                 if (empty($roles)) {
@@ -156,6 +162,7 @@ class RolController extends Controller
                     'nombre_rol_usuario_rol',
                     'estado_rol',
                     'permisosAsignados',
+                    'permisosActivados',
                     'id'
                 ));
             } catch (\Exception $e) {

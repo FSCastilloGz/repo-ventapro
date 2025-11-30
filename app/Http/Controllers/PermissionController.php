@@ -72,4 +72,29 @@ class PermissionController extends Controller
     {
         //
     }
+
+        public function status(Request $request, string $id)
+    {
+        try {
+            $permissions = DB::select('CALL sp_show_permiso(?)', [$id]);
+            $permission = $permissions[0];
+            $nombre_permission = $permission->nombre;
+            $id_actor = session('id_actor'); 
+
+              // Llamar al SP para habilitar o deshabilitar la categoría
+            DB::update('CALL sp_status_permiso(?)', [$id]);
+
+            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                $id_actor,
+                'Edicion de ' . $nombre_permission,
+                'Permiso',
+                'ki-pencil',
+                2,
+            ]);
+
+            return redirect()->route('permission.index')->with('Success', 'Permiso actualizado correctamente.');
+        } catch (\Exception $e) {
+            return redirect()->route('permission.index')->with('Error', 'Ocurrió un error al actualizar el permiso: ' . $e->getMessage());
+        }
+    }
 }

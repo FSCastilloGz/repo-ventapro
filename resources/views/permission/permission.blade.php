@@ -70,9 +70,95 @@
                             <!--end::Card title-->
                             <!--begin::Card toolbar-->
                             <div class="card-toolbar flex-row-fluid justify-content-end gap-5">
+                                                                <div class="btn-dos">
+                                    <!--begin::Filter-->
+                                    <button type="button" class="btn btn-light-primary me-3" data-kt-menu-trigger="click"
+                                        data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-filter fs-2"><span class="path1"></span><span
+                                                class="path2"></span></i> Filtrar
+                                    </button>
+                                    <!--begin::Menu 1-->
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter" style="">
+                                        <!--begin::Header-->
+                                        <div class="px-7 py-5">
+                                            <div class="fs-4 text-gray-900 fw-bold">Opciones de filtro</div>
+                                        </div>
+                                        <!--end::Header-->
+
+                                        <!--begin::Separator-->
+                                        <div class="separator border-gray-200"></div>
+                                        <!--end::Separator-->
+
+                                        <!--begin::Content-->
+                                        <div class="px-7 py-5">
+                                            <!--begin::Input group-->
+                                            <div class="mb-10">
+                                                <!--begin::Label-->
+                                                <label class="form-label fs-5 fw-semibold mb-3">Tipo de estado:</label>
+                                                <!--end::Label-->
+
+                                                <!--begin::Options-->
+                                                <div class="d-flex flex-column flex-wrap fw-semibold"
+                                                    data-kt-docs-table-filter="name_type">
+                                                    <!--begin::Option-->
+                                                    <label
+                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
+                                                        <input class="form-check-input" type="radio" name="name_type"
+                                                            value="all" checked="checked">
+                                                        <span class="form-check-label text-gray-600">
+                                                            Todo
+                                                        </span>
+                                                    </label>
+                                                    <!--end::Option-->
+
+                                                    <!--begin::Option-->
+                                                    <label
+                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3 me-5">
+                                                        <input class="form-check-input" type="radio" name="name_type"
+                                                            value="Activo">
+                                                        <span class="form-check-label text-gray-600">
+                                                            Activo
+                                                        </span>
+                                                    </label>
+                                                    <!--end::Option-->
+
+                                                    <!--begin::Option-->
+                                                    <label
+                                                        class="form-check form-check-sm form-check-custom form-check-solid mb-3">
+                                                        <input class="form-check-input" type="radio" name="name_type"
+                                                            value="Inactivo">
+                                                        <span class="form-check-label text-gray-600">
+                                                            Inactivo
+                                                        </span>
+                                                    </label>
+                                                    <!--end::Option-->
+                                                </div>
+                                                <!--end::Options-->
+                                            </div>
+                                            <!--end::Input group-->
+
+                                            <!--begin::Actions-->
+                                            <div class="d-flex justify-content-end">
+                                                <button type="reset" class="btn btn-light btn-active-light-help me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reiniciar</button>
+
+                                                <button type="submit" class="btn btn-light-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Aplicar</button>
+                                            </div>
+                                            <!--end::Actions-->
+                                        </div>
+                                        <!--end::Content-->
+                                    </div>
+                                    <!--end::Filter-->
+
+                                </div>
+
                                 <!--begin::Export dropdown-->
-                                <button type="button" class="btn fw-bold btn-light-info"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn fw-bold btn-light-info" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2"><span class="path1"></span><span
                                             class="path2"></span></i>
                                     Exportar
@@ -123,14 +209,15 @@
                         <div class="card-body pt-0">
                             <!--begin::Table-->
                             <div class="table-responsive">
-                                <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0"
-                                    id="kt_datatable_example">
+                                <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0" id="kt_datatable_example">
                                     <thead>
                                         <tr class="text-gray-500 fw-bold fs-7 text-uppercase gs-0">
                                             <th class="text-center min-w-125px">Nombre</th>
                                             <th class="text-center min-w-250px">Asignado a</th>
                                             <th class="text-center min-w-125px">Fecha creada</th>
-                                            <th class="text-center min-w-125px">Comportamiento</th>
+                                                                                        <th class="min-w-150px text-center">Estado</th>
+
+                                            <th class="text-end min-w-125px">Comportamiento</th>
                                         </tr>
                                     </thead>
                                     <tbody class="fw-semibold text-gray-600">
@@ -151,7 +238,14 @@
                                                 <td class="text-center">
                                                     {{ \Carbon\Carbon::parse($permission->creado_en)->translatedFormat('d M Y, h:i a') }}
                                                 </td>
-                                                                                                <td class="text-end">
+                                                <td data-filter="{{ $permission->estado == '1' ? 'Activo' : 'Inactivo' }}" class="text-center">
+                                                    <!--begin::Badges-->
+                                                    <div class="badge badge-light-{{ $permission->estado == '1' ? 'success' : 'danger' }} fw-bold"
+                                                        id="permission_status_badge">
+                                                        {{ $permission->estado == '1' ? 'Activo' : 'Inactivo' }}</div>
+                                                    <!--end::Badges-->
+                                                </td>
+                                                <td class="text-end">
                                                     <a href="#"
                                                         class="btn btn-sm btn-light btn-active-light-primary btn-flex btn-center"
                                                         data-kt-menu-trigger="click"
@@ -162,15 +256,15 @@
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
                                                         @if ($permission->estado == '1')
-                                                                {{-- <div class="menu-item px-3">
-                                                                    <a href="{{ route('category.status', $category->id_categoria) }}"
-                                                                        class="menu-link px-3">Desactivar</a>
-                                                                </div> --}}
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('permission.status', $permission->id_permiso) }}"
+                                                                    class="menu-link px-3">Desactivar</a>
+                                                            </div>
                                                         @else
-                                                                {{-- <div class="menu-item px-3">
-                                                                    <a href="{{ route('category.status', $category->id_categoria) }}"
-                                                                        class="menu-link px-3">Activar</a>
-                                                                </div> --}}
+                                                            <div class="menu-item px-3">
+                                                                <a href="{{ route('permission.status', $permission->id_permiso) }}"
+                                                                    class="menu-link px-3">Activar</a>
+                                                            </div>
                                                         @endif
                                                         <!--end::Menu item-->
                                                     </div>

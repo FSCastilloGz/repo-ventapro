@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted"><a href="{{ route('purchase.order.index') }}"
-                                    class="text-muted text-hover-primary">Orden de compra</a></li>
+                                    class="text-muted text-hover-primary">Ordenes de compras</a></li>
                             <!--end::Item-->
                         </ul>
                         <!--end::Breadcrumb-->

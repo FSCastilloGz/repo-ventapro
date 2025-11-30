@@ -30,15 +30,17 @@
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">Inventario</li>
                             <!--end::Item-->
-                            <!--begin::Item-->
-                            <li class="breadcrumb-item">
-                                <span class="bullet bg-gray-500 w-5px h-2px"></span>
-                            </li>
-                            <!--end::Item-->
-                            <!--begin::Item-->
-                            <li class="breadcrumb-item text-muted"><a href="{{ route('product.index') }}"
-                                    class="text-muted text-hover-primary">Productos</a></li>
-                            <!--end::Item-->
+                            @permiso('ver_producto')
+                                <!--begin::Item-->
+                                <li class="breadcrumb-item">
+                                    <span class="bullet bg-gray-500 w-5px h-2px"></span>
+                                </li>
+                                <!--end::Item-->
+                                <!--begin::Item-->
+                                <li class="breadcrumb-item text-muted"><a href="{{ route('product.index') }}"
+                                        class="text-muted text-hover-primary">Productos</a></li>
+                                <!--end::Item-->
+                            @endpermiso
                         </ul>
                         <!--end::Breadcrumb-->
                     </div>

@@ -73,7 +73,7 @@ License: For each use you must have a valid license purchased only from above li
         <div class="d-flex flex-column flex-lg-row flex-column-fluid">
             <!--begin::Logo-->
             <a href="index.html" class="d-block d-lg-none mx-auto py-20">
-                <img alt="Logo" src="{{ asset('media/logos/Vector_2.svg') }}" class="theme-light-show h-25px" />
+                <img alt="Logo" src="{{ asset('media/logos/Vector_2_dark.svg') }}" class="theme-light-show h-25px" />
                 <img alt="Logo" src="{{ asset('media/logos/Vector_2.svg') }}" class="theme-dark-show h-25px" />
             </a>
             <!--end::Logo-->

@@ -37,7 +37,7 @@
                             <!--end::Item-->
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">
-                                <a href="{{ route('rol.index') }}" class="text-muted text-hover-primary">Rol</a>
+                                <a href="{{ route('rol.index') }}" class="text-muted text-hover-primary">Roles</a>
                             </li>
                             <!--end::Item-->
                         </ul>

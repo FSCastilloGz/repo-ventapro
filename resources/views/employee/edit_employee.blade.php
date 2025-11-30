@@ -30,6 +30,7 @@
                             <!--begin::Item-->
                             <li class="breadcrumb-item text-muted">Inventario</li>
                             <!--end::Item-->
+                            @permiso('ver_empleado')
                             <!--begin::Item-->
                             <li class="breadcrumb-item">
                                 <span class="bullet bg-gray-500 w-5px h-2px"></span>
@@ -39,6 +40,8 @@
                             <li class="breadcrumb-item text-muted"><a href="{{ route('employee.index') }}"
                                     class="text-muted text-hover-primary">Empleados</a></li>
                             <!--end::Item-->
+                            @endpermiso
+
                         </ul>
                         <!--end::Breadcrumb-->
                     </div>

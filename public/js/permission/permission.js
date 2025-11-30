@@ -47,7 +47,7 @@ var KTDatatablesExample = function () {
                 extend: 'copyHtml5',
                 title: documentTitle,
                 exportOptions: {
-                    // columns: ':not(:last-child)'
+                    columns: ':not(:last-child)'
                     // Excluye la primera y la última columna
                 }
             },
@@ -55,7 +55,7 @@ var KTDatatablesExample = function () {
                 extend: 'excelHtml5',
                 title: documentTitle,
                 exportOptions: {
-                    // columns: ':not(:last-child)'
+                    columns: ':not(:last-child)'
                     // Excluye la primera y la última columna
                 }
             },
@@ -63,7 +63,7 @@ var KTDatatablesExample = function () {
                 extend: 'csvHtml5',
                 title: documentTitle,
                 exportOptions: {
-                    // columns: ':not(:last-child)'
+                    columns: ':not(:last-child)'
                     // Excluye la primera y la última columna
                 },
                 boom: true
@@ -72,7 +72,7 @@ var KTDatatablesExample = function () {
                 extend: 'pdfHtml5',
                 title: documentTitle,
                 exportOptions: {
-                    // columns: ':not(:last-child)'
+                    columns: ':not(:last-child)'
                     // Excluye la primera y la última columna
                 },
                 customize: function (doc) {
@@ -96,7 +96,7 @@ var KTDatatablesExample = function () {
                         alignment: 'center'
                     };
                     // Opcional: ancho de columnas
-                    doc.content[1].table.widths = ['*', '*', '*'];
+                    doc.content[1].table.widths = ['*', '*', '*', '*'];
                 }
             }
             ]
@@ -128,6 +128,51 @@ var KTDatatablesExample = function () {
         });
     }
 
+        // Filter Datatable
+    var handleFilterDatatable = () => {
+        // Select filter options
+        const filterPayment = document.querySelectorAll(
+            '[data-kt-docs-table-filter="name_type"] [name="name_type"]');
+        const filterButton = document.querySelector('[data-kt-docs-table-filter="filter"]');
+
+        // Filter datatable on submit
+        filterButton.addEventListener('click', function () {
+            // Get filter values
+            let nameType = '';
+
+            // Get payment value
+            filterPayment.forEach(r => {
+                if (r.checked) {
+                    nameType = r.value;
+                }
+
+                // Reset payment value if "All" is selected
+                if (nameType === 'all') {
+                    nameType = '';
+                }
+            });
+
+            // Filter datatable --- official docs reference: https://datatables.net/reference/api/search()
+            datatable.search(nameType).draw();
+        });
+    }
+
+    // Reset Filter
+    var handleResetForm = () => {
+        // Select reset button
+        const resetButton = document.querySelector('[data-kt-docs-table-filter="reset"]');
+        const filterPayment = document.querySelectorAll(
+            '[data-kt-docs-table-filter="name_type"] [name="name_type"]');
+
+        // Reset datatable
+        resetButton.addEventListener('click', function () {
+            // Reset payment type
+            filterPayment[0].checked = true;
+
+            datatable.search('').draw();
+        });
+    }
+
     // Public methods
     return {
         init: function () {
@@ -140,6 +185,8 @@ var KTDatatablesExample = function () {
             initDatatable();
             exportButtons();
             handleSearchDatatable();
+            handleFilterDatatable();
+            handleResetForm();
         }
     };
 }();
