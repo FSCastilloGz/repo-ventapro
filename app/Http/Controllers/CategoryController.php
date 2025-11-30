@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Session;
 
 class CategoryController extends Controller
 {
@@ -73,9 +74,15 @@ class CategoryController extends Controller
                 'ki-add-item',
                 3,
             ]);
-            
-            return redirect()->route('category.index')->with('Success', 'Categoría creada correctamente.');
-        } catch (\Illuminate\Validation\ValidationException $e) {
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_categoria')) {
+                return redirect()->route('category.index')->with('Success', 'Categoría creada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Categoría creada correctamente.');
+            }        
+            } catch (\Illuminate\Validation\ValidationException $e) {
             return back()
                 ->withErrors($e->validator)
                 ->withInput();
@@ -212,8 +219,16 @@ class CategoryController extends Controller
                 'ki-pencil',
                 2,
             ]);
+
+                $usuario = Session::get('usu');
+
+                if ($usuario && $usuario->hasPermiso('ver_categoria')) {
+                    return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
+                }
+                else {
+                    return redirect()->route('dashboard.index')->with('Success', 'Categoría actualizada correctamente.');
+                }
             
-            return redirect()->route('category.index')->with('Success', 'Categoría actualizada correctamente.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('category.index')
                 ->withErrors($e->validator)

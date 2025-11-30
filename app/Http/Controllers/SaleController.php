@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Session;
 
 class SaleController extends Controller
 {
@@ -189,7 +190,14 @@ class SaleController extends Controller
                 3,
             ]);
 
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_venta')) {
             return redirect()->route('sale.index')->with('Success', 'Venta creada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Venta creada correctamente.');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
         } catch (\Exception $e) {
@@ -505,7 +513,15 @@ class SaleController extends Controller
             'ki-pencil',
             2,
         ]);
-        return redirect()->route('sale.index')->with('Success', 'Venta actualizada correctamente.');
+
+        $usuario = Session::get('usu');
+
+        if ($usuario && $usuario->hasPermiso('ver_venta')) {
+             return redirect()->route('sale.index')->with('Success', 'Venta actualizada correctamente.');
+            }
+        else {
+            return redirect()->route('dashboard.index')->with('Success', 'Venta actualizada correctamente.');
+        }
     } catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->back()->withErrors($e->validator)->withInput();
     } catch (\Exception $e) {

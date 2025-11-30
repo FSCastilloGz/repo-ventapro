@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class BrandController extends Controller
 {
@@ -60,7 +61,13 @@ class BrandController extends Controller
             3,
             ]);
 
-            return redirect()->route('brand.index')->with('Success', 'Marca creada correctamente.');
+            $usuario = Session::get('usu');
+            if ($usuario && $usuario->hasPermiso('ver_marca')) {
+                return redirect()->route('brand.index')->with('Success', 'Marca creada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Marca creada correctamente.');
+            }        
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('brand.index')
                 ->withErrors($e->validator)
@@ -150,8 +157,14 @@ class BrandController extends Controller
             'ki-pencil',
             2,
             ]);
+            $usuario = Session::get('usu');
 
-            return redirect()->route('brand.index')->with('Success', 'Marca actualizada correctamente.');
+            if ($usuario && $usuario->hasPermiso('ver_marca')) {
+                return redirect()->route('brand.index')->with('Success', 'Marca actualizada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Marca actualizada correctamente.');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('brand.index')
                 ->withErrors($e->validator)

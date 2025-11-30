@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Session;
 
 class EmployeeController extends Controller
 {
@@ -135,7 +136,14 @@ class EmployeeController extends Controller
                 3,
             ]);
 
-            return redirect()->route('employee.index')->with('Success', 'empleado creado correctamente.');
+                        $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_empleado')) {
+            return redirect()->route('employee.index')->with('Success', 'Empleado creado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Empleado creado correctamente.');
+            }
         }
         catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('employee.index')
@@ -306,131 +314,137 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, string $id)
     {
-    try {
-            $id_actor = session('id_actor');
+        try {
+                $id_actor = session('id_actor');
 
-            $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
-            $employee = $employees[0];
-            $id_actor_employee = $employee->id_actor;
+                $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
+                $employee = $employees[0];
+                $id_actor_employee = $employee->id_actor;
 
-            // Validar la solicitud
-            $request->validate([
-                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-                'employee_status' => 'required|boolean',
-                'name' => 'required|string|min:3|max:24',
-                'lastname_patern' => 'nullable|string|max:30',
-                'lastname_matern' => 'nullable|string|max:30',
-                'type_document' => 'nullable',
-                'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_employee . ',id_actor',
-                'cargo' => 'required|string|max:100',
-                'email' => 'nullable|string|max:50',
-                'sex' => 'nullable',
-                'date_birthday'=> 'nullable',
-                'phone' => 'nullable',
-                'operator' => 'nullable',
-                'detail_via' => 'nullable',
-                'number' => 'nullable',
-                'ubigeo' => 'nullable',
-                'department' => 'nullable',
-                'province' => 'nullable',
-                'district' => 'nullable'
-            ],
-            [
-                'number_document.unique' => 'El numero de documento ya está en uso.',
+                // Validar la solicitud
+                $request->validate([
+                    'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                    'employee_status' => 'required|boolean',
+                    'name' => 'required|string|min:3|max:24',
+                    'lastname_patern' => 'nullable|string|max:30',
+                    'lastname_matern' => 'nullable|string|max:30',
+                    'type_document' => 'nullable',
+                    'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_employee . ',id_actor',
+                    'cargo' => 'required|string|max:100',
+                    'email' => 'nullable|string|max:50',
+                    'sex' => 'nullable',
+                    'date_birthday'=> 'nullable',
+                    'phone' => 'nullable',
+                    'operator' => 'nullable',
+                    'detail_via' => 'nullable',
+                    'number' => 'nullable',
+                    'ubigeo' => 'nullable',
+                    'department' => 'nullable',
+                    'province' => 'nullable',
+                    'district' => 'nullable'
+                ],
+                [
+                    'number_document.unique' => 'El numero de documento ya está en uso.',
 
-            ],);
+                ],);
 
-            $imagen_employee = $request->file('avatar');
-            $status_employee = (int) $request->input('employee_status');
-            $name_employee = $request->input('name');
-            $last_name_patern_employee = $request->input('lastname_patern');
-            $last_name_matern_employee = $request->input('lastname_matern');
-            $type_document_employee = $request->input('type_document');
-            $number_document_employee = $request->input('number_document');
-            $cargo_employee = $request->input('cargo');
-            $email_employee = $request->input('email');
-            $sex_employee = $request->input('sex');
-            $date_birthday_raw = $request->input('date_birthday');
-            $date_birthday_employee = null;
-            if (!empty($date_birthday_raw)) {
-                $date_birthday_employee = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
-            }
-            $phone_employee = $request->input('phone');
-            $operator_employee = $request->input('operator');
-            $detail_via_employee = $request->input('detail_via');
-            $number_employee = $request->input('number');
-            $denomiation_via_employee = $request->input('denomination_via');
-            $denomination_area_employee = $request->input('denomination_area');
-            $ubigeo_employee = $request->input('ubigeo');
-            $department_employee = $request->input('department');
-            $province_employee = $request->input('province');
-            $district_employee = $request->input('district');
-
-            $imagen_empleado = $employee->pena_imagen;
-
-            $removeImage = $request->input('avatar_remove');
-            // Si el usuario marcó para eliminar la imagen existente
-            if ($removeImage && $imagen_empleado) {
-                if (Storage::disk('public')->exists($imagen_empleado)) {
-                    Storage::disk('public')->delete($imagen_empleado);
+                $imagen_employee = $request->file('avatar');
+                $status_employee = (int) $request->input('employee_status');
+                $name_employee = $request->input('name');
+                $last_name_patern_employee = $request->input('lastname_patern');
+                $last_name_matern_employee = $request->input('lastname_matern');
+                $type_document_employee = $request->input('type_document');
+                $number_document_employee = $request->input('number_document');
+                $cargo_employee = $request->input('cargo');
+                $email_employee = $request->input('email');
+                $sex_employee = $request->input('sex');
+                $date_birthday_raw = $request->input('date_birthday');
+                $date_birthday_employee = null;
+                if (!empty($date_birthday_raw)) {
+                    $date_birthday_employee = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
                 }
-                $imagen_empleado = null; // ya no guardamos nada
-            }
-            if ($imagen_employee) {
-                if ($imagen_empleado && Storage::disk('public')->exists($imagen_empleado)) {
-                    Storage::disk('public')->delete($imagen_empleado);
+                $phone_employee = $request->input('phone');
+                $operator_employee = $request->input('operator');
+                $detail_via_employee = $request->input('detail_via');
+                $number_employee = $request->input('number');
+                $denomiation_via_employee = $request->input('denomination_via');
+                $denomination_area_employee = $request->input('denomination_area');
+                $ubigeo_employee = $request->input('ubigeo');
+                $department_employee = $request->input('department');
+                $province_employee = $request->input('province');
+                $district_employee = $request->input('district');
+
+                $imagen_empleado = $employee->pena_imagen;
+
+                $removeImage = $request->input('avatar_remove');
+                // Si el usuario marcó para eliminar la imagen existente
+                if ($removeImage && $imagen_empleado) {
+                    if (Storage::disk('public')->exists($imagen_empleado)) {
+                        Storage::disk('public')->delete($imagen_empleado);
+                    }
+                    $imagen_empleado = null; // ya no guardamos nada
                 }
-                $imagen_employee = $imagen_employee->store('media/employees', 'public');
-            }
-            else {
-                $imagen_employee = $imagen_empleado; // conservar si no hay cambios
-            }
+                if ($imagen_employee) {
+                    if ($imagen_empleado && Storage::disk('public')->exists($imagen_empleado)) {
+                        Storage::disk('public')->delete($imagen_empleado);
+                    }
+                    $imagen_employee = $imagen_employee->store('media/employees', 'public');
+                }
+                else {
+                    $imagen_employee = $imagen_empleado; // conservar si no hay cambios
+                }
 
-            // Llamar al SP para insertar el empleado
-            DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                $id,
-                $imagen_employee,
-                $name_employee,
-                $last_name_patern_employee,
-                $last_name_matern_employee,
-                $sex_employee,
-                $date_birthday_employee,
-                $email_employee,
-                $status_employee,
-                $cargo_employee,
-                $type_document_employee,
-                $number_document_employee,
-                $phone_employee,
-                $operator_employee,
-                $detail_via_employee,
-                $number_employee,
-                $denomiation_via_employee,
-                $denomination_area_employee,
-                $ubigeo_employee,
-                $department_employee,
-                $province_employee,
-                $district_employee,
-            ]);
+                // Llamar al SP para insertar el empleado
+                DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $id,
+                    $imagen_employee,
+                    $name_employee,
+                    $last_name_patern_employee,
+                    $last_name_matern_employee,
+                    $sex_employee,
+                    $date_birthday_employee,
+                    $email_employee,
+                    $status_employee,
+                    $cargo_employee,
+                    $type_document_employee,
+                    $number_document_employee,
+                    $phone_employee,
+                    $operator_employee,
+                    $detail_via_employee,
+                    $number_employee,
+                    $denomiation_via_employee,
+                    $denomination_area_employee,
+                    $ubigeo_employee,
+                    $department_employee,
+                    $province_employee,
+                    $district_employee,
+                ]);
 
-            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
-                $id_actor,
-                'Edicion de ' . $name_employee,
-                'Empleado',
-                'ki-pencil',
-                2,
-            ]);
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Edicion de ' . $name_employee,
+                    'Empleado',
+                    'ki-pencil',
+                    2,
+                ]);
+                $usuario = Session::get('usu');
 
-            return redirect()->route('employee.index')->with('Success', 'empleado editado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('employee.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('employee.index')
-            ->with('Error', 'Ocurrió un error al editar el empleado: ' . $e->getMessage());
-    }
+                if ($usuario && $usuario->hasPermiso('ver_empleado')) {
+                return redirect()->route('employee.index')->with('Success', 'Empleado editado correctamente.');
+                }
+                else {
+                    return redirect()->route('dashboard.index')->with('Success', 'Empleado editado correctamente.');
+                }
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('employee.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        }
+        catch (\Exception $e) {
+            return redirect()->route('employee.index')
+                ->with('Error', 'Ocurrió un error al editar el empleado: ' . $e->getMessage());
+        }
     }
 
 

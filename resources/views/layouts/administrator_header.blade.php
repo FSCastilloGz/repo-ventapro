@@ -155,22 +155,24 @@
                     <!--end::Search-->
                 </div>
                 <!--end::Search-->
-                <!--begin::Activities-->
-                <div class="app-navbar-item ms-1 ms-md-4">
-                    <!--begin::Drawer toggle-->
-                    <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px"
-                        id="kt_activities_toggle">
-                        <i class="ki-duotone ki-messages fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                            <span class="path3"></span>
-                            <span class="path4"></span>
-                            <span class="path5"></span>
-                        </i>
+                @permiso('ver_registro')
+                    <!--begin::Activities-->
+                    <div class="app-navbar-item ms-1 ms-md-4">
+                        <!--begin::Drawer toggle-->
+                        <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px"
+                            id="kt_activities_toggle">
+                            <i class="ki-duotone ki-messages fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                                <span class="path4"></span>
+                                <span class="path5"></span>
+                            </i>
+                        </div>
+                        <!--end::Drawer toggle-->
                     </div>
-                    <!--end::Drawer toggle-->
-                </div>
-                <!--end::Activities-->
+                    <!--end::Activities-->
+                @endpermiso
                 <!--begin::Theme mode-->
                 <div class="app-navbar-item ms-1 ms-md-4">
                     <!--begin::Menu toggle-->
@@ -302,19 +304,23 @@
                         <!--begin::Menu separator-->
                         <div class="separator my-2"></div>
                         <!--end::Menu separator-->
+                        @permiso('ver_perfil')
                         <!--begin::Menu item-->
                         <div class="menu-item px-5">
                             <a href="{{ route('profile.index') }}" class="menu-link px-5">Mi perfil</a>
                         </div>
                         <!--end::Menu item-->
+                        @endpermiso
                         <!--begin::Menu separator-->
                         <div class="separator my-2"></div>
                         <!--end::Menu separator-->
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5">
-                            <a href="{{ route('profile.setting') }}" class="menu-link px-5">Ajustes de cuennta</a>
-                        </div>
-                        <!--end::Menu item-->
+                        @permiso('editar_ajuste')
+                            <!--begin::Menu item-->
+                            <div class="menu-item px-5">
+                                <a href="{{ route('profile.setting') }}" class="menu-link px-5">Ajustes de cuennta</a>
+                            </div>
+                            <!--end::Menu item-->
+                        @endpermiso
                         <!--end::Menu item-->
                         <!--begin::Menu item-->
                         <div class="menu-item px-5">

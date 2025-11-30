@@ -115,7 +115,7 @@
                                             <!--begin::Actions-->
                                             <div class="d-flex justify-content-end">
                                                 <button type="reset" class="btn btn-light btn-active-light-primary fw-semibold me-2 px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="reset">Reiniciar</button>
-                                                <button type="submit" class="btn btn-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
+                                                <button type="submit" class="btn btn-light-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
                                             </div>
                                             <!--end::Actions-->
                                         </div>
@@ -174,6 +174,7 @@
                                 <div id="kt_datatable_example_buttons" class="d-none"></div>
                                 <!--end::Hide default export buttons-->
                                 <!--end::Filter-->
+                                @permiso('crear_venta')
                                 <!--begin::Add customer-->
                                 <a href="{{ route('sale.create') }}" type="button" class="btn btn-light-success">
                                     <i class="ki-duotone ki-add-item fs-2">
@@ -184,6 +185,7 @@
                                     Agregar
                                 </a>
                                 <!--end::Add customer-->
+                                @endpermiso
                             </div>
                             <!--end::Toolbar-->
 
@@ -276,40 +278,48 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_venta')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('sale.show', $sale->id_venta) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('sale.receipt', $sale->id_venta) }}"
                                                                 class="menu-link px-3">Exportar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @permiso('editar_venta')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('sale.edit', $sale->id_venta) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         @if ($sale->estado == 1)
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('sale.status', $sale->id_venta) }}"
-                                                                    class="menu-link px-3">Desactivar</a>
-                                                            </div>
+                                                            @permiso('editar_venta')
+                                                                <div class="menu-item px-3">
+                                                                    <a href="{{ route('sale.status', $sale->id_venta) }}"
+                                                                        class="menu-link px-3">Desactivar</a>
+                                                                </div>
+                                                            @endpermiso
                                                         @else
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('sale.status', $sale->id_venta) }}"
-                                                                    class="menu-link px-3">Activar</a>
-                                                            </div>
-                                                        <!--begin::Menu item-->
-                                                        <div class="menu-item px-3">
+                                                            @permiso('editar_venta')
+                                                                <div class="menu-item px-3">
+                                                                    <a href="{{ route('sale.status', $sale->id_venta) }}"
+                                                                        class="menu-link px-3">Activar</a>
+                                                                </div>
+                                                            <!--begin::Menu item-->
+                                                            @endpermiso
+                                                        {{-- <div class="menu-item px-3">
                                                             <a onclick="showSwalModule('{{ $sale->id_venta }}')"
                                                                 id="Id" class="menu-link px-3"
                                                                 data-kt-filter="delete_row">Eliminar</a>
-                                                        </div>
+                                                        </div> --}}
                                                         <!--end::Menu item-->
                                                         @endif
 
@@ -391,7 +401,7 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <script src="{{ asset('js/sale/sale.js') }}"></script>
-    <script>
+    {{-- <script>
         function showSwalModule(Id) {
             Swal.fire({
                 text: "¿Estás seguro de que deseas eliminar este registro?",
@@ -425,6 +435,6 @@
                 }
             });
         }
-    </script>
+    </script> --}}
     <!--end::Custom Javascript-->
 @endpush

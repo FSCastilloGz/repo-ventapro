@@ -204,7 +204,7 @@
 
 
                                 <!--end::Filter-->
-                                {{-- @permiso('crear_categoria') --}}
+                                @permiso('crear_categoria')
                                 <!--begin::Add customer-->
                                 <a href="{{ route('category.create') }}" type="button" class="btn btn-light-success">
                                         <i class="ki-duotone ki-add-item fs-2">
@@ -214,7 +214,7 @@
                                         </i> 
                                         Agregar
                                 </a>
-                                {{-- @endpermiso --}}
+                                @endpermiso
                                 <!--end::Add customer-->
                             </div>
                             <!--end::Toolbar-->
@@ -282,35 +282,46 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_categoria')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('category.show', $category->id_categoria) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
+                                                        @endpermiso
+
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
+                                                        @permiso('editar_categoria')
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('category.edit', $category->id_categoria) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
+                                                        @endpermiso
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         @if ($category->estado == '1')
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('category.status', $category->id_categoria) }}"
-                                                                    class="menu-link px-3">Desactivar</a>
-                                                            </div>
+                                                            @permiso('editar_categoria')
+                                                                <div class="menu-item px-3">
+                                                                    <a href="{{ route('category.status', $category->id_categoria) }}"
+                                                                        class="menu-link px-3">Desactivar</a>
+                                                                </div>
+                                                            @endpermiso
                                                         @else
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('category.status', $category->id_categoria) }}"
-                                                                    class="menu-link px-3">Activar</a>
-                                                            </div>
+                                                            @permiso('editar_categoria')
+                                                                <div class="menu-item px-3">
+                                                                    <a href="{{ route('category.status', $category->id_categoria) }}"
+                                                                        class="menu-link px-3">Activar</a>
+                                                                </div>
+                                                            @endpermiso
                                                             @if ($category->cantidad_productos == 0)
+                                                                @permiso('eliminar_categoria')
                                                                 <div class="menu-item px-3">
                                                                     <a onclick="showSwalModule('{{ $category->id_categoria }}')"
                                                                         id="Id" class="menu-link px-3"
                                                                         data-kt-filter="delete_row">Eliminar</a>
                                                                 </div>
+                                                                @endpermiso
                                                             @endif
                                                         @endif
                                                         <!--end::Menu item-->

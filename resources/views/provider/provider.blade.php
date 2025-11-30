@@ -116,7 +116,7 @@
                                             <!--begin::Actions-->
                                             <div class="d-flex justify-content-end">
                                                 <button type="reset" class="btn btn-light btn-active-light-primary fw-semibold me-2 px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="reset">Reiniciar</button>
-                                                <button type="submit" class="btn btn-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
+                                                <button type="submit" class="btn btn-light-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
                                             </div>
                                             <!--end::Actions-->
                                         </div>
@@ -176,7 +176,7 @@
                                 <!--begin::Hide default export buttons-->
                                 <div id="kt_datatable_example_buttons" class="d-none"></div>
                                 <!--end::Hide default export buttons-->
-
+                                @permiso('crear_proveedor')
                                 <!--begin::Menu wrapper-->
                                 <div>
                                     <!--begin::Toggle-->
@@ -213,6 +213,7 @@
                                     <!--end::Menu-->
                                 </div>
                                 <!--end::Dropdown wrapper-->
+                                @endpermiso
                             </div>
                             <!--end::Toolbar-->
                         </div>
@@ -349,41 +350,53 @@
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
                                                         <!--begin::Menu item-->
+                                                        @permiso('mostrar_proveedor')
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('provider.show', $provider->id_proveedor) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
+                                                        @endpermiso
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         @if ($provider->tipo_proveedor == 1)
+                                                        @permiso('editar_proveedor')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
                                                                     class="menu-link px-3">Editar</a>
                                                             </div>
+                                                        @endpermiso
                                                         @else
+                                                        @permiso('editar_proveedor')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
                                                                     class="menu-link px-3">Editar</a>
                                                             </div>
+                                                        @endpermiso
                                                         @endif
                                                         <!--end::Menu item-->
                                                         <!--begin::Menu item-->
                                                         @if ($provider->estado == '1')
+                                                        @permiso('editar_proveedor')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('provider.status', $provider->id_proveedor) }}"
                                                                     class="menu-link px-3">Desactivar</a>
                                                             </div>
+                                                        @endpermiso
                                                         @else
+                                                        @permiso('editar_proveedor')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('provider.status', $provider->id_proveedor) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
+                                                        @endpermiso
                                                             @if ($provider->cantidad_compras == 0)
+                                                            @permiso('eliminar_proveedor')
                                                                 <div class="menu-item px-3">
                                                                     <a onclick="showSwalModule('{{ $provider->id_proveedor }}')"
                                                                         id="Id" class="menu-link px-3"
                                                                         data-kt-filter="delete_row">Eliminar</a>
                                                                 </div>
+                                                            @endpermiso
                                                             @endif
                                                         @endif
                                                         <!--end::Menu item-->

@@ -160,6 +160,7 @@ License: For each use you must have a valid license purchased only from above li
         $records = DB::select('CALL sp_view_registro()');
 
     @endphp
+    @permiso('ver_registro')
     <!--begin::Activities drawer-->
     <div id="kt_activities" class="bg-body" data-kt-drawer="true" data-kt-drawer-name="activities"
         data-kt-drawer-activate="true" data-kt-drawer-overlay="true"
@@ -250,6 +251,7 @@ License: For each use you must have a valid license purchased only from above li
         </div>
     </div>
     <!--end::Activities drawer-->
+    @endpermiso
     <!--begin::Scrolltop-->
     <div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">
         <i class="ki-duotone ki-arrow-up">
@@ -312,450 +314,538 @@ License: For each use you must have a valid license purchased only from above li
                     category: 'Inicio',
                     image: null
                 },
-                {
-                    name: "POS",
-                    url: "{{ route('pos.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-handcart',
-                    paths: 0,
-                    category: 'Inicio',
-                    image: null
-                },
-                {
-                    name: "Perfil",
-                    url: "{{ route('profile.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-address-book',
-                    paths: 3,
-                    category: 'Inicio',
-                    image: null
-                },
-                {
-                    name: "Editar perfil",
-                    url: "{{ route('profile.setting') }}",
-                    description: 'Editar',
-                    icon: 'ki-message-edit',
-                    paths: 2,
-                    category: 'Inicio',
-                    image: null
-                },
-                {
-                    name: "Categorias",
-                    url: "{{ route('category.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-price-tag',
-                    paths: 3,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Crear categorias",
-                    url: "{{ route('category.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Productos",
-                    url: "{{ route('product.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-package',
-                    paths: 3,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Crear productos",
-                    url: "{{ route('product.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Marcas",
-                    url: "{{ route('brand.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-barcode',
-                    paths: 8,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Crear marcas",
-                    url: "{{ route('brand.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Presentaciones",
-                    url: "{{ route('presentation.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-lots-shopping',
-                    paths: 8,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Crear presentaciones",
-                    url: "{{ route('presentation.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Inventario',
-                    image: null
-                },
-                {
-                    name: "Proveedores",
-                    url: "{{ route('provider.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-truck',
-                    paths: 5,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Crear proveedores natural",
-                    url: "{{ route('provider.natural.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Crear proveedores legal",
-                    url: "{{ route('provider.legal.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Ordenes de compras",
-                    url: "{{ route('purchase.order.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-courier',
-                    paths: 3,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Crear ordenes de compras",
-                    url: "{{ route('purchase.order.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Compras",
-                    url: "{{ route('purchase.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-delivery-3',
-                    paths: 3,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Crear compras",
-                    url: "{{ route('purchase.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Compra',
-                    image: null
-                },
-                {
-                    name: "Clientes",
-                    url: "{{ route('customer.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-people',
-                    paths: 5,
-                    category: 'Venta',
-                    image: null
-                },
-                {
-                    name: "Crear clientes natural",
-                    url: "{{ route('customer.natural.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Venta',
-                    image: null
-                },
-                {
-                    name: "Crear clientes legal",
-                    url: "{{ route('customer.legal.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Venta',
-                    image: null
-                },
-                {
-                    name: "Ventas",
-                    url: "{{ route('sale.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-basket',
-                    paths: 4,
-                    category: 'Venta',
-                    image: null
-                },
-                {
-                    name: "Crear ventas",
-                    url: "{{ route('sale.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Venta',
-                    image: null
-                },
-                {
-                    name: "Cardex",
-                    url: "{{ route('kardex.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-arrow-right-left',
-                    paths: 2,
-                    category: 'Movimiento',
-                    image: null
-                },
-                {
-                    name: "Ajustes",
-                    url: "{{ route('setting.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-setting-2',
-                    paths: 2,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Empleados",
-                    url: "{{ route('employee.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-profile-user',
-                    paths: 4,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Crear empleados",
-                    url: "{{ route('employee.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Usuarios",
-                    url: "{{ route('user.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-user',
-                    paths: 2,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Crear usuario",
-                    url: "{{ route('user.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Roles",
-                    url: "{{ route('rol.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-user-tick',
-                    paths: 3,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Crear rol",
-                    url: "{{ route('rol.create') }}",
-                    description: 'Crear',
-                    icon: 'ki-add-item',
-                    paths: 3,
-                    category: 'Otro',
-                    image: null
-                },
-                {
-                    name: "Permisos",
-                    url: "{{ route('permission.index') }}",
-                    description: 'Ver',
-                    icon: 'ki-key',
-                    paths: 2,
-                    category: 'Otro',
-                    image: null
-                },
-                @foreach ($app_categories as $app_category)
+                @permiso('ver_pos')
                     {
-                        name: "{{ $app_category->nombre_categoria }}",
-                        url: "{{ route('category.edit', $app_category->id_categoria) }}",
-                        description: '{{ \Illuminate\Support\Str::limit($app_category->descripcion, 30) }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Categorias',
-                        image: '{{ asset('storage/' . $app_category->imagen) }}'
-                    },
-                @endforeach
-                @foreach ($app_products as $app_product)
-                    {
-                        name: "{{ $app_product->nombre_producto }}",
-                        url: "{{ route('product.edit', $app_product->id_producto) }}",
-                        description: '{{ $app_product->sku }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Productos',
-                        image: '{{ asset('storage/' . $app_product->imagen) }}'
-                    },
-                @endforeach
-                @foreach ($app_brands as $app_brand)
-                    {
-                        name: "{{ $app_brand->nombre_marca }}",
-                        url: "{{ route('brand.edit', $app_brand->id_marca) }}",
-                        description: '{{ \Illuminate\Support\Str::limit($app_brand->descripcion, 30) }}',
-                        icon: 'ki-pencil',
-                        paths: 2,
-                        category: 'Marcas',
+                        name: "POS",
+                        url: "{{ route('pos.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-handcart',
+                        paths: 0,
+                        category: 'Inicio',
                         image: null
                     },
-                @endforeach
-                @foreach ($app_presentations as $app_presentation)
+                @endpermiso
+                @permiso('ver_perfil')
                     {
-                        name: "{{ $app_presentation->unidad_medida }}",
-                        url: "{{ route('presentation.edit', $app_presentation->id_unidad_medida) }}",
-                        description: '{{ \Illuminate\Support\Str::limit($app_presentation->descripcion, 30) }}',
-                        icon: 'ki-pencil',
-                        paths: 2,
-                        category: 'Presentaciones',
+                        name: "Perfil",
+                        url: "{{ route('profile.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-address-book',
+                        paths: 3,
+                        category: 'Inicio',
                         image: null
                     },
-                @endforeach
-                @foreach ($app_providers as $app_provider)
-                    @if($app_provider->tipo_proveedor == 1)
-                        {
-                            name: "{{ $app_provider->nombre }}",
-                            url: "{{ route('provider.natural.edit', $app_provider->id_proveedor) }}",
-                            description: "{{ $app_provider->numero_documento }}",
-                            icon: null,
-                            paths: null,
-                            category: "Proveedores",
-                            image: "{{ asset('storage/' . $app_provider->pena_imagen) }}"
-                        },
-                    @else
-                        {
-                            name: "{{ $app_provider->nombre_comercial }}",
-                            url: "{{ route('provider.legal.edit', $app_provider->id_proveedor) }}",
-                            description: "{{ $app_provider->numero_documento }}",
-                            icon: null,
-                            paths: null,
-                            category: "Proveedores",
-                            image: "{{ asset('storage/' . $app_provider->peju_imagen) }}"
-                        },
-                    @endif
-                @endforeach
-                @foreach ($app_purchaseorders as $app_purchaseorder)
+                @endpermiso
+                @permiso('editar_perfil')
                     {
-                        name: "{{$app_purchaseorder->serie}}-{{ str_pad($app_purchaseorder->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
-                        url: "{{ route('purchase.order.edit', $app_purchaseorder->id_compra) }}",
-                        description: '{{ $app_purchaseorder->nombre_comprobante }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Ordenes de compras',
-                        image: '{{ asset('storage/' . $app_purchaseorder->imagen_visible) }}'
-                    },
-                @endforeach
-                @foreach ($app_purchases as $app_purchase)
-                    {
-                        name: "{{$app_purchase->serie}}-{{ str_pad($app_purchase->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
-                        url: "{{ route('purchase.order.edit', $app_purchase->id_compra) }}",
-                        description: '{{ $app_purchase->nombre_comprobante }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Compras',
-                        image: '{{ asset('storage/' . $app_purchase->imagen_visible) }}'
-                    },
-                @endforeach
-                @foreach ($app_customers as $app_customer)
-                    @if($app_customer->tipo_cliente == 1)
-                        {
-                            name: "{{ $app_customer->nombre }}",
-                            url: "{{ route('customer.natural.edit', $app_customer->id_cliente) }}",
-                            description: "{{ $app_customer->numero_documento }}",
-                            icon: null,
-                            paths: null,
-                            category: "Clientes",
-                            image: "{{ asset('storage/' . $app_customer->pena_imagen) }}"
-                        },
-                    @else
-                        {
-                            name: "{{ $app_customer->nombre_comercial }}",
-                            url: "{{ route('customer.legal.edit', $app_customer->id_cliente) }}",
-                            description: "{{ $app_customer->numero_documento }}",
-                            icon: null,
-                            paths: null,
-                            category: "Clientes",
-                            image: "{{ asset('storage/' . $app_customer->peju_imagen) }}"
-                        },
-                    @endif
-                @endforeach
-                @foreach ($app_sales as $app_sale)
-                    {
-                        name: "{{$app_sale->serie}}-{{ str_pad($app_sale->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
-                        url: "{{ route('sale.edit', $app_sale->id_venta) }}",
-                        description: '{{ $app_sale->nombre_comprobante }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Ventas',
-                        image: '{{ asset('storage/' . $app_sale->imagen_visible) }}'
-                    },
-                @endforeach
-                @foreach ($app_employees as $app_employee)
-                    {
-                        name: "{{ $app_employee->nombre }}",
-                        url: "{{ route('employee.edit', $app_employee->id_empleado) }}",
-                        description: '{{ $app_employee->numero_documento }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Empleados',
-                        image: '{{ asset('storage/' . $app_employee->pena_imagen) }}'
-                    },
-                @endforeach
-                @foreach ($app_users as $app_user)
-                    {
-                        name: "{{ $app_user->usuario }}",
-                        url: "{{ route('employee.edit', $app_user->id_usuario) }}",
-                        description: '{{ $app_user->nombre_rol_usuario }}',
-                        icon: null,
-                        paths: null,
-                        category: 'Usuarios',
-                        image: '{{ asset('storage/' . $app_user->pena_imagen) }}'
-                    },
-                @endforeach
-                @foreach ($app_roles as $app_rol)
-                    {
-                        name: "{{ $app_rol->nombre_rol_usuario }}",
-                        url: "{{ route('employee.edit', $app_rol->id_rol_usuario) }}",
+                        name: "Editar perfil",
+                        url: "{{ route('profile.setting') }}",
                         description: 'Editar',
-                        icon: 'ki-pencil',
+                        icon: 'ki-message-edit',
                         paths: 2,
-                        category: 'Roles',
+                        category: 'Inicio',
                         image: null
                     },
-                @endforeach
+                @endpermiso
+                @permiso('ver_categoria')
+                    {
+                        name: "Categorias",
+                        url: "{{ route('category.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-price-tag',
+                        paths: 3,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_categoria')
+                    {
+                        name: "Crear categorias",
+                        url: "{{ route('category.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_producto')
+                    {
+                        name: "Productos",
+                        url: "{{ route('product.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-package',
+                        paths: 3,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_producto')
+                    {
+                        name: "Crear productos",
+                        url: "{{ route('product.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_marca')
+                    {
+                        name: "Marcas",
+                        url: "{{ route('brand.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-barcode',
+                        paths: 8,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_marca')
+                    {
+                        name: "Crear marcas",
+                        url: "{{ route('brand.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_presentacion')
+                    {
+                        name: "Presentaciones",
+                        url: "{{ route('presentation.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-lots-shopping',
+                        paths: 8,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_presentacion')
+                    {
+                        name: "Crear presentaciones",
+                        url: "{{ route('presentation.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Inventario',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_proveedor')
+                    {
+                        name: "Proveedores",
+                        url: "{{ route('provider.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-truck',
+                        paths: 5,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_proveedor_natural')
+                    {
+                        name: "Crear proveedores natural",
+                        url: "{{ route('provider.natural.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_proveedor_legal')
+                    {
+                        name: "Crear proveedores legal",
+                        url: "{{ route('provider.legal.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_orden_compra')
+                    {
+                        name: "Ordenes de compras",
+                        url: "{{ route('purchase.order.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-courier',
+                        paths: 3,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_orden_compra')
+                    {
+                        name: "Crear ordenes de compras",
+                        url: "{{ route('purchase.order.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_compra')
+                    {
+                        name: "Compras",
+                        url: "{{ route('purchase.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-delivery-3',
+                        paths: 3,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_compra')
+                    {
+                        name: "Crear compras",
+                        url: "{{ route('purchase.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Compra',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_cliente')
+                    {
+                        name: "Clientes",
+                        url: "{{ route('customer.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-people',
+                        paths: 5,
+                        category: 'Venta',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_cliente_natural')
+                    {
+                        name: "Crear clientes natural",
+                        url: "{{ route('customer.natural.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Venta',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_cliente_legal')
+                    {
+                        name: "Crear clientes legal",
+                        url: "{{ route('customer.legal.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Venta',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_venta')
+                    {
+                        name: "Ventas",
+                        url: "{{ route('sale.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-basket',
+                        paths: 4,
+                        category: 'Venta',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_venta')
+                    {
+                        name: "Crear ventas",
+                        url: "{{ route('sale.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Venta',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_cardex')
+                    {
+                        name: "Cardex",
+                        url: "{{ route('kardex.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-arrow-right-left',
+                        paths: 2,
+                        category: 'Movimiento',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_ajuste')
+                    {
+                        name: "Ajustes",
+                        url: "{{ route('setting.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-setting-2',
+                        paths: 2,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_empleado')
+                    {
+                        name: "Empleados",
+                        url: "{{ route('employee.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-profile-user',
+                        paths: 4,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_empleado')
+                    {
+                        name: "Crear empleados",
+                        url: "{{ route('employee.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_usuario')
+                    {
+                        name: "Usuarios",
+                        url: "{{ route('user.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-user',
+                        paths: 2,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_usuario')
+                    {
+                        name: "Crear usuario",
+                        url: "{{ route('user.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_rol')
+                    {
+                        name: "Roles",
+                        url: "{{ route('rol.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-user-tick',
+                        paths: 3,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('crear_rol')
+                    {
+                        name: "Crear rol",
+                        url: "{{ route('rol.create') }}",
+                        description: 'Crear',
+                        icon: 'ki-add-item',
+                        paths: 3,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('ver_permiso')
+                    {
+                        name: "Permisos",
+                        url: "{{ route('permission.index') }}",
+                        description: 'Ver',
+                        icon: 'ki-key',
+                        paths: 2,
+                        category: 'Otro',
+                        image: null
+                    },
+                @endpermiso
+                @permiso('editar_categoria')
+                    @foreach ($app_categories as $app_category)
+                        {
+                            name: "{{ $app_category->nombre_categoria }}",
+                            url: "{{ route('category.edit', $app_category->id_categoria) }}",
+                            description: '{{ \Illuminate\Support\Str::limit($app_category->descripcion, 30) }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Categorias',
+                            image: '{{ asset('storage/' . $app_category->imagen) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_producto')
+                    @foreach ($app_products as $app_product)
+                        {
+                            name: "{{ $app_product->nombre_producto }}",
+                            url: "{{ route('product.edit', $app_product->id_producto) }}",
+                            description: '{{ $app_product->sku }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Productos',
+                            image: '{{ asset('storage/' . $app_product->imagen) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_marca')
+                    @foreach ($app_brands as $app_brand)
+                        {
+                            name: "{{ $app_brand->nombre_marca }}",
+                            url: "{{ route('brand.edit', $app_brand->id_marca) }}",
+                            description: '{{ \Illuminate\Support\Str::limit($app_brand->descripcion, 30) }}',
+                            icon: 'ki-pencil',
+                            paths: 2,
+                            category: 'Marcas',
+                            image: null
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_presentacion')
+                    @foreach ($app_presentations as $app_presentation)
+                        {
+                            name: "{{ $app_presentation->unidad_medida }}",
+                            url: "{{ route('presentation.edit', $app_presentation->id_unidad_medida) }}",
+                            description: '{{ \Illuminate\Support\Str::limit($app_presentation->descripcion, 30) }}',
+                            icon: 'ki-pencil',
+                            paths: 2,
+                            category: 'Presentaciones',
+                            image: null
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_proveedor')
+                    @foreach ($app_providers as $app_provider)
+                        @if($app_provider->tipo_proveedor == 1)
+                            {
+                                name: "{{ $app_provider->nombre }}",
+                                url: "{{ route('provider.natural.edit', $app_provider->id_proveedor) }}",
+                                description: "{{ $app_provider->numero_documento }}",
+                                icon: null,
+                                paths: null,
+                                category: "Proveedores",
+                                image: "{{ asset('storage/' . $app_provider->pena_imagen) }}"
+                            },
+                        @else
+                            {
+                                name: "{{ $app_provider->nombre_comercial }}",
+                                url: "{{ route('provider.legal.edit', $app_provider->id_proveedor) }}",
+                                description: "{{ $app_provider->numero_documento }}",
+                                icon: null,
+                                paths: null,
+                                category: "Proveedores",
+                                image: "{{ asset('storage/' . $app_provider->peju_imagen) }}"
+                            },
+                        @endif
+                    @endforeach
+                @endpermiso
+                @permiso('editar_orden_compra')
+                    @foreach ($app_purchaseorders as $app_purchaseorder)
+                        {
+                            name: "{{$app_purchaseorder->serie}}-{{ str_pad($app_purchaseorder->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
+                            url: "{{ route('purchase.order.edit', $app_purchaseorder->id_compra) }}",
+                            description: '{{ $app_purchaseorder->nombre_comprobante }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Ordenes de compras',
+                            image: '{{ asset('storage/' . $app_purchaseorder->imagen_visible) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_compra')
+                    @foreach ($app_purchases as $app_purchase)
+                        {
+                            name: "{{$app_purchase->serie}}-{{ str_pad($app_purchase->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
+                            url: "{{ route('purchase.order.edit', $app_purchase->id_compra) }}",
+                            description: '{{ $app_purchase->nombre_comprobante }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Compras',
+                            image: '{{ asset('storage/' . $app_purchase->imagen_visible) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_cliente')
+                    @foreach ($app_customers as $app_customer)
+                        @if($app_customer->tipo_cliente == 1)
+                            {
+                                name: "{{ $app_customer->nombre }}",
+                                url: "{{ route('customer.natural.edit', $app_customer->id_cliente) }}",
+                                description: "{{ $app_customer->numero_documento }}",
+                                icon: null,
+                                paths: null,
+                                category: "Clientes",
+                                image: "{{ asset('storage/' . $app_customer->pena_imagen) }}"
+                            },
+                        @else
+                            {
+                                name: "{{ $app_customer->nombre_comercial }}",
+                                url: "{{ route('customer.legal.edit', $app_customer->id_cliente) }}",
+                                description: "{{ $app_customer->numero_documento }}",
+                                icon: null,
+                                paths: null,
+                                category: "Clientes",
+                                image: "{{ asset('storage/' . $app_customer->peju_imagen) }}"
+                            },
+                        @endif
+                    @endforeach
+                @endpermiso
+                @permiso('editar_venta')
+                    @foreach ($app_sales as $app_sale)
+                        {
+                            name: "{{$app_sale->serie}}-{{ str_pad($app_sale->numero_comprobante, 7, '0', STR_PAD_LEFT) }}",
+                            url: "{{ route('sale.edit', $app_sale->id_venta) }}",
+                            description: '{{ $app_sale->nombre_comprobante }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Ventas',
+                            image: '{{ asset('storage/' . $app_sale->imagen_visible) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_empleado')
+                    @foreach ($app_employees as $app_employee)
+                        {
+                            name: "{{ $app_employee->nombre }}",
+                            url: "{{ route('employee.edit', $app_employee->id_empleado) }}",
+                            description: '{{ $app_employee->numero_documento }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Empleados',
+                            image: '{{ asset('storage/' . $app_employee->pena_imagen) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_usuario')
+                    @foreach ($app_users as $app_user)
+                        {
+                            name: "{{ $app_user->usuario }}",
+                            url: "{{ route('employee.edit', $app_user->id_usuario) }}",
+                            description: '{{ $app_user->nombre_rol_usuario }}',
+                            icon: null,
+                            paths: null,
+                            category: 'Usuarios',
+                            image: '{{ asset('storage/' . $app_user->pena_imagen) }}'
+                        },
+                    @endforeach
+                @endpermiso
+                @permiso('editar_rol')
+                    @foreach ($app_roles as $app_rol)
+                        {
+                            name: "{{ $app_rol->nombre_rol_usuario }}",
+                            url: "{{ route('employee.edit', $app_rol->id_rol_usuario) }}",
+                            description: 'Editar',
+                            icon: 'ki-pencil',
+                            paths: 2,
+                            category: 'Roles',
+                            image: null
+                        },
+                    @endforeach
+                @endpermiso
             ];
             var handleSearchProcess = function(event) {
                 const query = event.inputElement.value.trim().toLowerCase();

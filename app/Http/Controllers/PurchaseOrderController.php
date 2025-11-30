@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Session;
 
 class PurchaseOrderController extends Controller
 {
@@ -132,7 +133,15 @@ class PurchaseOrderController extends Controller
                 3,
             ]);
 
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_orden_compra')) {
             return redirect()->route('purchase.order.index')->with('Success', 'Orden de compra creada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Orden de compra creada correctamente.');
+            }
+
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
         } catch (\Exception $e) {
@@ -390,8 +399,14 @@ class PurchaseOrderController extends Controller
             'ki-pencil',
             2,
         ]);
+        $usuario = Session::get('usu');
 
+        if ($usuario && $usuario->hasPermiso('ver_orden_compra')) {
         return redirect()->route('purchase.order.index')->with('Success', 'Orden de compra actualizada correctamente.');
+        }
+        else {
+            return redirect()->route('dashboard.index')->with('Success', 'Orden de compra actualizada correctamente.');
+        }
     } catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->back()->withErrors($e->validator)->withInput();
     } catch (\Exception $e) {

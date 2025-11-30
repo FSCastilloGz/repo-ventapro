@@ -198,7 +198,7 @@
                                 </div>
                                 <div id="kt_datatable_example_buttons" class="d-none"></div>
 
-
+                                @permiso('crear_presentacion')
                                 <!--begin::Add customer-->
                                 <a href="{{ route('presentation.create') }}" type="button"
                                     class="btn btn-light-success">
@@ -210,6 +210,7 @@
                                     Agregar
                                 </a>
                                 <!--end::Add customer-->
+                                @endpermiso
                             </div>
                             <!--end::Toolbar-->
 
@@ -289,35 +290,45 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_presentacion')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('presentation.show', $presentation->id_unidad_medida) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
+                                                        @permiso('editar_presentacion')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('presentation.edit', $presentation->id_unidad_medida) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         <!--begin::Menu item-->
                                                         @if ($presentation->estado == '1')
+                                                        @permiso('editar_presentacion')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('presentation.status', $presentation->id_unidad_medida) }}"
                                                                     class="menu-link px-3">Desactivar</a>
                                                             </div>
+                                                        @endpermiso
                                                         @else
+                                                        @permiso('editar_presentacion')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('presentation.status', $presentation->id_unidad_medida) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
+                                                        @endpermiso
                                                             @if ($presentation->cantidad_productos == 0)
+                                                            @permiso('eliminar_presentacion')
                                                                 <div class="menu-item px-3">
                                                                     <a onclick="showSwalModule('{{ $presentation->id_unidad_medida }}')"
                                                                         id="Id" class="menu-link px-3"
                                                                         data-kt-filter="delete_row">Eliminar</a>
                                                                 </div>
+                                                            @endpermiso
                                                             @endif
                                                         @endif
                                                         <!--end::Menu item-->

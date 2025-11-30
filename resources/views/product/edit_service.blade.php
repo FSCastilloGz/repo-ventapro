@@ -272,12 +272,6 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('category.create') }}" class="btn btn-light-success btn-sm">
-                                        <i class="ki-duotone ki-add-item fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                            <span class="path3"></span>
-                                        </i>Crear una nueva categoría</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -314,13 +308,6 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('brand.create') }}" class="btn btn-light-success btn-sm">
-                                        <i class="ki-duotone ki-add-item fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                            <span class="path3"></span>
-                                        </i>
-                                        Crear una nueva marca</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->
@@ -358,12 +345,6 @@
                                     <!--end::Description-->
                                     <!--end::Input group-->
                                     <!--begin::Button-->
-                                    <a href="{{ route('presentation.create') }}" class="btn btn-light-success btn-sm">
-                                        <i class="ki-duotone ki-add-item fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                            <span class="path3"></span>
-                                        </i>Crear una nueva presentacion</a>
                                     <!--end::Button-->
                                 </div>
                                 <!--end::Card body-->

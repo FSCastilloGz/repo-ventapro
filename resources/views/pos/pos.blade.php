@@ -35,13 +35,17 @@
                     <!--end::Page title-->
                     <!--begin::Actions-->
                     <div class="d-flex align-items-center gap-2 gap-lg-3">
+                        @permiso('ver_orden_compra')
                         <!--begin::Secondary button-->
                         <a href="{{ route('purchase.order.index') }}" class="btn btn-sm fw-bold btn-secondary">Órdenes
                             recientes</a>
                         <!--end::Secondary button-->
+                        @endpermiso
                         <!--begin::Primary button-->
+                        @permiso('crear_producto')
                         <a href="{{ route('product.create') }}" class="btn btn-sm fw-bold btn-light-success">Nuevo
                             Producto</a>
+                        @endpermiso
                         <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->

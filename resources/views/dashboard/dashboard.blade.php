@@ -37,11 +37,14 @@
                     <!--begin::Actions-->
                     <div class="d-flex align-items-center gap-2 gap-lg-3">
                         <!--begin::Secondary button-->
+                        @permiso('ver_venta')
                         <a href="{{ route('sale.index') }}" class="btn btn-sm fw-bold btn-secondary">Administrar Ventas</a>
+                        @endpermiso
                         <!--end::Secondary button-->
                         <!--begin::Primary button-->
-                        <a href="{{ route('product.create') }}" class="btn btn-sm fw-bold btn-light-success">Agregar
-                            Producto</a>
+                        @permiso('crear_producto')
+                        <a href="{{ route('product.create') }}" class="btn btn-sm fw-bold btn-light-success">Agregar Producto</a>
+                        @endpermiso
                         <!--end::Primary button-->
                     </div>
                     <!--end::Actions-->
@@ -92,19 +95,19 @@
                                 <!--end::Header-->
 
                                 <!--begin::Card footer-->
-                                <div class="card-footer d-flex align-items-center justify-content-between">
-                                    <a href="{{ route('customer.index') }}"
-                                        class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-primary">
-                                        <i class="ki-duotone ki-eye fs-5 me-1">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Ver más
-                                    </a>
-                                    <div class="text-gray-700">
-                                        <i class="fas fa-angle-right fs-5"></i>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                        @permiso('ver_cliente')
+                                            <a href="{{ route('customer.index') }}" class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-primary">
+                                                <i class="ki-duotone ki-eye fs-5 me-1"></i>
+                                                Ver más
+                                            </a>
+                                            <div class="text-gray-700">
+                                                <i class="fas fa-angle-right fs-5"></i>
+                                            </div>
+                                        @else
+                                            <span class="text-muted fs-6">Sin acceso</span>
+                                        @endpermiso
                                     </div>
-                                </div>
                                 <!--end::Card footer-->
                             </div>
                             <!--end::Card widget 4-->
@@ -146,6 +149,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_compra')
                                     <a href="{{ route('purchase.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-info">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -157,6 +161,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -200,6 +207,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_categoria')
                                     <a href="{{ route('category.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-dark">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -211,6 +219,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -260,6 +271,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_marca')
                                     <a href="{{ route('brand.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-warning">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -271,6 +283,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -322,6 +337,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_proveedor')
                                     <a href="{{ route('provider.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-danger">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -333,6 +349,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -378,6 +397,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_venta')
                                     <a href="{{ route('sale.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-warning">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -389,6 +409,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -432,6 +455,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_producto')
                                     <a href="{{ route('product.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-success">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -443,6 +467,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -491,6 +518,7 @@
 
                                 <!--begin::Card footer-->
                                 <div class="card-footer d-flex align-items-center justify-content-between">
+                                    @permiso('ver_presentacion')
                                     <a href="{{ route('presentation.index') }}"
                                         class="text-gray-700 fw-semibold fs-6 d-flex align-items-center text-hover-primary">
                                         <i class="ki-duotone ki-eye fs-5 me-1">
@@ -502,6 +530,9 @@
                                     <div class="text-gray-700">
                                         <i class="fas fa-angle-right fs-5"></i>
                                     </div>
+                                    @else
+                                    <span class="text-muted fs-6">Sin acceso</span>
+                                    @endpermiso
                                 </div>
                                 <!--end::Card footer-->
                             </div>
@@ -689,8 +720,7 @@
                                                                 class="w-50px" alt="">
                                                             @else
                                                             <div class="symbol w-50px symbol-50px overflow-hidden me-3">
-                                                                <a
-                                                                    href="{{ route('product.edit', $producto->id_producto) }}">
+                                                                <a @permiso('editar_producto') href="{{ route('product.edit', $producto->id_producto) }}" @endpermiso>
                                                                     <div
                                                                         class="symbol-label fs-3 bg-light-danger text-danger">
                                                                         {{ substr($producto->nombre_producto, 0, 1) }} </div>
@@ -700,7 +730,10 @@
                                                             @endif
                                                         </td>
                                                         <td class="ps-0">
-                                                            <a href="{{ route('product.edit', $producto->id_producto) }}"
+                                                            <a 
+                                                            @permiso('editar_producto')
+                                                            href="{{ route('product.edit', $producto->id_producto) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6 text-start pe-0">
                                                                 {{ $producto->nombre_producto }}
                                                             </a>
@@ -789,8 +822,9 @@
                                             </div>
                                             <!--end::Status-->
                                             <!--begin::Search-->
-                                            <a href="{{ route('product.index') }}" class="btn btn-light-info btn-sm">Ver
-                                                el stock</a>
+                                            @permiso('ver_producto')
+                                            <a href="{{ route('product.index') }}" class="btn btn-light-info btn-sm">Ver el stock</a>
+                                            @endpermiso
                                             <!--end::Search-->
                                         </div>
                                         <!--begin::Filters-->
@@ -824,7 +858,7 @@
                                                 @foreach ($productos as $producto)
                                                     <tr>
                                                         <td data-filter="{{ $producto->id_categoria }}">
-                                                            <a href="{{ route('product.edit', $producto->id_producto) }}"
+                                                            <a @permiso('editar_producto') href="{{ route('product.edit', $producto->id_producto) }}" @endpermiso
                                                                 class="text-gray-900 text-hover-primary">
                                                                 {{ $producto->nombre_producto }}
                                                             </a>

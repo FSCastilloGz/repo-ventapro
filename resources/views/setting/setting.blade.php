@@ -108,7 +108,12 @@
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
                                                 <input type="text" class="form-control form-control-solid" name="empresa"
-                                                    value="{{ $empresa }}" />
+                                                    value="{{ $empresa }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso
+                                                    />
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -125,7 +130,12 @@
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
                                                 <input type="text" class="form-control form-control-solid"
-                                                    name="propietario" value="{{ $propietario }}" />
+                                                    name="propietario" value="{{ $propietario }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso
+                                                    />
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -142,7 +152,12 @@
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
                                                 <input type="text" class="form-control form-control-solid" name="ruc"
-                                                    value="{{ $ruc }}" />
+                                                    value="{{ $ruc }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso
+                                                    />
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -158,7 +173,12 @@
                                             </div>
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
-                                                <textarea class="form-control form-control-solid" name="direccion">{{ $direccion }}</textarea>
+                                                <textarea class="form-control form-control-solid" name="direccion"
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso
+                                                >{{ $direccion }}</textarea>
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -175,7 +195,11 @@
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
                                                 <input type="text" class="form-control form-control-solid"
-                                                    name="porcentaje" value="{{ $porcentaje }}" />
+                                                    name="porcentaje" value="{{ $porcentaje }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso/>
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -192,7 +216,11 @@
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
                                                 <input type="email" class="form-control form-control-solid"
-                                                    name="correo" value="{{ $correo }}" />
+                                                    name="correo" value="{{ $correo }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso/>
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -209,7 +237,11 @@
                                             <div class="col-md-9">
                                                 <!--begin::Input-->
                                                 <input type="text" class="form-control form-control-solid"
-                                                    name="telefono" value="{{ $telefono }}" />
+                                                    name="telefono" value="{{ $telefono }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso/>
                                                 <!--end::Input-->
                                             </div>
                                         </div>
@@ -239,7 +271,12 @@
                                                 <div class="col-md-9">
                                                     <!--begin::Input-->
                                                     <input type="text" class="form-control form-control-solid"
-                                                        name="orden_compra_serie" value="{{ $orden_compra_serie }}" />
+                                                        name="orden_compra_serie" value="{{ $orden_compra_serie }}" 
+                                                    @permiso('editar_ajuste')
+                                                    @else
+                                                        readonly
+                                                    @endpermiso
+                                                        />
                                                     <!--end::Input-->
                                                 </div>
                                             </div>
@@ -256,7 +293,12 @@
                                                 <div class="col-md-9">
                                                     <!--begin::Input-->
                                                     <input type="text" class="form-control form-control-solid"
-                                                        name="orden_compra_numero" value="{{ $orden_compra_numero }}" />
+                                                        name="orden_compra_numero" value="{{ $orden_compra_numero }}" 
+                                                        @permiso('editar_ajuste')
+                                                        @else
+                                                            readonly
+                                                        @endpermiso
+                                                        />
                                                     <!--end::Input-->
                                                 </div>
                                             </div>
@@ -276,7 +318,12 @@
                                                         <div class="form-check form-check-custom form-check-solid me-5">
                                                             <input class="form-check-input" type="radio" value="1"
                                                                 name="orden_compra_igv" id="category_product_count_yes"
-                                                                {{ $orden_compra_igv == 1 ? 'checked' : '' }}>
+                                                                {{ $orden_compra_igv == 1 ? 'checked' : '' }}
+                                                            @permiso('editar_ajuste')
+                                                            @else
+                                                                disabled
+                                                            @endpermiso
+                                                                >
                                                             <label class="form-check-label"
                                                                 for="category_product_count_yes">
                                                                 Sí
@@ -286,7 +333,12 @@
                                                         <div class="form-check form-check-custom form-check-solid">
                                                             <input class="form-check-input" type="radio" value="0"
                                                                 name="orden_compra_igv" id="category_product_count_no"
-                                                                {{ $orden_compra_igv == 0 ? 'checked' : '' }}>
+                                                                {{ $orden_compra_igv == 0 ? 'checked' : '' }}
+                                                                @permiso('editar_ajuste')
+                                                                @else
+                                                                    disabled
+                                                                @endpermiso
+                                                                >
                                                             <label class="form-check-label"
                                                                 for="category_product_count_no">
                                                                 no
@@ -315,7 +367,12 @@
                                                 <div class="col-md-9">
                                                     <!--begin::Input-->
                                                     <input type="text" class="form-control form-control-solid"
-                                                        name="compra_serie" value="{{ $compra_serie }}" />
+                                                        name="compra_serie" value="{{ $compra_serie }}" 
+                                                        @permiso('editar_ajuste')
+                                                        @else
+                                                            readonly
+                                                        @endpermiso
+                                                        />
                                                     <!--end::Input-->
                                                 </div>
                                             </div>
@@ -332,7 +389,12 @@
                                                 <div class="col-md-9">
                                                     <!--begin::Input-->
                                                     <input type="text" class="form-control form-control-solid"
-                                                        name="compra_numero" value="{{ $compra_numero }}" />
+                                                        name="compra_numero" value="{{ $compra_numero }}" 
+                                                        @permiso('editar_ajuste')
+                                                        @else
+                                                            readonly
+                                                        @endpermiso
+                                                        />
                                                     <!--end::Input-->
                                                 </div>
                                             </div>
@@ -352,7 +414,12 @@
                                                         <div class="form-check form-check-custom form-check-solid me-5">
                                                             <input class="form-check-input" type="radio" value="1"
                                                                 name="compra_igv" id="compra_igv_yes"
-                                                                {{ $compra_igv == 1 ? 'checked' : '' }}>
+                                                                {{ $compra_igv == 1 ? 'checked' : '' }}
+                                                                @permiso('editar_ajuste')
+                                                                @else
+                                                                    disabled
+                                                                @endpermiso
+                                                                >
                                                             <label class="form-check-label" for="compra_igv_yes">
                                                                 Sí
                                                             </label>
@@ -361,7 +428,12 @@
                                                         <div class="form-check form-check-custom form-check-solid">
                                                             <input class="form-check-input" type="radio" value="0"
                                                                 name="compra_igv" id="compra_igv_no"
-                                                                {{ $compra_igv == 0 ? 'checked' : '' }}>
+                                                                {{ $compra_igv == 0 ? 'checked' : '' }}
+                                                                @permiso('editar_ajuste')
+                                                                @else
+                                                                    disabled
+                                                                @endpermiso
+                                                                >
                                                             <label class="form-check-label" for="compra_igv_no">
                                                                 no
                                                             </label>
@@ -389,7 +461,12 @@
                                                 <div class="col-md-9">
                                                     <!--begin::Input-->
                                                     <input type="text" class="form-control form-control-solid"
-                                                        name="venta_serie" value="{{ $venta_serie }}" />
+                                                        name="venta_serie" value="{{ $venta_serie }}" 
+                                                        @permiso('editar_ajuste')
+                                                        @else
+                                                            readonly
+                                                        @endpermiso
+                                                                />
                                                     <!--end::Input-->
                                                 </div>
                                             </div>
@@ -406,7 +483,12 @@
                                                 <div class="col-md-9">
                                                     <!--begin::Input-->
                                                     <input type="text" class="form-control form-control-solid"
-                                                        name="venta_numero" value="{{ $venta_numero }}" />
+                                                        name="venta_numero" value="{{ $venta_numero }}"
+                                                        @permiso('editar_ajuste')
+                                                        @else
+                                                            readonly
+                                                        @endpermiso
+                                                        />
                                                     <!--end::Input-->
                                                 </div>
                                             </div>
@@ -426,7 +508,12 @@
                                                         <div class="form-check form-check-custom form-check-solid me-5">
                                                             <input class="form-check-input" type="radio" value="1"
                                                                 name="venta_igv" id="venta_igv_yes"
-                                                                {{ $venta_igv == 1 ? 'checked' : '' }}>
+                                                                {{ $venta_igv == 1 ? 'checked' : '' }}
+                                                                @permiso('editar_ajuste')
+                                                                @else
+                                                                    disabled
+                                                                @endpermiso
+                                                                >
                                                             <label class="form-check-label" for="venta_igv_yes">
                                                                 Sí
                                                             </label>
@@ -435,7 +522,12 @@
                                                         <div class="form-check form-check-custom form-check-solid">
                                                             <input class="form-check-input" type="radio" value="0"
                                                                 name="venta_igv" id="venta_igv_no"
-                                                                {{ $venta_igv == 0 ? 'checked' : '' }}>
+                                                                {{ $venta_igv == 0 ? 'checked' : '' }}
+                                                                @permiso('editar_ajuste')
+                                                                @else
+                                                                    disabled
+                                                                @endpermiso
+                                                                >
                                                             <label class="form-check-label" for="venta_igv_no">
                                                                 no
                                                             </label>
@@ -456,7 +548,11 @@
                                                 <div class="col-md-9">
                                             <select class="form-select form-select-solid" data-control="select2"
                                                 data-placeholder="Seleccione una opción" name="payment_method"
-                                                data-allow-clear="true">
+                                                data-allow-clear="true" 
+                                                @permiso('editar_ajuste')
+                                                @else
+                                                    disabled
+                                                @endpermiso>
                                                 <option value=""></option>
                                                 @foreach ($paymentmethods as $paymentmethod)
                                                     <option value="{{ $paymentmethod->id_tipo_comprobante }}"
@@ -474,6 +570,7 @@
                                 </div>
                                 <!--end:::Tab content-->
                                 <div class="row mb-7">
+                                    @permiso('editar_ajuste')
                                     <div class="col-md-9 offset-md-3">
                                         <!--begin::Button-->
                                         <button type="submit" data-kt-ecommerce-settings-type="submit"
@@ -485,6 +582,7 @@
                                         </button>
                                         <!--end::Button-->
                                     </div>
+                                    @endpermiso
                                 </div>
 
                             </form>

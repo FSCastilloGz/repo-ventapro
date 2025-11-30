@@ -201,6 +201,7 @@
                                     <div id="kt_datatable_example_buttons" class="d-none"></div>
                                     <!--end::Hide default export buttons-->
                                     <!--end::Export-->
+                                    @permiso('crear_usuario')
                                     <!--begin::Add user-->
                                     <a href="{{ route('user.create') }}" type="button" class="btn btn-light-success">
                                         <i class="ki-duotone ki-add-item fs-2">
@@ -209,7 +210,9 @@
                                             <span class="path3"></span>
                                         </i>
                                         Agregar
-                                    </a> <!--end::Add user-->
+                                    </a> 
+                                    <!--end::Add user-->
+                                    @endpermiso
                                 </div>
                                 <!--end::Toolbar-->
                                 <!--begin::Group actions-->
@@ -295,36 +298,45 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_usuario')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('user.show', $user->id_usuario) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
+                                                        @permiso('editar_usuario')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('user.edit', $user->id_usuario) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         <!--begin::Menu item-->
                                                         @if ($user->estado_usuario == '1')
+                                                            @permiso('editar_usuario')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('user.status', $user->id_usuario) }}"
                                                                     class="menu-link px-3">Desactivar</a>
                                                             </div>
+                                                            @endpermiso
                                                         @else
+                                                            @permiso('editar_usuario')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('user.status', $user->id_usuario) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
+                                                            @endpermiso
                                                             @if ($user->cantidad_comprobante == 0)
-
+                                                                @permiso('eliminar_usuario')
                                                                 <div class="menu-item px-3">
                                                                     <a onclick="showSwalModule('{{ $user->id_usuario }}')"
                                                                         id="Id" class="menu-link px-3"
                                                                         data-kt-filter="delete_row">Eliminar</a>
                                                                 </div>
+                                                                @endpermiso
                                                             @endif
                                                         @endif
                                                         <!--end::Menu item-->

@@ -130,12 +130,13 @@
                                             <th class="text-center min-w-125px">Nombre</th>
                                             <th class="text-center min-w-250px">Asignado a</th>
                                             <th class="text-center min-w-125px">Fecha creada</th>
+                                            <th class="text-center min-w-125px">Comportamiento</th>
                                         </tr>
                                     </thead>
                                     <tbody class="fw-semibold text-gray-600">
                                         @foreach ($permissions as $permission)
                                             <tr>
-                                                <td class="text-center">{{ $permission->nombre_permiso }}</td>
+                                                <td class="text-center">{{ $permission->nombre }}</td>
                                                 <td class="text-center">
                                                     @if (isset($rolesPorPermiso[$permission->id_permiso]))
                                                         @foreach ($rolesPorPermiso[$permission->id_permiso] as $rol)
@@ -149,6 +150,33 @@
                                                 </td>
                                                 <td class="text-center">
                                                     {{ \Carbon\Carbon::parse($permission->creado_en)->translatedFormat('d M Y, h:i a') }}
+                                                </td>
+                                                                                                <td class="text-end">
+                                                    <a href="#"
+                                                        class="btn btn-sm btn-light btn-active-light-primary btn-flex btn-center"
+                                                        data-kt-menu-trigger="click"
+                                                        data-kt-menu-placement="bottom-end">Acciones
+                                                        <i class="ki-duotone ki-down fs-5 ms-1"></i></a>
+                                                    <!--begin::Menu-->
+                                                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
+                                                        data-kt-menu="true">
+                                                        <!--begin::Menu item-->
+                                                        @if ($permission->estado == '1')
+                                                                {{-- <div class="menu-item px-3">
+                                                                    <a href="{{ route('category.status', $category->id_categoria) }}"
+                                                                        class="menu-link px-3">Desactivar</a>
+                                                                </div> --}}
+                                                        @else
+                                                                {{-- <div class="menu-item px-3">
+                                                                    <a href="{{ route('category.status', $category->id_categoria) }}"
+                                                                        class="menu-link px-3">Activar</a>
+                                                                </div> --}}
+                                                        @endif
+                                                        <!--end::Menu item-->
+                                                    </div>
+                                                    <!--end::Menu-->
+                                                </td>
+
                                             </tr>
                                         @endforeach
                                     </tbody>

@@ -181,7 +181,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="45" name="permission[]" {{ in_array(45, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Editar
                                                                     </span>
@@ -218,7 +218,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="33" name="permission[]" {{ in_array(33, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -229,7 +229,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="19" name="permission[]" {{ in_array(19, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -240,7 +240,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="46" name="permission[]" {{ in_array(46, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -248,7 +248,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="59" name="permission[]" {{ in_array(59, $permisosAsignados) ? 'checked' : '' }}>
                                                                                     <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -285,7 +285,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="34" name="permission[]" {{ in_array(34, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -296,7 +296,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="20" name="permission[]" {{ in_array(20, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -307,7 +307,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="47" name="permission[]" {{ in_array(47, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -315,7 +315,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="60" name="permission[]" {{ in_array(60, $permisosAsignados) ? 'checked' : '' }}>
                                                                                     <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -352,7 +352,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="35" name="permission[]" {{ in_array(35, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -363,7 +363,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="21" name="permission[]" {{ in_array(21, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -374,7 +374,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="48" name="permission[]" {{ in_array(48, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -382,7 +382,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="61" name="permission[]" {{ in_array(61, $permisosAsignados) ? 'checked' : '' }}>
                                                                                     <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -419,7 +419,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="36" name="permission[]" {{ in_array(36, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -430,7 +430,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="22" name="permission[]" {{ in_array(22, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -441,7 +441,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="49" name="permission[]" {{ in_array(49, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -449,7 +449,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="62" name="permission[]" {{ in_array(62, $permisosAsignados) ? 'checked' : '' }}>
                                                                                     <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -486,7 +486,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="37" name="permission[]" {{ in_array(37, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -497,7 +497,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="23" name="permission[]" {{ in_array(23, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -508,7 +508,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="50" name="permission[]" {{ in_array(50, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -516,7 +516,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="63" name="permission[]" {{ in_array(63, $permisosAsignados) ? 'checked' : '' }}>
                                                                                     <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -553,7 +553,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="38" name="permission[]" {{ in_array(38, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -564,7 +564,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="24" name="permission[]" {{ in_array(24, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -575,18 +575,13 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="51" name="permission[]" {{ in_array(51, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
                                                                                 </label>
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
-                                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
-                                                                                    <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
                                                                 </label>
                                                                 <!--end::Checkbox-->
                                                             </div>
@@ -620,7 +615,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="39" name="permission[]" {{ in_array(39, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -631,7 +626,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="25" name="permission[]" {{ in_array(25, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -642,19 +637,14 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="52" name="permission[]" {{ in_array(52, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
                                                                                 </label>
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
-                                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
-                                                                                    <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
+
                                                                 <!--end::Checkbox-->
                                                             </div>
                                                             <!--end::Wrapper-->
@@ -687,7 +677,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="40" name="permission[]" {{ in_array(40, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -698,7 +688,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="26" name="permission[]" {{ in_array(26, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -709,7 +699,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="53" name="permission[]" {{ in_array(53, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -717,7 +707,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="64" name="permission[]" {{ in_array(64, $permisosAsignados) ? 'checked' : '' }}>
                                                                                     <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -754,7 +744,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="41" name="permission[]" {{ in_array(41, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -765,7 +755,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="27" name="permission[]" {{ in_array(27, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -776,19 +766,14 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="54" name="permission[]" {{ in_array(54, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
                                                                                 </label>
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
-                                                                                <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
-                                                                                    <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
+
                                                                 <!--end::Checkbox-->
                                                             </div>
                                                             <!--end::Wrapper-->
@@ -848,7 +833,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="55" name="permission[]" {{ in_array(55, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Editar
                                                                                     </span>
@@ -880,7 +865,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="42" name="permission[]" {{ in_array(42, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label">
                                                                                         Mostar
                                                                                     </span>
@@ -889,7 +874,7 @@
 
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="28" name="permission[]" {{ in_array(28, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label">
                                                                                         Crear
                                                                                     </span>
@@ -898,7 +883,7 @@
 
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="56" name="permission[]" {{ in_array(56, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
@@ -908,7 +893,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="65" name="permission[]" {{ in_array(65, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Eliminar
                                                                                     </span>
@@ -940,7 +925,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="43" name="permission[]" {{ in_array(43, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label">
                                                                                         Mostar
                                                                                     </span>
@@ -949,7 +934,7 @@
 
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="29" name="permission[]" {{ in_array(29, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label">
                                                                                         Crear
                                                                                     </span>
@@ -958,7 +943,7 @@
 
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="57" name="permission[]" {{ in_array(57, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
@@ -968,7 +953,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="66" name="permission[]" {{ in_array(66, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Eliminar
                                                                                     </span>
@@ -1000,7 +985,7 @@
                                                                                 <!--end::Checkbox-->
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="44" name="permission[]" {{ in_array(44, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label">
                                                                                         Mostar
                                                                                     </span>
@@ -1009,7 +994,7 @@
 
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="30" name="permission[]" {{ in_array(30, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label">
                                                                                         Crear
                                                                                     </span>
@@ -1018,7 +1003,7 @@
 
                                                                                 <!--begin::Checkbox-->
                                                                                 <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                    <input class="form-check-input" type="checkbox" value="" name="permission[]" >
+                                                                                    <input class="form-check-input" type="checkbox" value="58" name="permission[]" {{ in_array(58, $permisosAsignados) ? 'checked' : '' }} >
                                                                                     <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
@@ -1028,7 +1013,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="67" name="permission[]" {{ in_array(67, $permisosAsignados) ? 'checked' : '' }}>
                                                                     <span class="form-check-label" "="">
                                                                                         Eliminar
                                                                                     </span>

@@ -104,10 +104,12 @@
                                 </li>
                                 <!--end::Nav item-->
                                 <!--begin::Nav item-->
+                                @permiso('ver_ajuste')
                                 <li class="nav-item mt-2">
                                     <a class="nav-link text-active-primary ms-0 me-10 py-5"
                                         href="{{route('profile.setting')}}">Ajustes</a>
                                 </li>
+                                @endpermiso
                                 <!--end::Nav item-->
                             </ul>
                             <!--begin::Navs-->

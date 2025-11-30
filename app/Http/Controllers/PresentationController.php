@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class PresentationController extends Controller
 {
@@ -59,8 +60,15 @@ class PresentationController extends Controller
             'ki-add-item',
             3,
             ]);
+            $usuario = Session::get('usu');
 
-            return redirect()->route('presentation.index')->with('Success', 'Presentación creada correctamente.');
+            if ($usuario && $usuario->hasPermiso('ver_presentacion')) {
+                return redirect()->route('presentation.index')->with('Success', 'Presentación creada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Presentación creada correctamente.');
+            }
+
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('presentation.index')
                 ->withErrors($e->validator)
@@ -159,7 +167,14 @@ class PresentationController extends Controller
                 'ki-pencil',
                 2,
             ]);
-            return redirect()->route('presentation.index')->with('Success', 'Presentación actualizada correctamente.');
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_presentacion')) {
+                return redirect()->route('presentation.index')->with('Success', 'Presentación actualizada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Presentación actualizada correctamente.');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('presentation.index')
                 ->withErrors($e->validator)

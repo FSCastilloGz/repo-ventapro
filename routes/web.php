@@ -38,153 +38,150 @@ Route::middleware(['user'])->group(function () {
     
     // Rutas para el POS
     rutaConPermiso('ver_pos', '/pos', [PosController::class, 'index'], 'pos.index');
-    Route::post('/store-pos', [PosController::class, 'store'])->name('pos.store');
-    Route::get('/pos/{id}/receipt-pdf', [PosController::class, 'receiptPdf'])->name('pos.receipt');
+    rutaConPermiso('ver_pos', '/store-pos', [PosController::class, 'store'], 'pos.store', 'post');
+    rutaConPermiso('ver_pos', '/pos/{id}/receipt-pdf', [PosController::class, 'receiptPdf'], 'pos.receipt');
 
     // Rutas para el perfil
     rutaConPermiso('ver_perfil', '/account/overview', [ProfileController::class, 'index'], 'profile.index');
-    Route::get('/account/setting', [ProfileController::class, 'setting'])->name('profile.setting');
-    Route::post('/update-profile/{id}', [ProfileController::class, 'update'])->name('profile.update');
-    Route::post('/update-profile-user/{id}', [ProfileController::class, 'updateuser'])->name('profileuser.update');
-    Route::post('/update-profile-password/{id}', [ProfileController::class, 'updatepassword'])->name('profilepassword.update');
-
+    rutaConPermiso('editar_perfil', '/account/setting', [ProfileController::class, 'setting'], 'profile.setting');
+    rutaConPermiso('editar_perfil', '/update-profile/{id}', [ProfileController::class, 'update'], 'profile.update', 'post');
+    rutaConPermiso('editar_perfil', '/update-profile-user/{id}', [ProfileController::class, 'updateuser'], 'profileuser.update', 'post');
+    rutaConPermiso('editar_perfil', '/update-profile-password/{id}', [ProfileController::class, 'updatepassword'], 'profilepassword.update', 'post');
 
     // Rutas para la gestión de categorías
     rutaConPermiso('ver_categoria', '/categories', [CategoryController::class, 'index'], 'category.index');
-    Route::get('/show-category/{id}', [CategoryController::class, 'show'])->name('category.show');
-    Route::get('/edit-category/{id}', [CategoryController::class, 'edit'])->name('category.edit');
-    Route::post('/update-category/{id}', [CategoryController::class, 'update'])->name('category.update');
-    // Route::get('/create-category', [CategoryController::class, 'create'])->name('category.create');
-    Route::post('/store-category', [CategoryController::class, 'store'])->name('category.store');
-    Route::get('/delete-category/{id}', [CategoryController::class, 'destroy'])->name('category.delete');
-    Route::get('/status-category/{id}', [CategoryController::class, 'status'])->name('category.status');
+    rutaConPermiso('mostrar_categoria', '/show-category/{id}', [CategoryController::class, 'show'], 'category.show');
+    rutaConPermiso('editar_categoria', '/edit-category/{id}', [CategoryController::class, 'edit'], 'category.edit');
+    rutaConPermiso('editar_categoria', '/update-category/{id}', [CategoryController::class, 'update'], 'category.update', 'post');
     rutaConPermiso('crear_categoria', '/create-category', [CategoryController::class, 'create'], 'category.create');
-    // rutaConPermiso('Editar Categoría', '/edit-category/{id}', [CategoryController::class, 'edit'], 'category.edit');
+    rutaConPermiso('crear_categoria', '/store-category', [CategoryController::class, 'store'], 'category.store', 'post');
+    rutaConPermiso('eliminar_categoria', '/delete-category/{id}', [CategoryController::class, 'destroy'], 'category.delete');
+    rutaConPermiso('editar_categoria', '/status-category/{id}', [CategoryController::class, 'status'], 'category.status');
 
 
     // Rutas para la gestión de marcas
     rutaConPermiso('ver_marca', '/brands', [BrandController::class, 'index'], 'brand.index');
-    Route::get('/create-brand', [BrandController::class, 'create'])->name('brand.create');
-    Route::post('/store-brand', [BrandController::class, 'store'])->name('brand.store');
-    Route::get('/edit-brand/{id}', [BrandController::class, 'edit'])->name('brand.edit');
-    Route::post('/update-brand/{id}', [BrandController::class, 'update'])->name('brand.update');
-    Route::get('/delete-brand/{id}', [BrandController::class, 'destroy'])->name('brand.delete');
-    Route::get('/status-brand/{id}', [BrandController::class, 'status'])->name('brand.status');
-    Route::get('/show-brand/{id}', [BrandController::class, 'show'])->name('brand.show');
+    rutaConPermiso('crear_marca', '/create-brand', [BrandController::class, 'create'], 'brand.create');
+    rutaConPermiso('crear_marca', '/store-brand', [BrandController::class, 'store'], 'brand.store', 'post');
+    rutaConPermiso('editar_marca', '/edit-brand/{id}', [BrandController::class, 'edit'], 'brand.edit');
+    rutaConPermiso('editar_marca', '/update-brand/{id}', [BrandController::class, 'update'], 'brand.update', 'post');
+    rutaConPermiso('eliminar_marca', '/delete-brand/{id}', [BrandController::class, 'destroy'], 'brand.delete');
+    rutaConPermiso('editar_marca', '/status-brand/{id}', [BrandController::class, 'status'], 'brand.status');
+    rutaConPermiso('mostrar_marca', '/show-brand/{id}', [BrandController::class, 'show'], 'brand.show');
 
     // Rutas para la gestión de presentaciones
     rutaConPermiso('ver_presentacion', '/presentations', [PresentationController::class, 'index'], 'presentation.index');
-    Route::get('/create-presentation', [PresentationController::class, 'create'])->name('presentation.create');
-    Route::post('/store-presentation', [PresentationController::class, 'store'])->name('presentation.store');
-    Route::get('/edit-presentation/{id}', [PresentationController::class, 'edit'])->name('presentation.edit');
-    Route::post('/update-presentation/{id}', [PresentationController::class, 'update'])->name('presentation.update');
-    Route::get('/delete-presentation/{id}', [PresentationController::class, 'destroy'])->name('presentation.delete');
-    Route::get('/show-presentation/{id}', [PresentationController::class, 'show'])->name('presentation.show');
-    Route::get('/status-presentation/{id}', [PresentationController::class, 'status'])->name('presentation.status');
+    rutaConPermiso('crear_presentacion', '/create-presentation', [PresentationController::class, 'create'], 'presentation.create');
+    rutaConPermiso('crear_presentacion', '/store-presentation', [PresentationController::class, 'store'], 'presentation.store', 'post');
+    rutaConPermiso('editar_presentacion', '/edit-presentation/{id}', [PresentationController::class, 'edit'], 'presentation.edit');
+    rutaConPermiso('editar_presentacion', '/update-presentation/{id}', [PresentationController::class, 'update'], 'presentation.update', 'post');
+    rutaConPermiso('eliminar_presentacion', '/delete-presentation/{id}', [PresentationController::class, 'destroy'], 'presentation.delete');
+    rutaConPermiso('mostrar_presentacion', '/show-presentation/{id}', [PresentationController::class, 'show'], 'presentation.show');
+    rutaConPermiso('editar_presentacion', '/status-presentation/{id}', [PresentationController::class, 'status'], 'presentation.status');
 
     // Rutas para la gestion de productos
     rutaConPermiso('ver_producto', '/products', [ProductController::class, 'index'], 'product.index');
-    Route::get('/create-product', [ProductController::class, 'create'])->name('product.create');
-    Route::get('/create-service', [ProductController::class, 'create_service'])->name('service.create');
-    Route::post('/store-product', [ProductController::class, 'store'])->name('product.store');
-    Route::post('/store-service', [ProductController::class, 'store_service'])->name('service.store');
-    Route::get('/edit-product/{id}', [ProductController::class, 'edit'])->name('product.edit');
-    Route::post('/update-product/{id}', [ProductController::class, 'update'])->name('product.update');
-    Route::post('/update-service/{id}', [ProductController::class, 'update_service'])->name('service.update');
-    Route::get('/delete-product/{id}', [ProductController::class, 'destroy'])->name('product.delete');
-    Route::get('/show-product/{id}', [ProductController::class, 'show'])->name('product.show');
-    Route::get('/status-product/{id}', [ProductController::class, 'status'])->name('product.status');
+    rutaConPermiso('crear_producto', '/create-product', [ProductController::class, 'create'], 'product.create');
+    rutaConPermiso('crear_producto', '/create-service', [ProductController::class, 'create_service'], 'service.create');
+    rutaConPermiso('crear_producto', '/store-product', [ProductController::class, 'store'], 'product.store', 'post');
+    rutaConPermiso('crear_producto', '/store-service', [ProductController::class, 'store_service'], 'service.store', 'post');
+    rutaConPermiso('editar_producto', '/edit-product/{id}', [ProductController::class, 'edit'], 'product.edit');
+    rutaConPermiso('editar_producto', '/update-product/{id}', [ProductController::class, 'update'], 'product.update', 'post');
+    rutaConPermiso('editar_producto', '/update-service/{id}', [ProductController::class, 'update_service'], 'service.update', 'post');
+    rutaConPermiso('eliminar_producto', '/delete-product/{id}', [ProductController::class, 'destroy'], 'product.delete');
+    rutaConPermiso('mostrar_producto', '/show-product/{id}', [ProductController::class, 'show'], 'product.show');
+    rutaConPermiso('editar_producto', '/status-product/{id}', [ProductController::class, 'status'], 'product.status');
 
     // Rutas para la gestion de proveedores
     rutaConPermiso('ver_proveedor', '/providers', [ProviderController::class, 'index'], 'provider.index');
-    Route::get('/create-natural-provider', [ProviderController::class, 'create_natural'])->name('provider.natural.create');
-    Route::get('/create-legal-provider', [ProviderController::class, 'create_legal'])->name('provider.legal.create');
-    Route::post('/store-natural-provider', [ProviderController::class, 'store_natural'])->name('provider.natural.store');
-    Route::post('/store-legal-provider', [ProviderController::class, 'store_legal'])->name('provider.legal.store');
-    Route::get('/edit-natural-provider/{id}', [ProviderController::class, 'edit_natural'])->name('provider.natural.edit');
-    Route::get('/edit-legal-provider/{id}', [ProviderController::class, 'edit_legal'])->name('provider.legal.edit');
-    Route::post('/update-natural-provider/{id}', [ProviderController::class, 'update_natural'])->name('provider.natural.update');
-    Route::post('/update-legal-provider/{id}', [ProviderController::class, 'update_legal'])->name('provider.legal.update');
-    Route::get('/delete-provider/{id}', [ProviderController::class, 'destroy'])->name('provider.delete');
-    Route::get('/show-provider/{id}', [ProviderController::class, 'show'])->name('provider.show');
-    Route::get('/status-provider/{id}', [ProviderController::class, 'status'])->name('provider.status');
+    rutaConPermiso('crear_proveedor', '/create-natural-provider', [ProviderController::class, 'create_natural'], 'provider.natural.create');
+    rutaConPermiso('crear_proveedor', '/create-legal-provider', [ProviderController::class, 'create_legal'], 'provider.legal.create');
+    rutaConPermiso('crear_proveedor', '/store-natural-provider', [ProviderController::class, 'store_natural'], 'provider.natural.store', 'post');
+    rutaConPermiso('crear_proveedor', '/store-legal-provider', [ProviderController::class, 'store_legal'], 'provider.legal.store', 'post');
+    rutaConPermiso('editar_proveedor', '/edit-natural-provider/{id}', [ProviderController::class, 'edit_natural'], 'provider.natural.edit');
+    rutaConPermiso('editar_proveedor', '/edit-legal-provider/{id}', [ProviderController::class, 'edit_legal'], 'provider.legal.edit');
+    rutaConPermiso('editar_proveedor', '/update-natural-provider/{id}', [ProviderController::class, 'update_natural'], 'provider.natural.update', 'post');
+    rutaConPermiso('editar_proveedor', '/update-legal-provider/{id}', [ProviderController::class, 'update_legal'], 'provider.legal.update', 'post');
+    rutaConPermiso('eliminar_proveedor', '/delete-provider/{id}', [ProviderController::class, 'destroy'], 'provider.delete');
+    rutaConPermiso('mostrar_proveedor', '/show-provider/{id}', [ProviderController::class, 'show'], 'provider.show');
+    rutaConPermiso('editar_proveedor', '/status-provider/{id}', [ProviderController::class, 'status'], 'provider.status');
 
 
     // Rutas para la gestion de clientes
     rutaConPermiso('ver_cliente', '/customers', [CustomerController::class, 'index'], 'customer.index');
-    Route::get('/create-natural-customer', [CustomerController::class, 'create_natural'])->name('customer.natural.create');
-    Route::get('/create-legal-customer', [CustomerController::class, 'create_legal'])->name('customer.legal.create');
-    Route::post('/store-natural-customer', [CustomerController::class, 'store_natural'])->name('customer.natural.store');
-    Route::post('/store-legal-customer', [CustomerController::class, 'store_legal'])->name('customer.legal.store');
-    Route::get('/edit-natural-customer/{id}', [CustomerController::class, 'edit_natural'])->name('customer.natural.edit');
-    Route::get('/edit-legal-customer/{id}', [CustomerController::class, 'edit_legal'])->name('customer.legal.edit');
-    Route::post('/update-natural-customer/{id}', [CustomerController::class, 'update_natural'])->name('customer.natural.update');
-    Route::post('/update-legal-customer/{id}', [CustomerController::class, 'update_legal'])->name('customer.legal.update');
-    Route::get('/delete-customer/{id}', [CustomerController::class, 'destroy'])->name('customer.delete');
-    Route::get('/show-customer/{id}', [CustomerController::class, 'show'])->name('customer.show');
-    Route::get('/status-customer/{id}', [CustomerController::class, 'status'])->name('customer.status');
+    rutaConPermiso('crear_cliente', '/create-natural-customer', [CustomerController::class, 'create_natural'], 'customer.natural.create');
+    rutaConPermiso('crear_cliente', '/create-legal-customer', [CustomerController::class, 'create_legal'], 'customer.legal.create');
+    rutaConPermiso('crear_cliente', '/store-natural-customer', [CustomerController::class, 'store_natural'], 'customer.natural.store', 'post');
+    rutaConPermiso('crear_cliente', '/store-legal-customer', [CustomerController::class, 'store_legal'], 'customer.legal.store', 'post');
+    rutaConPermiso('editar_cliente', '/edit-natural-customer/{id}', [CustomerController::class, 'edit_natural'], 'customer.natural.edit');
+    rutaConPermiso('editar_cliente', '/edit-legal-customer/{id}', [CustomerController::class, 'edit_legal'], 'customer.legal.edit');
+    rutaConPermiso('editar_cliente', '/update-natural-customer/{id}', [CustomerController::class, 'update_natural'], 'customer.natural.update', 'post');
+    rutaConPermiso('editar_cliente', '/update-legal-customer/{id}', [CustomerController::class, 'update_legal'], 'customer.legal.update', 'post');
+    rutaConPermiso('eliminar_cliente', '/delete-customer/{id}', [CustomerController::class, 'destroy'], 'customer.delete');
+    rutaConPermiso('mostrar_cliente', '/show-customer/{id}', [CustomerController::class, 'show'], 'customer.show');
+    rutaConPermiso('editar_cliente', '/status-customer/{id}', [CustomerController::class, 'status'], 'customer.status');
 
 
     
     // Rutas para la gestion de empleados
     rutaConPermiso('ver_empleado', '/employees', [EmployeeController::class, 'index'], 'employee.index');
-    Route::get('/create-employee', [EmployeeController::class, 'create'])->name('employee.create');
-    Route::post('/store-employee', [EmployeeController::class, 'store'])->name('employee.store');
-    Route::get('/edit-employee/{id}', [EmployeeController::class, 'edit'])->name('employee.edit');
-    Route::post('/update-employee/{id}', [EmployeeController::class, 'update'])->name('employee.update');
-    Route::get('/delete-employee/{id}', [EmployeeController::class, 'destroy'])->name('employee.delete');
-    Route::get('/show-employee/{id}', [EmployeeController::class, 'show'])->name('employee.show');
-    Route::get('/status-employee/{id}', [EmployeeController::class, 'status'])->name('employee.status');
+    rutaConPermiso('crear_empleado', '/create-employee', [EmployeeController::class, 'create'], 'employee.create');
+    rutaConPermiso('crear_empleado', '/store-employee', [EmployeeController::class, 'store'], 'employee.store', 'post');
+    rutaConPermiso('editar_empleado', '/edit-employee/{id}', [EmployeeController::class, 'edit'], 'employee.edit');
+    rutaConPermiso('editar_empleado', '/update-employee/{id}', [EmployeeController::class, 'update'], 'employee.update', 'post');
+    rutaConPermiso('eliminar_empleado', '/delete-employee/{id}', [EmployeeController::class, 'destroy'], 'employee.delete');
+    rutaConPermiso('mostrar_empleado', '/show-employee/{id}', [EmployeeController::class, 'show'], 'employee.show');
+    rutaConPermiso('editar_empleado', '/status-employee/{id}', [EmployeeController::class, 'status'], 'employee.status');
 
     // Rutas para la gestion de orden de compra
     rutaConPermiso('ver_orden_compra', '/purchase-orders', [PurchaseOrderController::class, 'index'], 'purchase.order.index');
-    Route::get('/create-purchase-order', [PurchaseOrderController::class, 'create'])->name('purchase.order.create');
+    rutaConPermiso('crear_orden_compra', '/create-purchase-order', [PurchaseOrderController::class, 'create'], 'purchase.order.create');
     Route::post('/store-purchase-order', [PurchaseOrderController::class, 'store'])->name('purchase.order.store');
-    Route::get('/edit-purchase-order/{id}', [PurchaseOrderController::class, 'edit'])->name('purchase.order.edit');
-    Route::post('/update-purchase-order/{id}', [PurchaseOrderController::class, 'update'])->name('purchase.order.update');
-    Route::get('/delete-purchase-order/{id}', [PurchaseOrderController::class, 'destroy'])->name('purchase.order.delete');
-    Route::get('/show-purchase-order/{id}', [PurchaseOrderController::class, 'show'])->name('purchase.order.show');
+    rutaConPermiso('editar_orden_compra', '/edit-purchase-order/{id}', [PurchaseOrderController::class, 'edit'], 'purchase.order.edit');
+    rutaConPermiso('editar_orden_compra', '/update-purchase-order/{id}', [PurchaseOrderController::class, 'update'], 'purchase.order.update', 'post');
+    // rutaConPermiso('eliminar_orden_compra', '/delete-purchase-order/{id}', [PurchaseOrderController::class, 'destroy'], 'purchase.order.delete');
+    rutaConPermiso('mostrar_orden_compra', '/show-purchase-order/{id}', [PurchaseOrderController::class, 'show'], 'purchase.order.show');
 
 
     // Rutas para la gestion de compra
     rutaConPermiso('ver_compra', '/purchase', [PurchaseController::class, 'index'], 'purchase.index');
-    Route::get('/create-purchase', [PurchaseController::class, 'create'])->name('purchase.create');
-    Route::post('/store-purchase', [PurchaseController::class, 'store'])->name('purchase.store');
-    Route::get('/edit-purchase/{id}', [PurchaseController::class, 'edit'])->name('purchase.edit');
-    Route::post('/update-purchase/{id}', [PurchaseController::class, 'update'])->name('purchase.update');
-    Route::get('/delete-purchase/{id}', [PurchaseController::class, 'destroy'])->name('purchase.delete');
-    Route::get('/show-purchase/{id}', [PurchaseController::class, 'show'])->name('purchase.show');
-    Route::get('/status-purchase/{id}', [PurchaseController::class, 'status'])->name('purchase.status');
+    rutaConPermiso('crear_compra', '/create-purchase', [PurchaseController::class, 'create'], 'purchase.create');
+    rutaConPermiso('crear_compra', '/store-purchase', [PurchaseController::class, 'store'], 'purchase.store', 'post');
+    rutaConPermiso('editar_compra', '/edit-purchase/{id}', [PurchaseController::class, 'edit'], 'purchase.edit');
+    rutaConPermiso('editar_compra', '/update-purchase/{id}', [PurchaseController::class, 'update'], 'purchase.update', 'post');
+    // rutaConPermiso('eliminar_compra', '/delete-purchase/{id}', [PurchaseController::class, 'destroy'], 'purchase.delete');
+    rutaConPermiso('mostrar_compra', '/show-purchase/{id}', [PurchaseController::class, 'show'], 'purchase.show');
+    rutaConPermiso('editar_compra', '/status-purchase/{id}', [PurchaseController::class, 'status'], 'purchase.status');
 
     // Rutas para la gestion de venta
     rutaConPermiso('ver_venta', '/sale', [SaleController::class, 'index'], 'sale.index');
-    Route::get('/create-sale', [SaleController::class, 'create'])->name('sale.create');
-    Route::post('/store-sale', [SaleController::class, 'store'])->name('sale.store');
-    Route::get('/edit-sale/{id}', [SaleController::class, 'edit'])->name('sale.edit');
-    Route::post('/update-sale/{id}', [SaleController::class, 'update'])->name('sale.update');
-    Route::get('/delete-sale/{id}', [SaleController::class, 'destroy'])->name('sale.delete');
-    Route::get('/show-sale/{id}', [SaleController::class, 'show'])->name('sale.show');
-    Route::get('/sale/{id}/receipt-pdf', [SaleController::class, 'receiptPdf'])->name('sale.receipt');
-    Route::get('/status-sale/{id}', [SaleController::class, 'status'])->name('sale.status');
+    rutaConPermiso('crear_venta', '/create-sale', [SaleController::class, 'create'], 'sale.create');
+    rutaConPermiso('crear_venta', '/store-sale', [SaleController::class, 'store'], 'sale.store', 'post');
+    rutaConPermiso('editar_venta', '/edit-sale/{id}', [SaleController::class, 'edit'], 'sale.edit');
+    rutaConPermiso('editar_venta', '/update-sale/{id}', [SaleController::class, 'update'], 'sale.update', 'post');
+    // rutaConPermiso('eliminar_venta', '/delete-sale/{id}', [SaleController::class, 'destroy'], 'sale.delete');
+    rutaConPermiso('mostrar_venta', '/show-sale/{id}', [SaleController::class, 'show'], 'sale.show');
+    rutaConPermiso('ver_venta', '/sale/{id}/receipt-pdf', [SaleController::class, 'receiptPdf'], 'sale.receipt');
+    rutaConPermiso('editar_venta', '/status-sale/{id}', [SaleController::class, 'status'], 'sale.status');
 
 
     // Rutas para la gestion de kardex
     rutaConPermiso('ver_kardex', '/kardex', [KardexController::class, 'index'], 'kardex.index');
-    Route::get('/kardex/{id}', [KardexController::class, 'show']);
+    rutaConPermiso('ver_kardex', '/kardex/{id}', [KardexController::class, 'show'], 'kardex.show');
 
     // Rutas para la gestion de configuracion
     rutaConPermiso('ver_ajuste', '/setting', [SettingController::class, 'index'], 'setting.index');
-    Route::post('/update-setting', [SettingController::class, 'update'])->name('setting.update');
+    rutaConPermiso('editar_ajuste', '/update-setting', [SettingController::class, 'update'], 'setting.update', 'post');
 
     // Rutas para la gestion de usuarios
     rutaConPermiso('ver_usuario', '/user', [UserController::class, 'index'], 'user.index');
-    Route::get('/create-user', [UserController::class, 'create'])->name('user.create');
-    Route::post('/store-user', [UserController::class, 'store'])->name('user.store');
-    Route::get('/edit-user/{id}', [UserController::class, 'edit'])->name('user.edit');
-    Route::post('/update-user/{id}', [UserController::class, 'update'])->name('user.update');
-    Route::get('/delete-user/{id}', [UserController::class, 'destroy'])->name('user.delete');
-    Route::get('/show-user/{id}', [UserController::class, 'show'])->name('user.show');
-    Route::get('/status-user/{id}', [UserController::class, 'status'])->name('user.status');
+    rutaConPermiso('crear_usuario', '/create-user', [UserController::class, 'create'], 'user.create');
+    rutaConPermiso('crear_usuario', '/store-user', [UserController::class, 'store'], 'user.store', 'post');
+    rutaConPermiso('editar_usuario', '/edit-user/{id}', [UserController::class, 'edit'], 'user.edit');
+    rutaConPermiso('editar_usuario', '/update-user/{id}', [UserController::class, 'update'], 'user.update', 'post');
+    rutaConPermiso('eliminar_usuario', '/delete-user/{id}', [UserController::class, 'destroy'], 'user.delete');
+    rutaConPermiso('mostrar_usuario', '/show-user/{id}', [UserController::class, 'show'], 'user.show');
+    rutaConPermiso('editar_usuario', '/status-user/{id}', [UserController::class, 'status'], 'user.status');
 
 
     // Rutas para la gestion de permisos
@@ -192,13 +189,13 @@ Route::middleware(['user'])->group(function () {
 
     // Rutas para la gestion de rol
     rutaConPermiso('ver_rol', '/rol', [RolController::class, 'index'], 'rol.index');
-    Route::get('/create-rol', [RolController::class, 'create'])->name('rol.create');
-    Route::post('/store-rol', [RolController::class, 'store'])->name('rol.store');
-    Route::get('/edit-rol/{id}', [RolController::class, 'edit'])->name('rol.edit');
-    Route::post('/update-rol/{id}', [RolController::class, 'update'])->name('rol.update');
-    Route::get('/delete-rol/{id}', [RolController::class, 'destroy'])->name('rol.delete');
-    Route::get('/show-rol/{id}', [RolController::class, 'show'])->name('rol.show');
-    Route::get('/status-rol/{id}', [RolController::class, 'status'])->name('rol.status');
+    rutaConPermiso('crear_rol', '/create-rol', [RolController::class, 'create'], 'rol.create');
+    rutaConPermiso('crear_rol', '/store-rol', [RolController::class, 'store'], 'rol.store', 'post');
+    rutaConPermiso('editar_rol', '/edit-rol/{id}', [RolController::class, 'edit'], 'rol.edit');
+    rutaConPermiso('editar_rol', '/update-rol/{id}', [RolController::class, 'update'], 'rol.update', 'post');
+    rutaConPermiso('eliminar_rol', '/delete-rol/{id}', [RolController::class, 'destroy'], 'rol.delete');
+    rutaConPermiso('mostrar_rol', '/show-rol/{id}', [RolController::class, 'show'], 'rol.show');
+    rutaConPermiso('editar_rol', '/status-rol/{id}', [RolController::class, 'status'], 'rol.status');
 
     rutaConPermiso('ver_registro', '/activity-logs', [ActivityLogController::class, 'index'], 'register.index');
 

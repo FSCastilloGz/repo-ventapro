@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Hash;
-
++use Illuminate\Support\Facades\Session;
 
 class UserController extends Controller
 {
@@ -76,7 +76,15 @@ class UserController extends Controller
                 'ki-add-item',
                 3,
             ]);
-            return redirect()->route('user.index')->with('Success', 'Usuario creada correctamente.');
+
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_usuario')) {
+            return redirect()->route('user.index')->with('Success', 'Usuario creado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Usuario creado correctamente.');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('user.index')
                 ->withErrors($e->validator)
@@ -194,7 +202,15 @@ class UserController extends Controller
                 'ki-pencil',
                 2,
             ]);
-            return redirect()->route('user.index')->with('Success', 'Usuario actualizado correctamente.');
+
+                $usuario = Session::get('usu');
+
+                if ($usuario && $usuario->hasPermiso('ver_usuario')) {
+                return redirect()->route('user.index')->with('Success', 'Usuario actualizado correctamente.');
+                }
+                else {
+                    return redirect()->route('dashboard.index')->with('Success', 'Usuario actualizado correctamente.');
+                }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('user.index')
                 ->withErrors($e->validator)
@@ -241,7 +257,7 @@ class UserController extends Controller
         }
     }
 
-        public function status(Request $request, string $id)
+    public function status(Request $request, string $id)
     {
         try {
             $users = DB::select('CALL sp_show_usuario(?)', [$id]);

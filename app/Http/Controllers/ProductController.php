@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-
+use Illuminate\Support\Facades\Session;
 
 class ProductController extends Controller
 {
@@ -159,7 +159,15 @@ class ProductController extends Controller
                 3,
                 ]);
 
-                return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
+                $usuario = Session::get('usu');
+
+                if ($usuario && $usuario->hasPermiso('ver_producto')) {
+                    return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
+                }
+                else {
+                    return redirect()->route('dashboard.index')->with('Success', 'Producto creado correctamente.');
+                }
+
         }
         catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('product.index')
@@ -250,8 +258,15 @@ class ProductController extends Controller
                 3,
                 ]);
 
-                return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
-        }
+                $usuario = Session::get('usu');
+
+                if ($usuario && $usuario->hasPermiso('ver_producto')) {
+                    return redirect()->route('product.index')->with('Success', 'Producto creado correctamente.');
+                }
+                else {
+                    return redirect()->route('dashboard.index')->with('Success', 'Producto creado correctamente.');
+                }
+            }
         catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('product.index')
                 ->withErrors($e->validator)
@@ -374,7 +389,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-            try {
+        try {
             // Validar la solicitud
             $request->validate([
                 'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -400,7 +415,7 @@ class ProductController extends Controller
                 'sku.unique' => 'El SKU del producto ya está en uso.',
 
             ]
-        );
+            );
 
             $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
@@ -506,19 +521,24 @@ class ProductController extends Controller
             'ki-pencil',
             2,
             ]);
+            $usuario = Session::get('usu');
 
-
-            return redirect()->route('product.index')->with('Success', 'Producto editado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('product.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('product.index')
-            ->with('Error', 'Ocurrió un error al editar el producto: ' . $e->getMessage());
-    }
+            if ($usuario && $usuario->hasPermiso('ver_producto')) {
+                return redirect()->route('product.index')->with('Success', 'Producto editado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Producto editado correctamente.');
+            }
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('product.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        }
+        catch (\Exception $e) {
+            return redirect()->route('product.index')
+                ->with('Error', 'Ocurrió un error al editar el producto: ' . $e->getMessage());
+        }
     }
 
     public function update_service(Request $request, string $id)
@@ -623,7 +643,14 @@ class ProductController extends Controller
             ]);
 
 
-            return redirect()->route('product.index')->with('Success', 'Producto editado correctamente.');
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_producto')) {
+                return redirect()->route('product.index')->with('Success', 'Producto editado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Producto editado correctamente.');
+            }
         }
         catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('product.index')

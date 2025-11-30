@@ -199,7 +199,7 @@
                                 <!--begin::Hide default export buttons-->
                                 <div id="kt_datatable_example_buttons" class="d-none"></div>
                                 <!--end::Hide default export buttons-->
-
+                                @permiso('crear_marca')
                                 <!--begin::Add customer-->
                                 <a href="{{ route('brand.create') }}" type="button" class="btn btn-light-success">
                                     <i class="ki-duotone ki-add-item fs-2">
@@ -210,6 +210,7 @@
                                     Agregar
                                 </a>
                                 <!--end::Add customer-->
+                                @endpermiso
                             </div>
                             <!--end::Toolbar-->
 
@@ -280,35 +281,45 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_marca')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('brand.show', $brand->id_marca) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
+                                                        @permiso('editar_marca')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('brand.edit', $brand->id_marca) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         <!--begin::Menu item-->
                                                         @if ($brand->estado == '1')
+                                                            @permiso('editar_marca')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('brand.status', $brand->id_marca) }}"
                                                                     class="menu-link px-3">Desactivar</a>
                                                             </div>
+                                                            @endpermiso
                                                         @else
+                                                            @permiso('editar_marca')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('brand.status', $brand->id_marca) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
+                                                            @endpermiso
                                                             @if ($brand->cantidad_productos == 0)
+                                                                @permiso('eliminar_marca')
                                                                 <div class="menu-item px-3">
                                                                     <a onclick="showSwalModule('{{ $brand->id_marca }}')"
                                                                         id="Id" class="menu-link px-3"
                                                                         data-kt-filter="delete_row">Eliminar</a>
                                                                 </div>
+                                                                @endpermiso
                                                             @endif
                                                         @endif
                                                         <!--end::Menu item-->

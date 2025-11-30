@@ -78,7 +78,7 @@
                                                     @if ($loop->index < 6)
                                                         <div class="d-flex align-items-center py-2">
                                                             <span
-                                                                class="bullet bg-primary me-3"></span>{{ $permission->nombre_permiso }}
+                                                                class="bullet bg-primary me-3"></span>{{ $permission->nombre }}
                                                         </div>
                                                     @elseif ($loop->index == 6)
                                                         <div class="d-flex align-items-center py-2">
@@ -105,36 +105,45 @@
                                         <!--begin::Menu-->
                                         <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                             data-kt-menu="true">
+                                            @permiso('mostrar_rol')
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
                                                 <a href="{{ route('rol.show', $rol->id_rol_usuario) }}"
                                                     class="menu-link px-3">Mostrar</a>
                                             </div>
                                             <!--end::Menu item-->
+                                            @endpermiso
+                                            @permiso('editar_rol')
                                             <!--begin::Menu item-->
                                             <div class="menu-item px-3">
                                                 <a href="{{ route('rol.edit', $rol->id_rol_usuario) }}"
                                                     class="menu-link px-3">Editar</a>
                                             </div>
                                             <!--end::Menu item-->
+                                            @endpermiso
                                             <!--begin::Menu item-->
                                             @if ($rol->estado == '1')
-                                                <div class="menu-item px-3">
-                                                    <a href="{{ route('rol.status', $rol->id_rol_usuario) }}"
-                                                        class="menu-link px-3">Desactivar</a>
-                                                </div>
+                                                @permiso('editar_rol')
+                                                    <div class="menu-item px-3">
+                                                        <a href="{{ route('rol.status', $rol->id_rol_usuario) }}"
+                                                            class="menu-link px-3">Desactivar</a>
+                                                    </div>
+                                                @endpermiso
                                             @else
+                                                @permiso('editar_rol')
                                                 <div class="menu-item px-3">
                                                     <a href="{{ route('rol.status', $rol->id_rol_usuario) }}"
                                                         class="menu-link px-3">Activar</a>
                                                 </div>
+                                                @endpermiso
                                                 @if ($rol->cantidad_usuarios == 0)
+                                                    @permiso('eliminar_rol')
                                                     <div class="menu-item px-3">
                                                         <a onclick="showSwalModule('{{ $rol->id_rol_usuario }}')"
                                                             id="Id" class="menu-link px-3"
                                                             data-kt-filter="delete_row">Eliminar</a>
                                                     </div>
-
+                                                    @endpermiso
                                                 @endif
                                             @endif
                                             <!--end::Menu item-->
@@ -148,6 +157,7 @@
                             <!--end::Col-->
                         @endforeach
                         <!--begin::Add new card-->
+                        @permiso('crear_rol')
                         <div class="col-md-4">
                             <!--begin::Card-->
                             <div class="card h-md-100">
@@ -171,6 +181,7 @@
                             </div>
                             <!--begin::Card-->
                         </div>
+                        @endpermiso
                         <!--begin::Add new card-->
                     </div>
                     <!--end::Row-->

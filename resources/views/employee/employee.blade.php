@@ -198,6 +198,7 @@
                                 </div>
                                 <div id="kt_datatable_example_buttons" class="d-none"></div>
 
+                                @permiso('crear_empleado')
                                 <!--begin::Menu wrapper-->
                                 <div>
                                     <a href="{{ route('employee.create') }}" type="button"
@@ -210,6 +211,7 @@
                                         Agregar
                                     </a>
                                 </div>
+                                @endpermiso
                                 <!--end::Dropdown wrapper-->
                             </div>
                             <!--end::Toolbar-->
@@ -300,36 +302,45 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_empleado')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('employee.show', $employee->id_empleado) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
+                                                        @permiso('editar_empleado')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('employee.edit', $employee->id_empleado) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         <!--begin::Menu item-->
                                                         @if ($employee->estado == '1')
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('employee.status', $employee->id_empleado) }}"
-                                                                    class="menu-link px-3">Desactivar</a>
-                                                            </div>
+                                                            @permiso('editar_empleado')
+                                                                <div class="menu-item px-3">
+                                                                    <a href="{{ route('employee.status', $employee->id_empleado) }}"
+                                                                        class="menu-link px-3">Desactivar</a>
+                                                                </div>
+                                                            @endpermiso
                                                         @else
-                                                            <div class="menu-item px-3">
-                                                                <a href="{{ route('employee.status', $employee->id_empleado) }}"
-                                                                    class="menu-link px-3">Activar</a>
-                                                            </div>
+                                                            @permiso('editar_empleado')
+                                                                <div class="menu-item px-3">
+                                                                    <a href="{{ route('employee.status', $employee->id_empleado) }}"
+                                                                        class="menu-link px-3">Activar</a>
+                                                                </div>
+                                                            @endpermiso
                                                             @if ($employee->cantidad_usuarios == 0)
+                                                                @permiso('eliminar_empleado')
                                                                 <div class="menu-item px-3">
                                                                     <a onclick="showSwalModule('{{ $employee->id_empleado }}')"
                                                                         id="Id" class="menu-link px-3"
                                                                         data-kt-filter="delete_row">Eliminar</a>
                                                                 </div>
-
+                                                                @endpermiso
                                                             @endif
                                                         @endif
                                                         <!--end::Menu item-->

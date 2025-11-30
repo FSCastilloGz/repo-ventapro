@@ -167,7 +167,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="1" name="permission[]">
+                                                                        value="2" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Ver
                                                                     </span>
@@ -178,7 +178,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="user_management_write">
+                                                                        value="45" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Editar
                                                                     </span>
@@ -214,7 +214,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="33" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -225,7 +225,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="19" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -236,15 +236,15 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
-                                                                    <span class="form-check-label" "="">
+                                                                        value="46" name="permission[]">
+                                                                        <span class="form-check-label" "="">
                                                                                     Editar
-                                                                                </span>
-                                                                            </label>
+                                                                        </span>
+                                                                    </label>
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="59" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -280,7 +280,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="34" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -291,7 +291,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="20" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -302,7 +302,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="47" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -310,7 +310,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="60" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -346,7 +346,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="35" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -357,7 +357,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="21" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -368,7 +368,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="48" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -376,7 +376,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="61" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -412,7 +412,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="36" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -423,7 +423,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="22" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -434,7 +434,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="49" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -442,7 +442,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="62" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -478,7 +478,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="37" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -489,7 +489,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="23" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -500,7 +500,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="50" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -508,7 +508,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="63" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -544,7 +544,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="38" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -555,7 +555,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="24" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -566,19 +566,14 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="51" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
                                                                             </label>
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
-                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
-                                                                                <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
+
                                                                 <!--end::Checkbox-->
                                                             </div>
                                                             <!--end::Wrapper-->
@@ -610,7 +605,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="39" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -621,7 +616,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="25" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -632,19 +627,13 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="52" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
                                                                             </label>
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
-                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
-                                                                                <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
                                                                 <!--end::Checkbox-->
                                                             </div>
                                                             <!--end::Wrapper-->
@@ -676,7 +665,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="40" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -687,7 +676,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="26" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -698,7 +687,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="53" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -706,7 +695,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="64" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Eliminar
                                                                     </span>
@@ -742,7 +731,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="41" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Mostar
                                                                     </span>
@@ -753,7 +742,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="27" name="permission[]">
                                                                     <span class="form-check-label">
                                                                         Crear
                                                                     </span>
@@ -764,19 +753,13 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="54" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
                                                                             </label>
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
-                                                                            <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
-                                                                                <span class="form-check-label" "="">
-                                                                        Eliminar
-                                                                    </span>
-                                                                </label>
                                                                 <!--end::Checkbox-->
                                                             </div>
                                                             <!--end::Wrapper-->
@@ -834,7 +817,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="55" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -866,7 +849,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="42" name="permission[]">
                                                                                 <span class="form-check-label">
                                                                                     Mostar
                                                                                 </span>
@@ -875,7 +858,7 @@
 
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="28" name="permission[]">
                                                                                 <span class="form-check-label">
                                                                                     Crear
                                                                                 </span>
@@ -884,7 +867,7 @@
 
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="56" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
@@ -894,7 +877,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="65" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Eliminar
                                                                                 </span>
@@ -926,7 +909,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="43" name="permission[]">
                                                                                 <span class="form-check-label">
                                                                                     Mostar
                                                                                 </span>
@@ -935,7 +918,7 @@
 
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="29" name="permission[]">
                                                                                 <span class="form-check-label">
                                                                                     Crear
                                                                                 </span>
@@ -944,7 +927,7 @@
 
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="57" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                         Editar
                                                                     </span>
@@ -954,7 +937,7 @@
                                                                 <label
                                                                     class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                     <input class="form-check-input" type="checkbox"
-                                                                        value="" name="permission[]">
+                                                                        value="66" name="permission[]">
                                                                     <span class="form-check-label" "="">
                                                                                     Eliminar
                                                                                 </span>
@@ -986,7 +969,7 @@
                                                                             <!--end::Checkbox-->
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="44" name="permission[]">
                                                                                 <span class="form-check-label">
                                                                                     Mostar
                                                                                 </span>
@@ -995,7 +978,7 @@
 
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="30" name="permission[]">
                                                                                 <span class="form-check-label">
                                                                                     Crear
                                                                                 </span>
@@ -1004,7 +987,7 @@
 
                                                                             <!--begin::Checkbox-->
                                                                             <label class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
-                                                                                <input class="form-check-input" type="checkbox" value="" name="permission[]">
+                                                                                <input class="form-check-input" type="checkbox" value="58" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                                     Editar
                                                                                 </span>
@@ -1014,7 +997,7 @@
                                                                             <label
                                                                                 class="form-check form-check form-check-custom form-check-solid me-5 me-lg-15">
                                                                                 <input class="form-check-input" type="checkbox"
-                                                                                    value="" name="permission[]">
+                                                                                    value="67" name="permission[]">
                                                                                 <span class="form-check-label" "="">
                                                                                     Eliminar
                                                                                 </span>

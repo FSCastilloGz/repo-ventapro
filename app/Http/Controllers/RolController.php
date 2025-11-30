@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Session;
 
 class RolController extends Controller
 {
@@ -22,7 +22,7 @@ class RolController extends Controller
         $roles = DB::select('CALL sp_view_rol(?)', [$user_id_rol_usuario]);
         $rolesPorPermiso = DB::table('permisos_roles as pero')
             ->join('permisos as per', 'pero.id_permiso', '=', 'per.id_permiso')
-            ->select('pero.id_rol_usuario', 'per.nombre_permiso')
+            ->select('pero.id_rol_usuario', 'per.nombre')
             ->get()
             ->groupBy('id_rol_usuario');
         return view('rol.rol', compact('roles', 'rolesPorPermiso'));
@@ -75,8 +75,14 @@ class RolController extends Controller
                 'ki-add-item',
                 3,
             ]);
-            
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_rol')) {
             return redirect()->route('rol.index')->with('Success', 'Rol creada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Rol creada correctamente.');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('rol.index')
                 ->withErrors($e->validator)
@@ -200,8 +206,14 @@ class RolController extends Controller
                 'ki-pencil',
                 2,
             ]);
-            
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_rol')) {
             return redirect()->route('rol.index')->with('Success', 'Rol actualizada correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Rol actualizada correctamente.');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('rol.index')
                 ->withErrors($e->validator)

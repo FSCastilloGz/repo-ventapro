@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Session;
 
 
 
@@ -145,7 +146,16 @@ class ProviderController extends Controller
                 'ki-add-item',
                 3,
             ]);
+
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_proveedor')) {
             return redirect()->route('provider.index')->with('Success', 'Proveedor natural creado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Proveedor natural creado correctamente.');
+            }
+
     }
     catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->route('provider.index')
@@ -250,8 +260,15 @@ class ProviderController extends Controller
                 'ki-add-item',
                 3,
             ]);
+            $usuario = Session::get('usu');
 
+            if ($usuario && $usuario->hasPermiso('ver_proveedor')) {
             return redirect()->route('provider.index')->with('Success', 'Proveedor legal creado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Proveedor legal creado correctamente.');
+            }
+
     }
     catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->route('provider.index')
@@ -501,135 +518,142 @@ class ProviderController extends Controller
      */
     public function update_natural(Request $request, string $id)
     {
-    try {
-            $providers = DB::select('CALL sp_show_proveedor(?)', [$id]);
-            $provider = $providers[0];
-            $id_actor_provider = $provider->id_actor;
+        try {
+                $providers = DB::select('CALL sp_show_proveedor(?)', [$id]);
+                $provider = $providers[0];
+                $id_actor_provider = $provider->id_actor;
 
 
 
-            // Validar la solicitud
-            $request->validate([
-                'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-                'provider_status' => 'required|boolean',
-                'name' => 'required|string|min:3|max:24',
-                'lastname_patern' => 'nullable|string|max:30',
-                'lastname_matern' => 'nullable|string|max:30',
-                'type_document' => 'nullable',
-                'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_provider . ',id_actor',
-                'email' => 'nullable|string|max:50',
-                'sex' => 'nullable',
-                'date_birthday'=> 'nullable',
-                'phone' => 'nullable',
-                'operator' => 'nullable',
-                'detail_via' => 'nullable',
-                'number' => 'nullable',
-                'ubigeo' => 'nullable',
-                'department' => 'nullable',
-                'province' => 'nullable',
-                'district' => 'nullable'
-            ],
-            [
-                'number_document.unique' => 'El numero de documento ya está en uso.',
+                // Validar la solicitud
+                $request->validate([
+                    'avatar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                    'provider_status' => 'required|boolean',
+                    'name' => 'required|string|min:3|max:24',
+                    'lastname_patern' => 'nullable|string|max:30',
+                    'lastname_matern' => 'nullable|string|max:30',
+                    'type_document' => 'nullable',
+                    'number_document' => 'nullable|string|max:30|unique:actores,numero_documento,' . $id_actor_provider . ',id_actor',
+                    'email' => 'nullable|string|max:50',
+                    'sex' => 'nullable',
+                    'date_birthday'=> 'nullable',
+                    'phone' => 'nullable',
+                    'operator' => 'nullable',
+                    'detail_via' => 'nullable',
+                    'number' => 'nullable',
+                    'ubigeo' => 'nullable',
+                    'department' => 'nullable',
+                    'province' => 'nullable',
+                    'district' => 'nullable'
+                ],
+                [
+                    'number_document.unique' => 'El numero de documento ya está en uso.',
 
-            ],
+                ],
 
-        );
-        $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
+            );
+            $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
-            $imagen_provider = $request->file('avatar');
-            $status_provider = (int) $request->input('provider_status');
-            $name_provider = $request->input('name');
-            $last_name_patern_provider = $request->input('lastname_patern');
-            $last_name_matern_provider = $request->input('lastname_matern');
-            $type_document_provider = $request->input('type_document');
-            $number_document_provider = $request->input('number_document');
-            $email_provider = $request->input('email');
-            $sex_provider = $request->input('sex');
-            $date_birthday_raw = $request->input('date_birthday');
-            $date_birthday_provider = null;
-            if (!empty($date_birthday_raw)) {
-                $date_birthday_provider = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
-            }
-            $phone_provider = $request->input('phone');
-            $operator_provider = $request->input('operator');
-            $detail_via_provider = $request->input('detail_via');
-            $number_provider = $request->input('number');
-            $denomiation_via_provider = $request->input('denomination_via');
-            $denomination_area_provider = $request->input('denomination_area');
-            $ubigeo_provider = $request->input('ubigeo');
-            $department_provider = $request->input('department');
-            $province_provider = $request->input('province');
-            $district_provider = $request->input('district');
-
-            $imagen_proveedor = $provider->pena_imagen;
-
-            $removeImage = $request->input('avatar_remove');
-            // Si el usuario marcó para eliminar la imagen existente
-            if ($removeImage && $imagen_proveedor) {
-                if (Storage::disk('public')->exists($imagen_proveedor)) {
-                    Storage::disk('public')->delete($imagen_proveedor);
+                $imagen_provider = $request->file('avatar');
+                $status_provider = (int) $request->input('provider_status');
+                $name_provider = $request->input('name');
+                $last_name_patern_provider = $request->input('lastname_patern');
+                $last_name_matern_provider = $request->input('lastname_matern');
+                $type_document_provider = $request->input('type_document');
+                $number_document_provider = $request->input('number_document');
+                $email_provider = $request->input('email');
+                $sex_provider = $request->input('sex');
+                $date_birthday_raw = $request->input('date_birthday');
+                $date_birthday_provider = null;
+                if (!empty($date_birthday_raw)) {
+                    $date_birthday_provider = Carbon::createFromFormat('d/m/Y', $date_birthday_raw)->format('Y-m-d');
                 }
-                $imagen_proveedor = null;
-            }
-            if ($imagen_provider) {
-                if ($imagen_proveedor && Storage::disk('public')->exists($imagen_proveedor)) {
-                    Storage::disk('public')->delete($imagen_proveedor);
+                $phone_provider = $request->input('phone');
+                $operator_provider = $request->input('operator');
+                $detail_via_provider = $request->input('detail_via');
+                $number_provider = $request->input('number');
+                $denomiation_via_provider = $request->input('denomination_via');
+                $denomination_area_provider = $request->input('denomination_area');
+                $ubigeo_provider = $request->input('ubigeo');
+                $department_provider = $request->input('department');
+                $province_provider = $request->input('province');
+                $district_provider = $request->input('district');
+
+                $imagen_proveedor = $provider->pena_imagen;
+
+                $removeImage = $request->input('avatar_remove');
+                // Si el usuario marcó para eliminar la imagen existente
+                if ($removeImage && $imagen_proveedor) {
+                    if (Storage::disk('public')->exists($imagen_proveedor)) {
+                        Storage::disk('public')->delete($imagen_proveedor);
+                    }
+                    $imagen_proveedor = null;
                 }
-                $imagen_provider = $imagen_provider->store('media/providers', 'public');
+                if ($imagen_provider) {
+                    if ($imagen_proveedor && Storage::disk('public')->exists($imagen_proveedor)) {
+                        Storage::disk('public')->delete($imagen_proveedor);
+                    }
+                    $imagen_provider = $imagen_provider->store('media/providers', 'public');
+                }
+                else {
+                    $imagen_provider = $imagen_proveedor; // conservar si no hay cambios
+                }
+
+
+                // Llamar al SP para insertar el proveedor
+                DB::insert('CALL sp_update_proveedor_natural(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $id,
+                    $imagen_provider,
+                    $name_provider,
+                    $last_name_patern_provider,
+                    $last_name_matern_provider,
+                    $sex_provider,
+                    $date_birthday_provider,
+                    $email_provider,
+                    1,
+                    $status_provider,
+                    $type_document_provider,
+                    $number_document_provider,
+                    $phone_provider,
+                    $operator_provider,
+                    $detail_via_provider,
+                    $number_provider,
+                    $denomiation_via_provider,
+                    $denomination_area_provider,
+                    $ubigeo_provider,
+                    $department_provider,
+                    $province_provider,
+                    $district_provider,
+                ]);
+
+
+                DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
+                    $id_actor,
+                    'Edicion de ' . $name_provider,
+                    'Proveedor',
+                    'ki-pencil',
+                    2,
+                ]);
+
+            $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_proveedor')) {
+                return redirect()->route('provider.index')->with('Success', 'Proveedor natural editado correctamente.');
             }
             else {
-                $imagen_provider = $imagen_proveedor; // conservar si no hay cambios
+                return redirect()->route('dashboard.index')->with('Success', 'Proveedor natural editoado correctamente.');
             }
 
-
-            // Llamar al SP para insertar el proveedor
-            DB::insert('CALL sp_update_proveedor_natural(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                $id,
-                $imagen_provider,
-                $name_provider,
-                $last_name_patern_provider,
-                $last_name_matern_provider,
-                $sex_provider,
-                $date_birthday_provider,
-                $email_provider,
-                1,
-                $status_provider,
-                $type_document_provider,
-                $number_document_provider,
-                $phone_provider,
-                $operator_provider,
-                $detail_via_provider,
-                $number_provider,
-                $denomiation_via_provider,
-                $denomination_area_provider,
-                $ubigeo_provider,
-                $department_provider,
-                $province_provider,
-                $district_provider,
-            ]);
-
-
-            DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
-                $id_actor,
-                'Edicion de ' . $name_provider,
-                'Proveedor',
-                'ki-pencil',
-                2,
-            ]);
-
-
-            return redirect()->route('provider.index')->with('Success', 'Proveedor natural editado correctamente.');
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        return redirect()->route('provider.index')
-            ->withErrors($e->validator)
-            ->withInput();
-    }
-    catch (\Exception $e) {
-        return redirect()->route('provider.index')
-            ->with('Error', 'Ocurrió un error al editar el proveedor natural: ' . $e->getMessage());
-    }
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('provider.index')
+                ->withErrors($e->validator)
+                ->withInput();
+        }
+        catch (\Exception $e) {
+            return redirect()->route('provider.index')
+                ->with('Error', 'Ocurrió un error al editar el proveedor natural: ' . $e->getMessage());
+        }
     }
 
     public function update_legal(Request $request, string $id)
@@ -745,7 +769,16 @@ class ProviderController extends Controller
                 'ki-pencil',
                 2,
             ]);
+
+                        $usuario = Session::get('usu');
+
+            if ($usuario && $usuario->hasPermiso('ver_proveedor')) {
             return redirect()->route('provider.index')->with('Success', 'Proveedor legal editado correctamente.');
+            }
+            else {
+                return redirect()->route('dashboard.index')->with('Success', 'Proveedor legal editado correctamente.');
+            }
+
     }
     catch (\Illuminate\Validation\ValidationException $e) {
         return redirect()->route('provider.index')

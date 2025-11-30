@@ -66,6 +66,7 @@
                             <!--end::Card title-->
                             <!--begin::Toolbar-->
                             <div class="d-flex justify-content-end" data-kt-docs-table-toolbar="base">
+                                @permiso('crear_compra')
                                 <!--begin::Search-->
                                 <div id="kt_header_searchs" class="headerd-flex align-items-stretch"
                                     data-kt-search-keypress="true" data-kt-search-min-length="2"
@@ -254,6 +255,7 @@
                                     <!--end::Menu-->
                                 </div>
                                 <!--end::Search-->
+                                @endpermiso
                                 <div class="btn-dos">
                                     <!--begin::Filter-->
                                     <button type="button" class="btn btn-light-primary me-3"
@@ -303,7 +305,7 @@
                                             <!--begin::Actions-->
                                             <div class="d-flex justify-content-end">
                                                 <button type="reset" class="btn btn-light btn-active-light-primary fw-semibold me-2 px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="reset">Reiniciar</button>
-                                                <button type="submit" class="btn btn-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
+                                                <button type="submit" class="btn btn-light-primary fw-semibold px-6" data-kt-menu-dismiss="true" data-kt-user-table-filter="filter">Aplicar</button>
                                             </div>
                                             <!--end::Actions-->
                                         </div>
@@ -362,7 +364,7 @@
                                 <div id="kt_datatable_example_buttons" class="d-none"></div>
                                 <!--end::Hide default export buttons-->
 
-
+                                @permiso('crear_compra')
                                 <!--begin::Add customer-->
                                 <a href="{{ route('purchase.create') }}" type="button" class="btn btn-light-success">
                                     <i class="ki-duotone ki-add-item fs-2">
@@ -373,6 +375,7 @@
                                     Agregar
                                 </a>
                                 <!--end::Add customer-->
+                                @endpermiso
                             </div>
                             <!--end::Toolbar-->
 
@@ -463,35 +466,43 @@
                                                     <!--begin::Menu-->
                                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4"
                                                         data-kt-menu="true">
+                                                        @permiso('mostrar_compra')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('purchase.show', $purchase->id_compra) }}"
                                                                 class="menu-link px-3">Mostrar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
+                                                        @permiso('editar_compra')
                                                         <!--begin::Menu item-->
                                                         <div class="menu-item px-3">
                                                             <a href="{{ route('purchase.edit', $purchase->id_compra) }}"
                                                                 class="menu-link px-3">Editar</a>
                                                         </div>
                                                         <!--end::Menu item-->
+                                                        @endpermiso
                                                         @if ($purchase->estado == 1)
+                                                        @permiso('editar_compra')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('purchase.status', $purchase->id_compra) }}"
                                                                     class="menu-link px-3">Desactivar</a>
                                                             </div>
+                                                        @endpermiso
                                                         @else
+                                                        @permiso('editar_compra')
                                                             <div class="menu-item px-3">
                                                                 <a href="{{ route('purchase.status', $purchase->id_compra) }}"
                                                                     class="menu-link px-3">Activar</a>
                                                             </div>
+                                                        @endpermiso
                                                         <!--begin::Menu item-->
                                                         <!--end::Menu item-->
-                                                        <div class="menu-item px-3">
+                                                        {{-- <div class="menu-item px-3">
                                                             <a onclick="showSwalModule('{{ $purchase->id_compra }}')"
                                                                 id="Id" class="menu-link px-3"
                                                                 data-kt-filter="delete_row">Eliminar</a>
-                                                        </div>
+                                                        </div> --}}
                                                             
                                                         @endif
                                                     </div>
@@ -572,7 +583,7 @@
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <script src="{{ asset('js/purchase/purchase.js') }}"></script>
-    <script>
+    {{-- <script>
         function showSwalModule(Id) {
             Swal.fire({
                 text: "¿Estás seguro de que deseas eliminar este registro?",
@@ -606,7 +617,7 @@
                 }
             });
         }
-    </script>
+    </script> --}}
     <script>
         var purchaseOrders = [
             @foreach ($purchaseorders as $po)
