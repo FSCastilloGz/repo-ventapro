@@ -229,6 +229,8 @@ class PresentationController extends Controller
     {
         try {
             $presentations = DB::select('CALL sp_show_unidad_medida(?)', [$id]);
+            $id_actor = session('id_actor'); 
+
             if (empty($presentations)) {
                 return redirect()->route('presentation.index')
                     ->with('Error', 'Presentación no encontrada.');
