@@ -226,7 +226,15 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}" class="symbol symbol-50px"> @if ($purchaseorder->imagen_visible != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen_visible) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_visible, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_visible }} </a>
+                                                        <a
+                                                        @permiso('editar_orden_compra')
+                                                        href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}"
+                                                        @endpermiso
+                                                        class="symbol symbol-50px"> @if ($purchaseorder->imagen_visible != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $purchaseorder->imagen_visible) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($purchaseorder->nombre_visible, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a 
+                                                            @permiso('editar_orden_compra')
+                                                            href="{{ route('purchase.order.edit', $purchaseorder->id_compra) }}" 
+                                                            @endpermiso
+                                                            class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-purchase-filter="purchase_name" id="purchase_name">{{ $purchaseorder->nombre_visible }} </a>
                                                             <!--end::Title-->
                                                         </div>
                                                     </div>

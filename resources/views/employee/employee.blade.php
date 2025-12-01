@@ -239,7 +239,10 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('employee.edit', $employee->id_empleado) }}"
+                                                        <a 
+                                                        @permiso('editar_empleado')
+                                                        href="{{ route('employee.edit', $employee->id_empleado) }}"
+                                                        @endpermiso
                                                             class="symbol symbol-50px">
                                                             @if ($employee->pena_imagen != null)
                                                                 <span class="symbol-label"
@@ -253,7 +256,10 @@
                                                         <!--end::Thumbnail-->
                                                         <div class="ms-5">
                                                             <!--begin::Title-->
-                                                            <a href="{{ route('employee.edit', $employee->id_empleado) }}"
+                                                            <a 
+                                                            @permiso('editar_empleado')
+                                                            href="{{ route('employee.edit', $employee->id_empleado) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-category-filter="category_name"
                                                                 id="category_name">{{ $employee->nombre }}</a>

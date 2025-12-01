@@ -225,7 +225,10 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('sale.edit', $sale->id_venta) }}"
+                                                        <a 
+                                                        @permiso('editar_venta')
+                                                        href="{{ route('sale.edit', $sale->id_venta) }}"
+                                                        @endpermiso
                                                             class="symbol symbol-50px">
                                                             @if ($sale->imagen_visible != null)
                                                                 <span class="symbol-label"
@@ -237,7 +240,9 @@
                                                             @endif
                                                         </a><!--end::Thumbnail-->
                                                         <div class="ms-5"><!--begin::Title--><a
+                                                            @permiso('editar_venta')
                                                                 href="{{ route('sale.edit', $sale->id_venta) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-sale-filter="sale_name"
                                                                 id="sale_name">{{ $sale->nombre_visible }} </a>

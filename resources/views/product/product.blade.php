@@ -248,7 +248,10 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('product.edit', $product->id_producto) }}"
+                                                        <a 
+                                                        @permiso('editar_producto')
+                                                        href="{{ route('product.edit', $product->id_producto) }}"
+                                                        @endpermiso
                                                             class="symbol symbol-50px">
                                                             @if ($product->imagen != null)
                                                                 <span class="symbol-label"
@@ -260,7 +263,9 @@
                                                             @endif
                                                         </a><!--end::Thumbnail-->
                                                         <div class="ms-5"><!--begin::Title--><a
+                                                                @permiso('editar_producto')
                                                                 href="{{ route('product.edit', $product->id_producto) }}"
+                                                                @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-category-filter="category_name"
                                                                 id="category_name">{{ $product->nombre_producto }} </a>

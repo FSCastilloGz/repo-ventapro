@@ -248,7 +248,10 @@
                                                     <div class="text-center">
                                                         <div class="ms-5">
                                                             <!--begin::Title-->
-                                                            <a href="{{ route('brand.edit', $brand->id_marca) }}"
+                                                            <a 
+                                                            @permiso('editar_marca')
+                                                            href="{{ route('brand.edit', $brand->id_marca) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-category-filter="category_name"
                                                                 id="category_name">{{ $brand->nombre_marca }} </a>

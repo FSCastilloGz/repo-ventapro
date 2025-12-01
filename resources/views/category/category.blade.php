@@ -252,7 +252,15 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('category.edit', $category->id_categoria) }}" class="symbol symbol-50px"> @if ($category->imagen != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $category->imagen) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($category->nombre_categoria, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a href="{{ route('category.edit', $category->id_categoria) }}" class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-category-filter="category_name" id="category_name">{{ $category->nombre_categoria }} </a>
+                                                        <a
+                                                         @permiso('editar_categoria')
+                                                         href="{{ route('category.edit', $category->id_categoria) }}"
+                                                         @endpermiso
+                                                          class="symbol symbol-50px"> @if ($category->imagen != null) <span class="symbol-label" style="background-image:url('{{ asset('storage/' . $category->imagen) }}');"></span> @else <div class="symbol-label fs-2 fw-semibold text-primary rounded-3"> {{ substr($category->nombre_categoria, 0, 1) }}</div> @endif</a><!--end::Thumbnail--><div class="ms-5"><!--begin::Title--><a 
+                                                            @permiso('editar_categoria')
+                                                            href="{{ route('category.edit', $category->id_categoria) }}"
+                                                            @endpermiso
+                                                            class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1" data-kt-ecommerce-category-filter="category_name" id="category_name">{{ $category->nombre_categoria }} </a>
                                                             <!--end::Title-->
                                                         </div>
                                                     </div>

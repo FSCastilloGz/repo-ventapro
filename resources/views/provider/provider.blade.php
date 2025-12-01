@@ -241,7 +241,10 @@
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
                                                         @if ($provider->tipo_proveedor == 1)
-                                                            <a href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
+                                                            <a 
+                                                            @permiso('editar_proveedor')
+                                                            href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
+                                                            @endpermiso
                                                                 class="symbol symbol-50px">
                                                                 @if ($provider->tipo_proveedor == 1)
                                                                     @if ($provider->pena_imagen != null)
@@ -265,7 +268,10 @@
                                                                 @endif
                                                             </a>
                                                         @else
-                                                            <a href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
+                                                            <a 
+                                                            @permiso('editar_proveedor')
+                                                            href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
+                                                            @endpermiso
                                                                 class="symbol symbol-50px">
                                                                 @if ($provider->tipo_proveedor == 1)
                                                                     @if ($provider->pena_imagen != null)
@@ -293,12 +299,18 @@
                                                         <div class="ms-5">
                                                             <!--begin::Title-->
                                                             @if ($provider->tipo_proveedor == 1)
-                                                                <a href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
+                                                                <a
+                                                                @permiso('editar_proveedor')
+                                                                 href="{{ route('provider.natural.edit', $provider->id_proveedor) }}"
+                                                                @endpermiso
                                                                     class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                     data-kt-ecommerce-category-filter="category_name"
                                                                     id="category_name">{{ $provider->nombre }}</a>
                                                             @else
-                                                                <a href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
+                                                                <a
+                                                                @permiso('editar_proveedor')
+                                                                href="{{ route('provider.legal.edit', $provider->id_proveedor) }}"
+                                                                @endpermiso
                                                                     class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                     data-kt-ecommerce-category-filter="category_name"
                                                                     id="category_name">{{ $provider->nombre_comercial }}

@@ -252,7 +252,10 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('user.edit', $user->id_usuario) }}"
+                                                        <a 
+                                                        @permiso('editar_usuario')
+                                                        href="{{ route('user.edit', $user->id_usuario) }}"
+                                                        @endpermiso
                                                             class="symbol symbol-50px">
                                                             @if ($user->pena_imagen != null)
                                                                 <span class="symbol-label"
@@ -264,7 +267,9 @@
                                                             @endif
                                                         </a><!--end::Thumbnail-->
                                                         <div class="ms-5"><!--begin::Title--><a
+                                                            @permiso('editar_usuario')
                                                                 href="{{ route('user.edit', $user->id_usuario) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-user-filter="user_name"
                                                                 id="user_name">{{ $user->nombre }}

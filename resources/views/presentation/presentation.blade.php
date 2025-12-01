@@ -249,7 +249,10 @@
                                                     <div class="text-center">
                                                         <div class="ms-5">
                                                             <!--begin::Title-->
-                                                            <a href="{{ route('presentation.edit', $presentation->id_unidad_medida) }}"
+                                                            <a 
+                                                            @permiso('editar_unidad_medida')
+                                                            href="{{ route('presentation.edit', $presentation->id_unidad_medida) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-category-filter="category_name"
                                                                 id="category_name">{{ $presentation->unidad_medida }} </a>

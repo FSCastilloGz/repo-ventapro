@@ -239,7 +239,10 @@
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
                                                         @if ($customer->tipo_cliente == 1)
-                                                            <a href="{{ route('customer.natural.edit', $customer->id_cliente) }}"
+                                                            <a 
+                                                            @permiso('editar_cliente')
+                                                            href="{{ route('customer.natural.edit', $customer->id_cliente) }}"
+                                                            @endpermiso
                                                                 class="symbol symbol-50px">
                                                                 @if ($customer->tipo_cliente == 1)
                                                                     @if ($customer->pena_imagen != null)
@@ -263,7 +266,10 @@
                                                                 @endif
                                                             </a>
                                                         @else
-                                                            <a href="{{ route('customer.legal.edit', $customer->id_cliente) }}"
+                                                            <a 
+                                                            @permiso('editar_cliente')
+                                                            href="{{ route('customer.legal.edit', $customer->id_cliente) }}"
+                                                            @endpermiso
                                                                 class="symbol symbol-50px">
                                                                 @if ($customer->tipo_cliente == 1)
                                                                     @if ($customer->pena_imagen != null)
@@ -291,12 +297,18 @@
                                                         <div class="ms-5">
                                                             <!--begin::Title-->
                                                             @if ($customer->tipo_cliente == 1)
-                                                                <a href="{{ route('customer.natural.edit', $customer->id_cliente) }}"
+                                                                <a 
+                                                                @permiso('editar_cliente')
+                                                                href="{{ route('customer.natural.edit', $customer->id_cliente) }}"
+                                                                @endpermiso
                                                                     class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                     data-kt-ecommerce-category-filter="category_name"
                                                                     id="category_name">{{ $customer->nombre }}</a>
                                                             @else
-                                                                <a href="{{ route('customer.legal.edit', $customer->id_cliente) }}"
+                                                                <a 
+                                                                @permiso('editar_cliente')
+                                                                href="{{ route('customer.legal.edit', $customer->id_cliente) }}"
+                                                                @endpermiso
                                                                     class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                     data-kt-ecommerce-category-filter="category_name"
                                                                     id="category_name">{{ $customer->nombre_comercial }}

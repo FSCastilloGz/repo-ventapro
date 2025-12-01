@@ -313,7 +313,7 @@
                                                         <td class="text-end fw-bold ms-3 pe-5" data-order="27">
                                                             @if ($product->servicio == 1)
                                                                 <div class="text-muted fs-7 fw-bold"></div>
-                                                                <input type="hidden"  value="{{ $product->precio_total }}"
+                                                                <input type="hidden"  value="{{ $product->servicio }}"
                                                                   data-kt-ecommerce-edit-order-filter="servicio">
 
                                                             @else

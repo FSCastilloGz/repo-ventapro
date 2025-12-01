@@ -415,7 +415,10 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{ route('purchase.edit', $purchase->id_compra) }}"
+                                                        <a 
+                                                        @permiso('editar_compra')
+                                                        href="{{ route('purchase.edit', $purchase->id_compra) }}"
+                                                        @endpermiso
                                                             class="symbol symbol-50px">
                                                             @if ($purchase->imagen_visible != null)
                                                                 <span class="symbol-label"
@@ -427,7 +430,9 @@
                                                             @endif
                                                         </a><!--end::Thumbnail-->
                                                         <div class="ms-5"><!--begin::Title--><a
+                                                            @permiso('editar_compra')
                                                                 href="{{ route('purchase.edit', $purchase->id_compra) }}"
+                                                            @endpermiso
                                                                 class="text-gray-800 text-hover-primary fs-5 fw-bold mb-1"
                                                                 data-kt-ecommerce-purchase-filter="purchase_name"
                                                                 id="purchase_name">{{ $purchase->nombre_visible }} </a>
