@@ -281,21 +281,21 @@
                                                 <div class="col-lg-4 fv-row">
                                                     <input type="text" name="name"
                                                         class="form-control form-control-lg form-control-solid mb-3 mb-lg-0"
-                                                        placeholder="First name" value="{{ $nombre }}" />
+                                                        placeholder="Nombre" value="{{ $nombre }}" />
                                                 </div>
                                                 <!--end::Col-->
                                                 <!--begin::Col-->
                                                 <div class="col-lg-4 fv-row">
                                                     <input type="text" name="lastname_patern"
                                                         class="form-control form-control-lg mb-3 form-control-solid"
-                                                        placeholder="Last name" value="{{ $apellido_paterno }}" />
+                                                        placeholder="Apellido paterno" value="{{ $apellido_paterno }}" />
                                                 </div>
                                                 <!--end::Col-->
                                                 <!--begin::Col-->
                                                 <div class="col-lg-4 fv-row">
                                                     <input type="text" name="lastname_matern"
                                                         class="form-control form-control-lg form-control-solid"
-                                                        placeholder="Last name" value="{{ $apellido_materno }}" />
+                                                        placeholder="Apellido materno" value="{{ $apellido_materno }}" />
                                                 </div>
                                                 <!--end::Col-->
                                             </div>
@@ -346,7 +346,7 @@
                                         <div class="col-lg-8 fv-row">
                                             <input type="tel" name="number_document"
                                                 class="form-control form-control-lg form-control-solid"
-                                                placeholder="Phone number" value="{{ $numero_documento }}" />
+                                                placeholder="Numero de documento" value="{{ $numero_documento }}" />
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -359,7 +359,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="cargo"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Cargo"
                                                 value="{{ $cargo }}" />
                                         </div>
                                         <!--end::Col-->
@@ -382,7 +382,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="email"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Correo electronico"
                                                 value="{{ $pena_correo_electronico }}" />
                                         </div>
                                         <!--end::Col-->
@@ -426,7 +426,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="date_birthday" id="kt_datepicker_2"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Fecha de nacimiento"
                                                 value="{{ $fecha_nacimiento }}" />
                                         </div>
                                         <!--end::Col-->
@@ -440,7 +440,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="telefono" id="kt_inputmask_2"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Telefono"
                                                 value="{{ $numero_telefono }}" />
                                         </div>
                                         <!--end::Col-->
@@ -454,7 +454,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="operator"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Operador"
                                                 value="{{ $operador }}" />
                                         </div>
                                         <!--end::Col-->
@@ -468,7 +468,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="detail_via"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Detalle de via"
                                                 value="{{ $detalle_via }}" />
                                         </div>
                                         <!--end::Col-->
@@ -482,7 +482,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="number"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Numero"
                                                 value="{{ $numero }}" />
                                         </div>
                                         <!--end::Col-->
@@ -538,7 +538,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="ubigeo"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Ubigeo"
                                                 value="{{ $ubigeo }}" />
                                         </div>
                                         <!--end::Col-->
@@ -552,7 +552,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="department"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Departamento"
                                                 value="{{ $departamento }}" />
                                         </div>
                                         <!--end::Col-->
@@ -566,7 +566,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="province"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Provincia"
                                                 value="{{ $provincia }}" />
                                         </div>
                                         <!--end::Col-->
@@ -580,7 +580,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
                                             <input type="text" name="district"
-                                                class="form-control form-control-lg form-control-solid" placeholder=""
+                                                class="form-control form-control-lg form-control-solid" placeholder="Distrito"
                                                 value="{{ $distrito }}" />
                                         </div>
                                         <!--end::Col-->
@@ -640,7 +640,7 @@
                                                             usuario</label>
                                                         <input type="email"
                                                             class="form-control form-control-lg form-control-solid"
-                                                            id="emailaddress" placeholder="Usuario" name="emailaddress"
+                                                            id="emailaddress" placeholder="Correo electrónico" name="emailaddress"
                                                             value="{{ session('usuario') }}" />
                                                     </div>
                                                 </div>

@@ -162,7 +162,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <span class="fw-semibold text-gray-800 fs-6">{{$pena_correo_electronico}}</span>
+                                            <span class="fw-semibold text-gray-800 fs-6">{{$pena_correo_electronico ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -175,7 +175,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 d-flex align-items-center">
-                                            <span class="fw-bold fs-6 text-gray-800 me-2">{{ session('usuario') }}</span>
+                                            <span class="fw-bold fs-6 text-gray-800 me-2">{{ session('usuario') ?? '-' }}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -210,7 +210,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <span class="fw-semibold text-gray-800 fs-6">{{$operador}}</span>
+                                            <span class="fw-semibold text-gray-800 fs-6">{{$operador ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -223,7 +223,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 d-flex align-items-center">
-                                            <span class="fw-bold fs-6 text-gray-800 me-2">{{$numero_telefono}}</span>
+                                            <span class="fw-bold fs-6 text-gray-800 me-2">{{$numero_telefono ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -235,7 +235,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8">
-                                            <span class="fw-bold fs-6 text-gray-800">{{$detalle_via}} {{$numero}}</span>
+                                            <span class="fw-bold fs-6 text-gray-800">{{$detalle_via ?? '-'}} {{$numero ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -275,7 +275,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8">
-                                            <span class="fw-bold fs-6 text-gray-800">{{$denominacion_sexo}}</span>
+                                            <span class="fw-bold fs-6 text-gray-800">{{$denominacion_sexo ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -287,7 +287,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <span class="fw-semibold text-gray-800 fs-6">{{$fecha_nacimiento}}</span>
+                                            <span class="fw-semibold text-gray-800 fs-6">{{$fecha_nacimiento ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -300,7 +300,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 d-flex align-items-center">
-                                            <span class="fw-bold fs-6 text-gray-800 me-2">{{$nombre_documento}}</span>
+                                            <span class="fw-bold fs-6 text-gray-800 me-2">{{$nombre_documento ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -313,7 +313,7 @@
                                         <!--begin::Col-->
                                         <div class="col-lg-8">
                                             <a href="#"
-                                                class="fw-semibold fs-6 text-gray-800 text-hover-primary">{{$numero_documento}}</a>
+                                                class="fw-semibold fs-6 text-gray-800 text-hover-primary">{{$numero_documento ?? '-'}}</a>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -348,7 +348,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8">
-                                            <span class="fw-bold fs-6 text-gray-800">Max Smith</span>
+                                            <span class="fw-bold fs-6 text-gray-800">{{$empresa ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>
@@ -360,7 +360,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <span class="fw-semibold text-gray-800 fs-6">{{$cargo}}</span>
+                                            <span class="fw-semibold text-gray-800 fs-6">{{$cargo ?? '-'}}</span>
                                         </div>
                                         <!--end::Col-->
                                     </div>

@@ -21,6 +21,9 @@ class ProfileController extends Controller
             $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
             $profiles = DB::select('CALL sp_show_profile(?)', [$id_actor]);
+                    $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $empresa = $setting->nombre_empresa;
             if (empty($profiles)) {
                 return redirect()->route('dashboard.index')->with('Error', 'perfil no encontrado.');
             }
@@ -49,6 +52,7 @@ class ProfileController extends Controller
 
             return view('profile.profile', compact( 
             'estado', 
+            'empresa',
             'numero_documento', 
             'nombre_documento', 
             'pena_imagen', 
@@ -199,9 +203,22 @@ class ProfileController extends Controller
     public function update(Request $request, string $id)
     {
         try {
-                $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
-                $employee = $employees[0];
-                $id_actor_employee = $employee->id_actor;
+
+                if (session('id_actor') == 3) {
+                    $properties = DB::select('CALL sp_show_propietario(?)', [$id]);
+                    $propertie = $properties[0];
+                    $id_actor_employee = $propertie->id_actor;
+                    $imagen_empleado = $propertie->pena_imagen;
+            
+                }
+                else {
+                    $employees = DB::select('CALL sp_show_empleado(?)', [$id]);
+                    $employee = $employees[0];
+                    $id_actor_employee = $employee->id_actor;
+                    $imagen_empleado = $employee->pena_imagen;
+
+                }
+
 
 
 
@@ -259,7 +276,6 @@ class ProfileController extends Controller
                 $province_employee = $request->input('province');
                 $district_employee = $request->input('district');
 
-                $imagen_empleado = $employee->pena_imagen;
 
                 $removeImage = $request->input('avatar_remove');
                 // Si el usuario marcó para eliminar la imagen existente
@@ -279,31 +295,62 @@ class ProfileController extends Controller
                     $imagen_employee = $imagen_empleado; // conservar si no hay cambios
                 }
 
-                // Llamar al SP para insertar el empleado
-                DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                    $id,
-                    $imagen_employee,
-                    $name_employee,
-                    $last_name_patern_employee,
-                    $last_name_matern_employee,
-                    $sex_employee,
-                    $date_birthday_employee,
-                    $email_employee,
-                    $status_employee,
-                    $cargo_employee,
-                    $type_document_employee,
-                    $number_document_employee,
-                    $phone_employee,
-                    $operator_employee,
-                    $detail_via_employee,
-                    $number_employee,
-                    $denomiation_via_employee,
-                    $denomination_area_employee,
-                    $ubigeo_employee,
-                    $department_employee,
-                    $province_employee,
-                    $district_employee,
-                ]);
+                if(session('id_actor') == 3){
+                                        // Llamar al SP para insertar el empleado
+                        DB::insert('CALL sp_update_propietario(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            1,
+                            $imagen_employee,
+                            $name_employee,
+                            $last_name_patern_employee,
+                            $last_name_matern_employee,
+                            $sex_employee,
+                            $date_birthday_employee,
+                            $email_employee,
+                            $status_employee,
+                            $cargo_employee,
+                            $type_document_employee,
+                            $number_document_employee,
+                            $phone_employee,
+                            $operator_employee,
+                            $detail_via_employee,
+                            $number_employee,
+                            $denomiation_via_employee,
+                            $denomination_area_employee,
+                            $ubigeo_employee,
+                            $department_employee,
+                            $province_employee,
+                            $district_employee,
+                        ]);
+                
+                }
+                else{
+                        // Llamar al SP para insertar el empleado
+                        DB::insert('CALL sp_update_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                            $id,
+                            $imagen_employee,
+                            $name_employee,
+                            $last_name_patern_employee,
+                            $last_name_matern_employee,
+                            $sex_employee,
+                            $date_birthday_employee,
+                            $email_employee,
+                            $status_employee,
+                            $cargo_employee,
+                            $type_document_employee,
+                            $number_document_employee,
+                            $phone_employee,
+                            $operator_employee,
+                            $detail_via_employee,
+                            $number_employee,
+                            $denomiation_via_employee,
+                            $denomination_area_employee,
+                            $ubigeo_employee,
+                            $department_employee,
+                            $province_employee,
+                            $district_employee,
+                        ]);
+                }
+
 
 
 

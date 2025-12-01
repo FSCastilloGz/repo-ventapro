@@ -687,7 +687,7 @@
                                     <!--begin::Heading-->
                                     <div class="mb-2">
                                         <!--begin::Title-->
-                                        <h1 class="fw-semibold text-gray-800 text-center lh-lg">¿Has probado el
+                                        <h1 class="fw-semibold text-gray-800 text-center lh-lg">¿Has probado la
                                             <br />nueva
                                             <span class="fw-bolder">Aplicación de Comercio?</span>
                                         </h1>

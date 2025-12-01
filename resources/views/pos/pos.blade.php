@@ -185,9 +185,11 @@
                                                                             <span
                                                                                 class="text-gray-500 fw-semibold d-block fs-6 mt-n1">SKU:
                                                                                 {{ $producto->sku }}</span>
+                                                                            @if ($producto->servicio == 0)
                                                                             <span
                                                                                 class="text-gray-500 fw-semibold d-block fs-6 mt-n1">Cantidad:
                                                                                 {{ $producto->stock_estante }}</span>
+                                                                            @endif
                                                                         </div>
                                                                         <!--end::Title-->
                                                                     </div>
