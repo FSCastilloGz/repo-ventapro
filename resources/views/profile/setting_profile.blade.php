@@ -629,7 +629,7 @@
                                     <div id="kt_signin_email_edit" class="flex-row-fluid d-none">
                                         <!--begin::Form-->
                                         <form id="kt_signin_change_email" class="form"
-                                            action="{{ route('profileuser.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                                            action="{{ route('profileuser.update', ['id' => session('id_actor')]) }}" method="POST" autocomplete="off"
                                             enctype="multipart/form-data">
                                             @csrf                        <!--begin::Aside column-->
                                             <div class="row mb-6">
