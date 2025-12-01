@@ -96,13 +96,7 @@ class SignInController extends Controller
                         $ipUsuario,
                         null,
                     ]);
-                    // Redirigir según el rol del usuario
-                    // switch ($datos[0]->rol) {
-                    //     case 'Administrador':
-                    //         return redirect()->route('dashboard.index')->with('notification', 'success');
-                    //     case 'Vendedor':
-                    //         return redirect()->route('pos.index')->with('notification', 'success');
-                    // }
+
                     return redirect()->route('dashboard.index');
     
                 }

@@ -19,7 +19,12 @@ class EmployeeController extends Controller
         $users = DB::select('CALL sp_show_usuario(?)', [$id_actor]);
         $user = $users[0];
         $user_id_empleado = $user->id_empleado;
-        $employees = DB::select('CALL sp_view_empleado(?)', [$user_id_empleado]);
+        if($id_actor == 3) {
+            $employees = DB::select('CALL sp_view_admin_empleado()');
+        }
+        else{
+            $employees = DB::select('CALL sp_view_empleado(?)', [$user_id_empleado]);
+        }
         return view('employee.employee', compact('employees'));
     }
 
