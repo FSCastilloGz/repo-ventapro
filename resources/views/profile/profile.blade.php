@@ -88,7 +88,7 @@
                                             <i class="ki-duotone ki-geolocation fs-4 me-1">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
-                                            </i>d
+                                            </i>{{ $pena_correo_electronico ?? 'No disponible' }}
                                         </p>
                                         <p class="d-flex align-items-center text-gray-500 me-5 mb-2">
                                             <i class="ki-duotone ki-user fs-4">

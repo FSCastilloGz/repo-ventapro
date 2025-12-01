@@ -289,7 +289,7 @@ class ProfileController extends Controller
                     if ($imagen_empleado && Storage::disk('public')->exists($imagen_empleado)) {
                         Storage::disk('public')->delete($imagen_empleado);
                     }
-                    $imagen_employee = $imagen_employee->store('media/customers', 'public');
+                    $imagen_employee = $imagen_employee->store('media/employees', 'public');
                 }
                 else {
                     $imagen_employee = $imagen_empleado; // conservar si no hay cambios
