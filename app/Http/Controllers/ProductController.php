@@ -249,6 +249,27 @@ class ProductController extends Controller
                     $presentation_product,
                 ]);
 
+                $fecha = date('Y-m-d');
+                $lastProductoId = $results[0]->last_producto_id;
+
+
+                DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                    $lastProductoId,
+                    'Apertura',
+                    $fecha,
+                    'Apertura de servicio',
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $id_actor,
+                    null,
+                    null
+
+                ]);
+
 
                 DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
                 $id_actor,
@@ -631,6 +652,25 @@ class ProductController extends Controller
                     $category_product,
                     $presentation_product,
                 ]);
+
+                            $fecha = date('Y-m-d');
+
+            DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $id,
+                'Ajuste',
+                $fecha,
+                'Ajuste de servicio',
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                $id_actor,
+                null,
+                null
+
+            ]);
                                     
             
             

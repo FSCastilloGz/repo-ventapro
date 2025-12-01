@@ -122,7 +122,7 @@
                     <th>Cant.</th>
                     <th>Unidad</th>
                     <th>Descripción</th>
-                    <th>Neto</th>
+                    <th>P.Unitario</th>
                     <th>Total</th>
                 </tr>
             </thead>
