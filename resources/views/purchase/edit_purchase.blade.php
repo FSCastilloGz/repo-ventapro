@@ -97,7 +97,8 @@
                                                             @endif
                                                              data-kt-rich-content-icon-symbol="{{ substr($proveedor->nombre_visible, 0, 1) }}"
                                                             data-kt-rich-content-icon="{{ asset('storage/' . $proveedor->imagen_visible) }}"
-                                                            {{ $proveedor->id_proveedor == $provider_id ? 'selected' : '' }}>
+                                                            {{ $proveedor->id_proveedor == $provider_id ? 'selected' : '' }}
+                                                            data-kt-rich-content = "{{ $proveedor->imagen_visible }}">
                                                             {{ $proveedor->nombre_visible }}
                                                         </option>
                                                     @endforeach
@@ -542,7 +543,7 @@
             var span = document.createElement('span');
             var template = '';
 
-            if (item.element.getAttribute('data-kt-rich-content-icon') === 'http://localhost/storage') {
+            if (item.element.getAttribute('data-kt-rich-content') === '') {
 
                 template += '<div class="d-flex align-items-center">';
                 template += '<div class="symbol symbol-40px">';

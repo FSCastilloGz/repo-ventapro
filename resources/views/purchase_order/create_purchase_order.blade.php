@@ -97,6 +97,7 @@
                                                             @endif
                                                              data-kt-rich-content-icon-symbol="{{ substr($provider->nombre_visible, 0, 1) }}"
                                                             data-kt-rich-content-icon="{{ asset('storage/' . $provider->imagen_visible) }}"
+                                                            data-kt-rich-content = "{{  $provider->imagen_visible }}"
                                                             >
                                                             {{ $provider->nombre_visible }}
                                                         </option>
@@ -467,16 +468,20 @@
 
     <script src="{{ asset('js/purchase_order/save_order.js') }}"></script>
     <script>
+
+    </script>
+    <script>
         // Format options
         const optionFormat = (item) => {
             if (!item.id) {
                 return item.text;
             }
 
+
             var span = document.createElement('span');
             var template = '';
 
-            if (item.element.getAttribute('data-kt-rich-content-icon') === 'http://localhost/storage') {
+            if (item.element.getAttribute('data-kt-rich-content') === '') {
 
                 template += '<div class="d-flex align-items-center">';
                 template += '<div class="symbol symbol-40px">';

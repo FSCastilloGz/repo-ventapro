@@ -160,6 +160,7 @@
                                                                 @else
                                                                 data-precio="{{ $producto->precio }}" @endif
                                                                 data-imagen="{{ asset('storage/' . $producto->imagen) }}"
+                                                                data-imagenes="{{ $producto->imagen }}"
                                                                 data-stock ="{{ $producto->stock_estante }}"
                                                                 data-servicio ="{{ $producto->servicio }}"
                                                                 onclick="seleccionarProducto(this)">
@@ -515,7 +516,7 @@
         function agregarProducto(card) {
             const nombre = card.dataset.nombre;
             const precio = parseFloat(card.dataset.precio).toFixed(2);
-            const imagen = card.dataset.imagen;
+            const imagen = card.dataset.imagenes;
             const stock = parseInt(card.dataset.stock);
             const id = card.getAttribute('data-id');
             const service = card.getAttribute('data-servicio');
@@ -551,7 +552,7 @@
                 return;
             }
             const letraInicial = nombre ? nombre.trim().charAt(0).toUpperCase() : '?';
-            const imagenHTML = imagen && imagen.trim() !== 'http://localhost/storage' ?
+            const imagenHTML = imagen && imagen.trim() !== '' ?
                 `<img src="${imagen}" class="w-50px h-50px rounded-3 me-3" alt="${nombre}" />` :
                 `<div class="symbol-label fs-2 fw-semibold text-primary rounded-3 w-50px h-50px d-flex align-items-center justify-content-center bg-light me-3">
            ${letraInicial}

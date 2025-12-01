@@ -89,7 +89,8 @@
                                                             @else
                                                             data-kt-rich-content-subcontent="No disponible" @endif
                                                         data-kt-rich-content-icon-symbol="{{ substr($provider_nombre, 0, 1) }}"
-                                                        data-kt-rich-content-icon="{{ asset('storage/' . $provider_imagen) }}">
+                                                        data-kt-rich-content-icon="{{ asset('storage/' . $provider_imagen) }}"
+                                                        data-kt-rich-content = "{{ $provider_imagen }}">
                                                         {{ $provider_nombre }}
                                                     </option>
                                                 </select>
@@ -490,7 +491,7 @@
             var span = document.createElement('span');
             var template = '';
 
-            if (item.element.getAttribute('data-kt-rich-content-icon') === 'http://localhost/storage') {
+            if (item.element.getAttribute('data-kt-rich-content') === '') {
 
                 template += '<div class="d-flex align-items-center">';
                 template += '<div class="symbol symbol-40px">';

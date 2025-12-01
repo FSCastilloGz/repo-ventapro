@@ -675,7 +675,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Categorias',
-                            image: '{{ asset('storage/' . $app_category->imagen) }}'
+                            image: '{{ asset('storage/' . $app_category->imagen) }}',
+                            imagen: '{{ $app_category->imagen }}'
                         },
                     @endforeach
                 @endpermiso
@@ -688,7 +689,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Productos',
-                            image: '{{ asset('storage/' . $app_product->imagen) }}'
+                            image: '{{ asset('storage/' . $app_product->imagen) }}',
+                            imagen: '{{ $app_product->imagen }}'
                         },
                     @endforeach
                 @endpermiso
@@ -752,7 +754,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Ordenes de compras',
-                            image: '{{ asset('storage/' . $app_purchaseorder->imagen_visible) }}'
+                            image: '{{ asset('storage/' . $app_purchaseorder->imagen_visible) }}',
+                            imagen: '{{ $app_purchaseorder->imagen_visible }}'
                         },
                     @endforeach
                 @endpermiso
@@ -765,7 +768,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Compras',
-                            image: '{{ asset('storage/' . $app_purchase->imagen_visible) }}'
+                            image: '{{ asset('storage/' . $app_purchase->imagen_visible) }}',
+                            imagen: '{{ $app_purchase->imagen_visible }}'
                         },
                     @endforeach
                 @endpermiso
@@ -803,7 +807,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Ventas',
-                            image: '{{ asset('storage/' . $app_sale->imagen_visible) }}'
+                            image: '{{ asset('storage/' . $app_sale->imagen_visible) }}',
+                            imagen: '{{ $app_sale->imagen_visible }}'
                         },
                     @endforeach
                 @endpermiso
@@ -816,7 +821,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Empleados',
-                            image: '{{ asset('storage/' . $app_employee->pena_imagen) }}'
+                            image: '{{ asset('storage/' . $app_employee->pena_imagen) }}',
+                            imagen: '{{ $app_employee->pena_imagen }}'
                         },
                     @endforeach
                 @endpermiso
@@ -829,7 +835,8 @@ License: For each use you must have a valid license purchased only from above li
                             icon: null,
                             paths: null,
                             category: 'Usuarios',
-                            image: '{{ asset('storage/' . $app_user->pena_imagen) }}'
+                            image: '{{ asset('storage/' . $app_user->pena_imagen) }}',
+                            imagen: '{{ $app_user->pena_imagen }}'
                         },
                     @endforeach
                 @endpermiso
@@ -902,7 +909,7 @@ License: For each use you must have a valid license purchased only from above li
                                 </span>
                             `;
                             } else if (po.image) {
-                                if (po.image == 'http://localhost/storage') {
+                                if (po.imagen == '') {
                                     symbolContent = `
                                     <div class="symbol symbol-25px">
                                         <div class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${primeraLetra}</div>
