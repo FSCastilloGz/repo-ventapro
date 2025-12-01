@@ -54,10 +54,17 @@
                             <div class="d-flex flex-column align-items-center">
                                 <!--begin: Pic-->
                                 <div class="mb-4">
+                                    @if(session('imagen') != null)
                                     <div class="symbol symbol-100px symbol-lg-160px symbol-fixed position-relative">
                                         <img src="{{ asset('storage/' . session('imagen')) }}" alt="image"
                                             class="img-fluid rounded-circle">
                                     </div>
+                                    @else
+<div class="symbol symbol-100px symbol-circle">
+    <div class="symbol-label fs-2 fw-semibold text-primary">{{ substr(session('nombre'), 0, 1) }}</div>
+</div>
+
+                                    @endif
                                 </div>
                                 <!--end::Pic-->
                                 <!--begin::Info-->

@@ -72,8 +72,10 @@ class DashboardController extends Controller
             $labels_mensual[] = \Carbon\Carbon::parse($registro_mensual->dia)->translatedFormat('d M');
             $values_mensual[] = $registro_mensual->total ; // para mostrar en "K"
         }
+
+        
         $total_mes = DB::select("CALL sp_total_ventas_mes_actual()");
-$valor_total = number_format($total_mes[0]->total_mes, 2);
+        $valor_total = number_format($total_mes[0]->total_mes, 2);
 
 
         $categorias = DB::select("CALL sp_count_categorias_mas_vendidas()");
