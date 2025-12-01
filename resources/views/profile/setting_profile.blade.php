@@ -439,7 +439,7 @@
                                         <!--end::Label-->
                                         <!--begin::Col-->
                                         <div class="col-lg-8 fv-row">
-                                            <input type="text" name="telefono" id="kt_inputmask_2"
+                                            <input type="text" name="phone" id="kt_inputmask_2"
                                                 class="form-control form-control-lg form-control-solid" placeholder="Telefono"
                                                 value="{{ $numero_telefono }}" />
                                         </div>
@@ -765,7 +765,8 @@
     <!--end::Custom Javascript-->
     <script>
         $("#kt_datepicker_2").flatpickr({
-            dateFormat: "d/m/Y" // opcional, para usar formato europeo
+            dateFormat: "d/m/Y",
+            locale: "es" // opcional, para usar formato europeo
         });
     </script>
     <script>
