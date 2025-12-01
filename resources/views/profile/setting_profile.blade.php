@@ -688,7 +688,7 @@
                                     <div id="kt_signin_password_edit" class="flex-row-fluid d-none">
                                         <!--begin::Form-->
                                         <form id="kt_signin_change_password" class="form"
-                                            action="{{ route('profilepassword.update', ['id' => $id]) }}" method="POST" autocomplete="off"
+                                            action="{{ route('profilepassword.update', ['id' => session('id_actor')]) }}" method="POST" autocomplete="off"
                                             enctype="multipart/form-data">
                                             @csrf                        <!--begin::Aside column-->
                                             <div class="row mb-1">
