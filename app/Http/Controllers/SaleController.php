@@ -535,6 +535,16 @@ class SaleController extends Controller
     {
         // Obtener los productos del comprobante
         $productos = DB::select("CALL sp_show_producto_venta(?)", [$id]);
+                $settings = DB::select('CALL sp_view_empresa(?)', [1]);
+        $setting = $settings[0];
+        $empresa = $setting->nombre_empresa;
+        $propietario = $setting->propietario;
+        $ruc = $setting->ruc;
+        $direccion = $setting->direccion;
+        $porcentaje = $setting->porcentaje;
+        $correo = $setting->correo;
+        $telefono = $setting->telefono;
+
 
         // Obtener la venta. Como sp_view_venta() devuelve muchas ventas,
         // aquí podrías filtrar la que necesitas, por ejemplo:
@@ -546,7 +556,7 @@ class SaleController extends Controller
         // Filtramos la venta específica
         $venta = collect($ventas)->firstWhere('id_venta', $id);
 
-        $pdf = Pdf::loadView('sale.receipt_sale', compact('venta', 'productos', 'total_venta'));
+        $pdf = Pdf::loadView('sale.receipt_sale', compact('venta', 'productos', 'total_venta', 'empresa', 'propietario', 'ruc', 'direccion', 'porcentaje', 'correo', 'telefono'));
 
         return $pdf->download('comprobante-'.$venta->id_venta.'.pdf');
     }
