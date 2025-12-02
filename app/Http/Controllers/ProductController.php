@@ -711,7 +711,7 @@ class ProductController extends Controller
         try {
             $products = DB::select('CALL sp_show_producto(?)', [$id]);
             $product = $products[0];
-            $nombre_product = $product->nombre;
+            $nombre_product = $product->nombre_producto;
             $imagen_product = $product->imagen;
             $id_actor = session('id_actor'); // Suponiendo que el id del actor es el id del usuario autenticado
 
@@ -725,7 +725,7 @@ class ProductController extends Controller
 
             DB::insert('CALL sp_insert_registro(?, ?, ?, ?, ?)', [
             $id_actor,
-            'Eliminacion de ' . $nombre_producto,
+            'Eliminacion de ' . $nombre_product,
             'Producto',
             'ki-trash',
             5,
