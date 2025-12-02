@@ -134,6 +134,13 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     .getAttribute(
                                         "data-kt-ecommerce-edit-image-filter"
                                     );
+                                const imagenreal = row
+                                    .querySelector(
+                                        '[data-kt-ecommerce-edit-order-filter="image"]'
+                                    )
+                                    .getAttribute(
+                                        "data-kt-ecommerce-edit-image-filter1"
+                                    );
 
                                 const imagensymbol = row
                                     .querySelector(
@@ -191,7 +198,7 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                     );
                                     let imagevisible = "";
 
-                                    if (imagen !== "http://localhost/storage") {
+                                    if (imagenreal !== "") {
                                         imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
                                     } else {
                                         imagevisible = `<span class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${imagensymbol}</span>`;
