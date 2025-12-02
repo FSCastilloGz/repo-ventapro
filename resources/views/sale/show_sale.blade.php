@@ -270,7 +270,7 @@
                                                                     class="symbol symbol-50px">
                                                                     @if ($product->imagen)
                                                                         <span class="symbol-label" data-kt-ecommerce-edit-image-filter="{{ asset('storage/' . $product->imagen) }}" data-kt-ecommerce-edit-image-filter1="{{  $product->imagen }}" data-kt-ecommerce-edit-order-filter="image"
-                                                                            style="background-image:url({{ asset('storage/' . $product->imagen) }});"></span>
+                                                                            style="background-image:url({{ asset('storage/' . $product->imagen) }});"  data-kt-ecommerce-edit-image-symbol="{{ substr($product->nombre_producto, 0, 1) }}"></span>
                                                                     @else
                                                                         <div class="symbol symbol-50px">
                                                                             <div data-kt-ecommerce-edit-image-filter="{{ asset('storage/' . $product->imagen) }}" data-kt-ecommerce-edit-image-filter1="{{  $product->imagen }}" data-kt-ecommerce-edit-order-filter="image"
