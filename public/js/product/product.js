@@ -91,7 +91,7 @@ var KTDatatablesExample = function () {
                         alignment: 'center'
                     };
                     // Opcional: ancho de columnas
-                    doc.content[1].table.widths = ['*', '*', '*', '*', '*'];
+                    doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*'];
                 }
             }
             ]
