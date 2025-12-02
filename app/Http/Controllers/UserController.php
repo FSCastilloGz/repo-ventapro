@@ -228,6 +228,8 @@ class UserController extends Controller
     {
         try {
             $users = DB::select('CALL sp_show_usuario(?)', [$id]);
+            $id_actor = session('id_actor'); 
+
             // Verificar si se obtuvo alguna noticia
             if (empty($users)) {
                 return redirect()->back()->with('Error', 'Hubo un error al cargar. El registro no existe.');
@@ -260,6 +262,8 @@ class UserController extends Controller
     public function status(Request $request, string $id)
     {
         try {
+            $id_actor = session('id_actor'); 
+
             $users = DB::select('CALL sp_show_usuario(?)', [$id]);
             // Verificar si se obtuvo alguna noticia
             if (empty($users)) {
