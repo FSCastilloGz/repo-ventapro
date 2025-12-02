@@ -248,7 +248,7 @@
                                                 <tr class="text-start text-gray-500 fw-bold fs-7 text-uppercase gs-0">
                                                     <th class="w-25px pe-2"></th>
                                                     <th class="min-w-200px">Producto</th>
-                                                    <th class="min-w-100px text-end pe-5">total anterior</th>
+                                                    <th class="min-w-100px text-end pe-5">total anterior de estante</th>
                                                 </tr>
                                             </thead>
                                             <tbody class="fw-semibold text-gray-600 fv-row">
