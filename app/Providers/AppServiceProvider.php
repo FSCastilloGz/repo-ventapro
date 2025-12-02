@@ -22,13 +22,30 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-                Carbon::setlocale('es');
+public function boot(): void
+{
+    Carbon::setLocale('es');
 
-        Blade::if('permiso', function ($permiso) {
+    Blade::if('permiso', function ($permisos) {
         $usuario = Session::get('usu');
-        return $usuario->hasPermiso($permiso);
+
+        if (!$usuario) {
+            return false;
+        }
+
+        // Si es un array, recorrer todos los permisos
+        if (is_array($permisos)) {
+            foreach ($permisos as $permiso) {
+                if ($usuario->hasPermiso($permiso)) {
+                    return true; // basta con que tenga uno
+                }
+            }
+            return false;
+        }
+
+        // Si es un string, validar directamente
+        return $usuario->hasPermiso($permisos);
     });
-    }
+}
+
 }
