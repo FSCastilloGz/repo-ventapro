@@ -312,7 +312,9 @@
                         <!--end::Menu item-->
                         @endpermiso
                         <!--begin::Menu separator-->
+                        @permiso(['ver_perfil', 'editar_ajuste'])
                         <div class="separator my-2"></div>
+                        @endpermiso
                         <!--end::Menu separator-->
                         @permiso('editar_ajuste')
                             <!--begin::Menu item-->
