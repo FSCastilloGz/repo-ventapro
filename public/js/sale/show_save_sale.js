@@ -174,10 +174,10 @@ var KTAppEcommerceSalesSaveOrder = (function () {
                                 );
                                 let imagevisible = '';
 
-                                if (imagenreal !== "") {
-                                    imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
-                                } else {
+                                if (imagenreal === '') {
                                     imagevisible = `<span class="symbol-label fs-2 fw-semibold bg-light-primary text-primary">${imagensymbol}</span>`;
+                                } else {
+                                    imagevisible = `<span class="symbol-label" style="background-image:url(${imagen});"></span>`;
                                 }
 
                                 // Agrega un atributo para identificar la fila
