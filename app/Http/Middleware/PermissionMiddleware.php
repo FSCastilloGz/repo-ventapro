@@ -16,15 +16,18 @@ class PermissionMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, $permisoRequerido): Response
+    public function handle(Request $request, Closure $next, ...$permisosRequeridos): Response
     {
-    $usuario = Session::get('usu');
+        $usuario = Session::get('usu');
 
-    if ($usuario && $usuario->hasPermiso($permisoRequerido)) {
-        return $next($request);
-    }
+        if ($usuario) {
+            foreach ($permisosRequeridos as $permiso) {
+                if ($usuario->hasPermiso($permiso)) {
+                    return $next($request);
+                }
+            }
+        }
 
-    return redirect()->route('error')->with('notification', 'sin-permiso');
-
+        return redirect()->route('error')->with('notification', 'sin-permiso');
     }
 }

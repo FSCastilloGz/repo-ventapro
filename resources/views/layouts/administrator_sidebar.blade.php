@@ -97,16 +97,7 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
-                    @permiso(
-                        'ver_categoria' ||
-                            'crear_categoria' ||
-                            'ver_producto' ||
-                            'crear_producto' ||
-                            'ver_marca' ||
-                            'crear_marca' ||
-                            'ver_presentacion' ||
-                            'crear_presentacion'
-                    )
+                    @permiso(['ver_categoria', 'crear_categoria', 'ver_producto', 'crear_producto', 'ver_marca', 'crear_marca', 'ver_presentacion', 'crear_presentacion'])
                         <!--begin:Menu item-->
                         <div class="menu-item pt-5">
                             <!--begin:Menu content-->
@@ -117,7 +108,7 @@
                         </div>
                         <!--end:Menu item-->
                     @endpermiso
-                    @permiso('ver_categoria' || 'crear_categoria')
+                    @permiso(['ver_categoria', 'crear_categoria'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('category.index') ||
                             request()->routeIs('category.create') ||
@@ -189,7 +180,7 @@
                         </div>
                     @endpermiso
                     <!--begin:Menu item-->
-                    @permiso('ver_producto' || 'crear_producto')
+                    @permiso(['ver_producto', 'crear_producto'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('product.index') ||
                             request()->routeIs('product.create') ||
@@ -299,7 +290,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_marca' || 'crear_marca')
+                    @permiso(['ver_marca', 'crear_marca'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('brand.index') ||
                             request()->routeIs('brand.create') ||
@@ -374,7 +365,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_presentacion' || 'crear_presentacion')
+                    @permiso(['ver_presentacion', 'crear_presentacion'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('presentation.index') ||
                             request()->routeIs('presentation.create') ||
@@ -451,7 +442,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_proveedor' || 'crear_proveedor' || 'ver_orden_compra' || 'crear_orden_compra' || 'ver_compra' || 'crear_compra')
+                    @permiso(['ver_proveedor', 'crear_proveedor', 'ver_orden_compra', 'crear_orden_compra', 'ver_compra', 'crear_compra'])
                         <div class="menu-item pt-5">
                             <!--begin:Menu content-->
                             <div class="menu-content">
@@ -462,7 +453,7 @@
                         <!--end:Menu item-->
                     @endpermiso
                     <!--begin:Menu item-->
-                    @permiso('ver_proveedor' || 'crear_proveedor')
+                    @permiso(['ver_proveedor', 'crear_proveedor'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('provider.index') ||
                             request()->routeIs('provider.natural.create') ||
@@ -579,7 +570,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_orden_compra' || 'crear_orden_compra')
+                    @permiso(['ver_orden_compra', 'crear_orden_compra'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('purchase.order.index') ||
                             request()->routeIs('purchase.order.create') ||
@@ -651,7 +642,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_compra' || 'crear_compra')
+                    @permiso(['ver_compra', 'crear_compra'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('purchase.index') ||
                             request()->routeIs('purchase.create') ||
@@ -722,7 +713,7 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
-                    @permiso('ver_cliente' || 'crear_cliente' || 'ver_venta' || 'crear_venta')
+                    @permiso(['ver_cliente', 'crear_cliente', 'ver_venta', 'crear_venta'])
                         <!--begin:Menu item-->
                         <div class="menu-item pt-5">
                             <!--begin:Menu content-->
@@ -734,7 +725,7 @@
                         <!--end:Menu item-->
                     @endpermiso
                     <!--begin:Menu item-->
-                    @permiso('ver_cliente' || 'crear_cliente')
+                    @permiso(['ver_cliente', 'crear_cliente'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('customer.index') ||
                             request()->routeIs('customer.natural.create') ||
@@ -851,7 +842,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_venta' || 'crear_venta')
+                    @permiso(['ver_venta', 'crear_venta'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('sale.index') ||
                             request()->routeIs('sale.create') ||
@@ -952,7 +943,7 @@
                         </div>
                     @endpermiso
                     <!--end:Menu item-->
-                    @permiso('ver_ajuste' || 'ver_empleado' || 'crear_empleado' || 'ver_usuario' || 'crear_usuario' || 'ver_rol'  || 'crear_rol' || 'ver_permiso' || 'ver_registro')
+                    @permiso(['ver_ajuste', 'ver_empleado', 'crear_empleado', 'ver_usuario', 'crear_usuario', 'ver_rol',  'crear_rol', 'ver_permiso', 'ver_registro'])
                         <!--begin:Menu item-->
                         <div class="menu-item pt-5">
                             <!--begin:Menu content-->
@@ -982,7 +973,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_empleado' || 'crear_empleado')
+                    @permiso(['ver_empleado', 'crear_empleado'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('employee.index') ||
                             request()->routeIs('employee.create') ||
@@ -1055,7 +1046,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_usuario' || 'crear_usuario')
+                    @permiso(['ver_usuario', 'crear_usuario'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('user.index') ||
                             request()->routeIs('user.create') ||
@@ -1126,7 +1117,7 @@
                     @endpermiso
                     <!--end:Menu item-->
                     <!--begin:Menu item-->
-                    @permiso('ver_rol' || 'crear_rol')
+                    @permiso(['ver_rol', 'crear_rol'])
                         <div data-kt-menu-trigger="click"
                             class="menu-item menu-accordion {{ request()->routeIs('rol.index') ||
                             request()->routeIs('rol.create') ||
