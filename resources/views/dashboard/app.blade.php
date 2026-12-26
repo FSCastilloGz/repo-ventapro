@@ -567,9 +567,9 @@ License: For each use you must have a valid license purchased only from above li
                         image: null
                     },
                 @endpermiso
-                @permiso('ver_cardex')
+                @permiso('ver_kardex')
                     {
-                        name: "Cardex",
+                        name: "Kardex",
                         url: "{{ route('kardex.index') }}",
                         description: 'Ver',
                         icon: 'ki-arrow-right-left',

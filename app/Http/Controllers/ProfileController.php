@@ -355,7 +355,7 @@ class ProfileController extends Controller
 
 
 
-                return redirect()->route('profile.setting')->with('Success', 'Actualizado correctamente.');
+                return redirect()->route('profile.setting')->with('Success', 'Actualizado correctamente. Vuelva a iniciar sesión para ver los cambios reflejados en su perfil.');
         }
         catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->route('profile.setting')

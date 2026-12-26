@@ -755,7 +755,70 @@
                             },
                         },
                     },
+                    'orden_compra_serie': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+                            stringLength: {
+                                min: 3,
+                                max: 10,
+                                message: 'El valor debe tener entre 3 y 10 caracteres'
+                            },
 
+                        }
+                    },
+                    'orden_compra_numero': {
+                                                validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+
+
+                        }
+                },
+                    'compra_serie': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+                            stringLength: {
+                                min: 3,
+                                max: 10,
+                                message: 'El valor debe tener entre 3 y 10 caracteres'
+                            },
+
+                        }
+                    },
+                    'compra_numero': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+
+                        }
+                    },
+                    'venta_serie': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+                            stringLength: {
+                                min: 3,
+                                max: 10,
+                                message: 'El valor debe tener entre 3 y 10 caracteres'
+                            },
+
+                        }
+                    },
+                    'venta_numero': {
+                        validators: {
+                            notEmpty: {
+                                message: 'Se requiere la entrada de texto'
+                            },
+
+                        }
+                    },
                 },
 
                 plugins: {

@@ -319,7 +319,7 @@
                         @permiso('editar_ajuste')
                             <!--begin::Menu item-->
                             <div class="menu-item px-5">
-                                <a href="{{ route('profile.setting') }}" class="menu-link px-5">Ajustes de cuennta</a>
+                                <a href="{{ route('profile.setting') }}" class="menu-link px-5">Ajustes</a>
                             </div>
                             <!--end::Menu item-->
                         @endpermiso

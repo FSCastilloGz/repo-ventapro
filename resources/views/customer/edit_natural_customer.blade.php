@@ -728,11 +728,6 @@
         });
     </script>
     <script>
-        Inputmask({
-            "mask": "999 999 999"
-        }).mask("#kt_inputmask_2");
-    </script>
-    <script>
         // Define form element
         const form = document.getElementById('kt_docs_formvalidation_text');
 
@@ -872,6 +867,14 @@
                                 extension: 'jpg,jpeg,png',
                                 type: 'image/jpeg,image/png,image/jpg',
                                 message: 'El archivo seleccionado no es válido'
+                            },
+                        }
+                    },
+                                        'kt_inputmask_2': {
+                        validators: {
+                            stringLength: {
+                                max: 11,
+                                message: 'El numero de telefono no debe exceder los 11 caracteres'
                             },
                         }
                     },

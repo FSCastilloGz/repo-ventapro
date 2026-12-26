@@ -122,7 +122,7 @@ class PosController extends Controller
                     $producto = $productos[0];
                     $producto_estante = $producto->stock_estante;
                     $producto_almacen = $producto->stock_almacen;
-                    $total_stock =  $producto_estante - $product['quantity'];
+                    $total_stock = $producto_estante + $producto_almacen - $product['quantity'];
                     $subtotal = $product['quantity'] * $product['price'];
 
                     DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [

@@ -151,7 +151,7 @@ class SaleController extends Controller
                     $producto = $productos[0];
                     $producto_estante = $producto->stock_estante;
                     $producto_almacen = $producto->stock_almacen;
-                    $total_stock =  $producto_estante - $product['quantity'];
+                    $total_stock = $producto_estante + $producto_almacen - $product['quantity'];
                     $subtotal = $product['quantity'] * $product['price'];
     
                     DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
@@ -475,7 +475,7 @@ class SaleController extends Controller
             $producto = $productos[0];
             $producto_estante = $producto->stock_estante;
             $producto_almacen = $producto->stock_almacen;
-            $total_stock =  $producto_estante - $product['quantity'];
+            $total_stock = $producto_estante + $producto_almacen - $product['quantity'];
             $subtotal = $product['quantity'] * $product['price'];
 
             DB::insert('CALL sp_insert_kardex(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
@@ -649,7 +649,7 @@ class SaleController extends Controller
                         ->where('id_producto', $detalle->id_producto)
                         ->increment('stock_estante', $detalle->cantidad);
 
-                    $total_stock = $producto_estante + $detalle->cantidad;
+                    $total_stock = $producto_estante + $producto_stock_almacen + $detalle->cantidad;
                     
                     $subtotal = $detalle->cantidad * $detalle->precio_total;
 
@@ -659,8 +659,8 @@ class SaleController extends Controller
                         'Venta',
                         $fecha,
                         'Anular venta de producto. Boleta: '. $sale_serie. '-'. str_pad($sale_numero, 7, '0', STR_PAD_LEFT),
-                        null,
                         $detalle->cantidad,
+                        null,
                         $total_stock,
                         $detalle->precio_total,
                         $subtotal,
@@ -702,7 +702,7 @@ class SaleController extends Controller
                     ->where('id_producto', $detalle->id_producto)
                     ->decrement('stock_estante', $detalle->cantidad);
 
-                        $total_stock = $producto_estante - $detalle->cantidad;
+                        $total_stock = $producto_estante + $producto_stock_almacen - $detalle->cantidad;
                         $subtotal = $detalle->cantidad * $detalle->precio_total;
 
 

@@ -139,7 +139,7 @@ class ProductController extends Controller
                     'Apertura',
                     $fecha,
                     $descripcion,
-                    null,
+                    $total_stock,
                     null,
                     $total_stock,
                     $price_product,
