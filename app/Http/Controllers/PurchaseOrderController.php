@@ -180,7 +180,10 @@ class PurchaseOrderController extends Controller
             $purchase_archivo = $purchase->archivo;
 
             $providers = DB::select('CALL sp_show_proveedor_compra(?)', [$purchase_id_proveedor]);
-            $provider = $providers[0];
+            $provider = collect($providers)->firstWhere('id_proveedor', $purchase_id_proveedor);
+            if (!$provider) {
+                throw new \RuntimeException('No se encontró el proveedor asociado a la orden de compra.');
+            }
             $provider_nombre = $provider->nombre_visible;
             $provider_imagen = $provider->imagen_visible;
             $provider_numero_documento = $provider->numero_documento;
@@ -257,7 +260,10 @@ class PurchaseOrderController extends Controller
             $purchase_archivo = $purchase->archivo;
 
             $providers = DB::select('CALL sp_show_proveedor_compra(?)', [$purchase_id_proveedor]);
-            $provider = $providers[0];
+            $provider = collect($providers)->firstWhere('id_proveedor', $purchase_id_proveedor);
+            if (!$provider) {
+                throw new \RuntimeException('No se encontró el proveedor asociado a la orden de compra.');
+            }
             $provider_id = $provider->id_proveedor;
             $provider_nombre = $provider->nombre_visible;
             $provider_imagen = $provider->imagen_visible;

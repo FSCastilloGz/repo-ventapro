@@ -54,7 +54,7 @@ License: For each use you must have a valid license purchased only from above li
     data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default"
     data-kt-app-page-loading-enabled="true" data-kt-app-page-loading="on" data-kt-app-sidebar-minimize="on">
     <!--begin::Page loading(append to body)-->
-    <div class="page-loader flex-column">
+    <!-- <div class="page-loader flex-column">
         <img alt="Logo" class="theme-light-show max-h-50px" src="{{ asset('media/logos/ventapro_light.svg') }}">
         <img alt="Logo" class="theme-dark-show max-h-50px" src="{{ asset('media/logos/ventapro.svg') }}">
 
@@ -62,7 +62,7 @@ License: For each use you must have a valid license purchased only from above li
             <span class="spinner-border text-primary" role="status"></span>
             <span class="text-muted fs-6 fw-semibold ms-5"> Cargando ...</span>
         </div>
-    </div>
+    </div> -->
     <!--end::Page loading-->
     <!--begin::Theme mode setup on page load-->
     <script>
@@ -293,9 +293,6 @@ License: For each use you must have a valid license purchased only from above li
     <!--begin::Global Javascript Bundle(mandatory for all pages)-->
     <script src="{{ asset('plugins/global/plugins.bundle.js') }}"></script>
     <script src="{{ asset('js/scripts.bundle.js') }}"></script>
-    <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
-    <script src="{{ asset('plugins/custom/fslightbox/fslightbox.bundle.js') }}"></script>
-    <script src="{{ asset('plugins/custom/formrepeater/formrepeater.bundle.js') }}"></script>
     <script>
         var KTLayoutSearch_header = function() {
             var searchWrapper, mainPanel, resultsPanel, emptyPanel;

@@ -370,6 +370,8 @@
 @endsection
 @push('scripts')
     <!--begin::Vendors Javascript(used for this page only)-->
+    <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
+
     <!--end::Vendors Javascript-->
     <!--begin::Custom Javascript(used for this page only)-->
     <script src="{{ asset('js/purchase_order/purchase_order.js') }}"></script>

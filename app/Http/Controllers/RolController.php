@@ -35,8 +35,9 @@ class RolController extends Controller
     {
         $permissions = DB::select('CALL sp_active_permiso()');
         $permisosActivados = collect($permissions)->pluck('id_permiso')->toArray();
+        $permisosPorNombre = DB::table('permisos')->pluck('id_permiso', 'nombre_permiso')->all();
 
-        return view('rol.create_rol', compact('permisosActivados'));
+        return view('rol.create_rol', compact('permisosActivados', 'permisosPorNombre'));
     }
 
     /**
@@ -119,11 +120,13 @@ class RolController extends Controller
 
             // 3. Convertir resultado a array de IDs
             $permisosAsignados = collect($resultado)->pluck('id_permiso')->toArray();
+            $permisosPorNombre = DB::table('permisos')->pluck('id_permiso', 'nombre_permiso')->all();
 
             return view('rol.show_rol', compact(
                 'nombre_rol_usuario_rol',
                 'estado_rol',
                 'permisosAsignados',
+                'permisosPorNombre',
                 'id'
             ));
         } catch (\Exception $e) {
@@ -157,12 +160,14 @@ class RolController extends Controller
 
                 // 3. Convertir resultado a array de IDs
                 $permisosAsignados = collect($resultado)->pluck('id_permiso')->toArray();
+                $permisosPorNombre = DB::table('permisos')->pluck('id_permiso', 'nombre_permiso')->all();
 
                 return view('rol.edit_rol', compact(
                     'nombre_rol_usuario_rol',
                     'estado_rol',
                     'permisosAsignados',
                     'permisosActivados',
+                    'permisosPorNombre',
                     'id'
                 ));
             } catch (\Exception $e) {

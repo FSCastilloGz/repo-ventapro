@@ -484,5 +484,7 @@
 @push('scripts')
     <!--begin::Custom Javascript(used for this page only)-->
     <script src="{{ asset('js/permission/permission.js') }}"></script>
+    <script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}"></script>
+
     <!--end::Custom Javascript-->
 @endpush
