@@ -60,25 +60,39 @@ Entre las funcionalidades desarrolladas se encuentran:
 - Docker
 - Visual Studio Code
 
-## 🏗️ Estructura del proyecto
+## 📸 Capturas de pantalla
 
-```text
-repo-ventapro/
-├── app/
-├── bootstrap/
-├── config/
-├── database/
-├── public/
-├── resources/
-│   └── views/
-├── routes/
-├── storage/
-├── tests/
-├── artisan
-├── composer.json
-├── docker-compose.yml
-└── README.md
-```
+### 🔐 Inicio de sesión
+
+![Inicio de sesión](docs/screenshots/login.png)
+
+### 🖥️ Panel principal
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### 👥 Gestión de usuarios
+
+![Gestión de usuarios](docs/screenshots/usuarios.png)
+
+### ➕ Registro de usuarios
+
+![Registro de usuarios](docs/screenshots/crear-usuario.png)
+
+### 🛒 Gestión de ventas
+
+![Gestión de ventas](docs/screenshots/ventas.png)
+
+### 💰 Registro de ventas
+
+![Registro de ventas](docs/screenshots/crear-venta.png)
+
+### ✅ Gestión de producto
+
+![Gestión de producto](docs/screenshots/producto.png)
+
+### 💰 Registro de producto
+
+![Registro de producto](docs/screenshots/crear-producto.png)
 
 ## 📚 Aprendizajes
 
