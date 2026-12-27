@@ -60,6 +60,42 @@ Entre las funcionalidades desarrolladas se encuentran:
 - Docker
 - Visual Studio Code
 
+## 🗄️ Base de datos
+
+VentaPro utiliza MySQL como sistema de gestión
+de bases de datos relacional.
+
+La base de datos permite almacenar y gestionar
+la información utilizada por los diferentes
+módulos del sistema.
+
+### 📂 Script SQL
+
+El archivo SQL necesario para preparar la
+base de datos se encuentra disponible en:
+
+📥 **[Descargar base de datos](database/sql/ventapro.sql)**
+
+### ⚙️ Importación de la base de datos
+
+Para importar la base de datos:
+
+1. Abrir phpMyAdmin.
+2. Crear una base de datos llamada `ventapro`.
+3. Seleccionar la base de datos creada.
+4. Acceder a la pestaña **Importar**.
+5. Seleccionar el archivo `ventapro.sql`.
+6. Ejecutar la importación.
+
+### 🔧 Configuración
+
+Configurar las credenciales de conexión
+en el archivo `.env` de Laravel.
+
+> **Nota:** El archivo SQL debe contener
+> únicamente la estructura y los datos
+> de prueba necesarios para ejecutar el sistema.
+
 ## 📸 Capturas de pantalla
 
 ### 🔐 Inicio de sesión
