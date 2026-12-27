@@ -1,4 +1,4 @@
-# 🛒 VentaPro | Sistema de Gestión de Ventas
+# 🛒 VentaPro | Sistema de Gestión de Ventas e inventario
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
@@ -35,6 +35,7 @@ Entre las funcionalidades desarrolladas se encuentran:
 - 👥 Gestión de usuarios.
 - ✅ Validación de formularios.
 - 🛒 Gestión de ventas.
+- 📦 Gestión de productos.
 - 🖥️ Interfaces web desarrolladas con Blade.
 - 🔄 Procesamiento de solicitudes mediante Laravel.
 
@@ -122,11 +123,11 @@ en el archivo `.env` de Laravel.
 
 ![Registro de ventas](docs/screenshots/crear-venta.png)
 
-### ✅ Gestión de producto
+### 📦 Gestión de producto
 
 ![Gestión de producto](docs/screenshots/producto.png)
 
-### 💰 Registro de producto
+### ➕ Registro de producto
 
 ![Registro de producto](docs/screenshots/crear-producto.png)
 
@@ -145,8 +146,7 @@ mis conocimientos en:
 
 ## 🚀 Estado del proyecto
 
-🔧 Proyecto académico en proceso de revisión,
-mejora y preparación para su presentación profesional.
+✅ **Proyecto finalizado y funcional**, con posibilidad de incorporar futuras mejoras, optimizaciones y nuevas funcionalidades.
 
 ## 👨‍💻 Autor
 
